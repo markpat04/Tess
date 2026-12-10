@@ -1,0 +1,3 @@
+# Native reference and real ledger
+
+Reproduce the user-owned repo reference in Kotlin/Compose, retaining the existing offline OpenThai 2.0 and encrypted ledger. Do not embed the website in a WebView or ship screenshots as live charts: real entries must drive all amounts and paths. Use a 390 by 844 design coordinate frame scaled to available width while preserving readable, scrollable access on Android; OS permission dialogs and system bars remain native Android surfaces. Reference fonts and motion curves take precedence over previous app defaults. Stable package identity and signing are retained so updates preserve existing ledgers.
