@@ -1,10 +1,10 @@
-# Family Slip 1.0
+# TESS 1.0
 
 A standalone, offline Android expense tracker for Samsung Galaxy S22, based on the owner-provided HTML prototype. Android 12 or newer, arm64-v8a. Package `th.family.slipledger`.
 
 ## Install
 
-The signed release APK is `dist/Family-Slip-1.0.0-S22.apk`. It includes the OCR weights and fonts. Open this file on the phone, install it, and launch **Family Slip**. See [INSTALL.md](INSTALL.md) for direct installation, USB installation and Samsung permission settings.
+The signed release APK is `dist/TESS-1.1.0-S22.apk`. It includes the OCR weights and fonts. Open this file on the phone, install it, and launch **Family Slip**. See [INSTALL.md](INSTALL.md) for direct installation, USB installation and Samsung permission settings.
 
 The release key stays outside this repository in `%LOCALAPPDATA%/FamilySlipSigning`. Keep that folder private and back it up securely. Future updates must use the same key.
 
@@ -31,7 +31,7 @@ Gallery access supports Android 12 storage permission, Android 13 image permissi
 
 AI Agent follows the prototype's local rule and graph-query behavior. Try **Food total**, **What did Muse spend on Food?**, a shop name, or the last four digits of a saved card. Agent proposals are bookkeeping records. Policies apply inside this ledger.
 
-The app UI is English. All four original fonts are bundled locally: **Bitcount Single 600**, **Instrument Serif**, **Blinker 600**, and **IBM Plex Mono 500**. Original bank names and OCR evidence retain their source text. The fourteen background themes use the prototype's color stops.
+The app UI is English. All original reference fonts are bundled locally: **Bitcount Single 600**, **Instrument Serif**, **Blinker 600**, and **IBM Plex Mono 500**. Original bank names and OCR evidence retain their source text. The fourteen background themes use the prototype's color stops.
 
 ## OCR and data
 
@@ -69,3 +69,7 @@ Verification runs on an Android 15 x86_64 emulator. The release build is also in
 The new Android source is provided under Apache-2.0. Original prototype assets belong to the project owner. Model, runtime and font notices are retained. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 The installation QR serves the signed APK from the owner's computer to a phone on the same Wi-Fi for a limited period. The phone runs independently after installation. No repository or store upload is performed by the build scripts.
+
+## Native reference port
+
+The current UI authority is `repo/`, not earlier pilot HTML. See [specification](../docs/specs/tess-native-parity.md), [discovery](../docs/discovery/tess-self-interview.md) and [parity checklist](../docs/reference-parity.md). Home plus opens Settings; ledger import/review tools are accessible under Settings. The launcher name is TESS, with a project-authored Blue Phoenix. The application ID and private release signing key remain stable for updates.

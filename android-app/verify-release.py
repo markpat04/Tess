@@ -8,13 +8,13 @@ import subprocess
 import zipfile
 
 root = Path(__file__).resolve().parent
-apk = root / "dist/Family-Slip-1.0.0-S22.apk"
+apk = root / "dist/TESS-1.1.0-S22.apk"
 tools = Path(os.environ["LOCALAPPDATA"]) / "MeowJotPrototypeTools"
 sdk = Path(os.environ.get("ANDROID_HOME", str(tools / "sdk")))
 build_tools = sdk / "build-tools/36.0.0"
 java = Path(os.environ.get("JAVA_HOME", str(tools / "jdk-17.0.21.1+2"))) / "bin/java.exe"
 lock = json.loads((root / "model-lock.json").read_text(encoding="utf-8"))
-fonts = {"bitcount_single.ttf", "instrument_serif.ttf", "blinker_semibold.ttf", "plex_mono.ttf"}
+fonts = {"bitcount_single.ttf", "instrument_serif.ttf", "blinker_semibold.ttf", "plex_mono.ttf", "plex_sans_regular.ttf", "plex_sans_medium.ttf"}
 alignment = {}
 with zipfile.ZipFile(apk) as archive:
     names = archive.namelist()
@@ -27,7 +27,7 @@ with zipfile.ZipFile(apk) as archive:
     expected_fonts = {hashlib.sha256((root / "app/src/main/res/font" / name).read_bytes()).hexdigest(): name for name in fonts}
     packaged_fonts = {hashlib.sha256(archive.read(name)).hexdigest() for name in font_entries}
     assert packaged_fonts == set(expected_fonts), font_entries
-    assert len(font_entries) == 4, font_entries
+    assert len(font_entries) == 6, font_entries
     for name in names:
         if not name.endswith(".so"):
             continue
@@ -69,4 +69,4 @@ report = {
     "debuggable": False,
 }
 (root / "dist/verification.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-print("Verified signed release APK, pinned OCR, four original fonts, restricted permissions and 16 KB native compatibility.")
+print("Verified signed release APK, pinned OCR, original reference fonts, restricted permissions and 16 KB native compatibility.")

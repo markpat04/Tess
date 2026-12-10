@@ -1,4 +1,4 @@
-# Tess / Family Slip
+# TESS
 
 Offline Android expense tracker built with Kotlin and Jetpack Compose for personal and family use on Samsung Galaxy S22.
 
@@ -16,7 +16,7 @@ The app reads selected gallery albums, extracts MAKE by KBank slip data locally,
 
 Open `android-app` in Android Studio. See its README for SDK requirements, model verification and release builds. Signing credentials are generated outside this repository and must be kept privately for future updates.
 
-Private slips, real transaction databases, local verification output, signing keys and current build artifacts are excluded from source control. A legacy prototype APK remains in the original project history. Android instrumentation has been exercised on an emulator, including a private slip fixture available only on the development computer. Physical S22 validation and Play Store review remain pending. Custom categories and daily/weekly bar charts are not implemented in this snapshot.
+Private slips, real transaction databases, local verification output, signing keys and current build artifacts are excluded from source control. A legacy prototype APK remains in the original project history. Android instrumentation has been exercised on an emulator, including a private slip fixture available only on the development computer. Physical S22 validation and Play Store review remain pending. Custom categories and daily/weekly bar charts are outside the reference port. See [native parity work](docs/specs/tess-native-parity.md) and [open checklist](docs/reference-parity.md) for measured scope.
 
 ## License
 

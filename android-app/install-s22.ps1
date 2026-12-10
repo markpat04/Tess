@@ -3,7 +3,7 @@ param(
     [string]$Adb = "$env:LOCALAPPDATA/MeowJotPrototypeTools/sdk/platform-tools/adb.exe"
 )
 $ErrorActionPreference = 'Stop'
-$apk = Join-Path $PSScriptRoot 'dist/Family-Slip-1.0.0-S22.apk'
+$apk = Join-Path $PSScriptRoot 'dist/TESS-1.1.0-S22.apk'
 if (!(Test-Path -LiteralPath $apk)) { throw 'Build the Android APK before installing.' }
 if (!(Test-Path -LiteralPath $Adb)) { throw 'Pass -Adb with the path to Android SDK platform-tools/adb.exe.' }
 $devices = @(& $Adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '^\S+\s+device\s*$' -and $_ -notmatch '^emulator-' } | ForEach-Object { ($_ -split '\s+')[0] })

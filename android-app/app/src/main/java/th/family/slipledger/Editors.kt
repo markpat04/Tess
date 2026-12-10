@@ -206,8 +206,7 @@ fun EntryEditor(
                 Text(
                     if (
                         proposalAgent != null &&
-                            state.agents.firstOrNull { it.name == proposalAgent }?.askBeforeSave ==
-                                true
+                            state.agents.firstOrNull { it.name == proposalAgent }?.let { it.askBeforeSave && (amount.toBigDecimalOrNull()?.movePointRight(2)?.toLong() ?: 0L) > it.approvalThreshold } == true
                     )
                         "Send for approval"
                     else "Confirm and save"

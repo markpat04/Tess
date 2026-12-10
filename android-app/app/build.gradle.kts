@@ -12,8 +12,8 @@ android {
         applicationId = "th.family.slipledger"
         minSdk = 31
         targetSdk = 37
-        versionCode = 11
-        versionName = "1.0.0"
+        versionCode = 12
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     val signingPath = System.getenv("FAMILY_SLIP_SIGNING_FILE")

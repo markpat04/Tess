@@ -22,8 +22,8 @@ try {
     $env:FAMILY_SLIP_SIGNING_FILE = $config
     & "$PSScriptRoot/gradlew.bat" -p $PSScriptRoot :app:assembleRelease :app:bundleRelease :app:lintRelease --console=plain
     $destination = New-Item -ItemType Directory -Force -Path "$PSScriptRoot/dist"
-    Copy-Item -LiteralPath "$PSScriptRoot/app/build/outputs/apk/release/app-arm64-v8a-release.apk" -Destination "$destination/Family-Slip-1.0.0-S22.apk" -Force
-    Copy-Item -LiteralPath "$PSScriptRoot/app/build/outputs/bundle/release/app-release.aab" -Destination "$destination/Family-Slip-1.0.0.aab" -Force
-    Get-FileHash -Algorithm SHA256 -LiteralPath "$destination/Family-Slip-1.0.0-S22.apk" | Select-Object Algorithm,Hash | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath "$destination/SHA256.json"
+    Copy-Item -LiteralPath "$PSScriptRoot/app/build/outputs/apk/release/app-arm64-v8a-release.apk" -Destination "$destination/TESS-1.1.0-S22.apk" -Force
+    Copy-Item -LiteralPath "$PSScriptRoot/app/build/outputs/bundle/release/app-release.aab" -Destination "$destination/TESS-1.1.0.aab" -Force
+    Get-FileHash -Algorithm SHA256 -LiteralPath "$destination/TESS-1.1.0-S22.apk" | Select-Object Algorithm,Hash | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath "$destination/SHA256.json"
     Write-Output "Signed APK ready in $destination"
 } finally { $env:FAMILY_SLIP_SIGNING_FILE = $previousSigningFile }

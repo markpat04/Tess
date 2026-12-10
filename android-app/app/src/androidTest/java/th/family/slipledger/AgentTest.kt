@@ -155,7 +155,7 @@ class AgentTest {
                 repo.update { LedgerState() }.join()
                 val proposal =
                     Entry(
-                        amount = 12000,
+                        amount = 120000,
                         payee = "Test shop",
                         day = "2026-12-10",
                         category = "Food",

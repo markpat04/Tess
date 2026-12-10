@@ -432,7 +432,7 @@ class LedgerModel(private val app: Application) {
     fun submitAgent(agentName: String, entry: Entry, onSuccess: () -> Unit = {}) =
         update(onSuccess) { s ->
             val policy = s.agents.first { it.name == agentName }
-            val candidate = entry.copy(owner = agentName, confirmed = !policy.askBeforeSave)
+            val candidate = entry.copy(owner = agentName, confirmed = !(policy.askBeforeSave && entry.amount > policy.approvalThreshold))
             LocalAgent.violation(policy, candidate, s)?.let { error("Agent rule · $it") }
             require(candidate.amount > 0 && candidate.payee.isNotBlank())
             LocalDate.parse(candidate.day)

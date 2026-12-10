@@ -11,6 +11,8 @@ import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+val sans = FontFamily(Font(R.font.plex_sans_regular, FontWeight.Normal), Font(R.font.plex_sans_medium, FontWeight.Medium))
+
 val blinker = FontFamily(Font(R.font.blinker_semibold, FontWeight.SemiBold))
 val bitcount = FontFamily(Font(R.font.bitcount_single, FontWeight.SemiBold))
 val serif = FontFamily(Font(R.font.instrument_serif))
@@ -134,43 +136,43 @@ val prototypeTypography =
         titleMedium =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Medium,
                 fontSize = 16.sp,
             ),
         titleSmall =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
             ),
         bodyLarge =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Medium,
                 fontSize = 16.sp,
             ),
         bodyMedium =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
             ),
         bodySmall =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,
             ),
         labelLarge =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
             ),
         labelMedium =
@@ -178,3 +180,18 @@ val prototypeTypography =
         labelSmall =
             TextStyle(fontSynthesis = FontSynthesis.None, fontFamily = mono, fontSize = 10.sp),
     )
+
+/** Reference ink is sampled at each element's vertical position, not only at the top. */
+fun AppTheme.inkAt(y: Float): Color {
+    val point = (y / 844f).coerceIn(0f, 1f)
+    val right = stops.indexOfFirst { it.first >= point }
+    val color = when {
+        right == 0 -> stops.first().second
+        right < 0 -> stops.last().second
+        else -> {
+            val a = stops[right - 1]; val b = stops[right]
+            lerp(a.second, b.second, (point-a.first)/(b.first-a.first))
+        }
+    }
+    return if (color.luminance() < .18f) Color.White else Color(0xFF1C1C1C)
+}
