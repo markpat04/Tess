@@ -1,0 +1,11 @@
+.playwright-cli/
+
+# Local builds, signing material and runtime caches
+*.apk
+*.aab
+*.p12
+*.jks
+*.keystore
+**/.kotlin/
+**/__pycache__/
+

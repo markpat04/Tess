@@ -1,0 +1,294 @@
+{
+  "nodes": [
+    {
+      "id": "you",
+      "name": "You",
+      "type": "payer",
+      "amountTHB": 3800
+    },
+    {
+      "id": "muse",
+      "name": "Muse",
+      "type": "ai",
+      "amountTHB": 4600
+    },
+    {
+      "id": "errand",
+      "name": "AI Agent",
+      "type": "ai",
+      "amountTHB": 2100
+    },
+    {
+      "id": "c1",
+      "name": "••4417",
+      "type": "card",
+      "amountTHB": 4600
+    },
+    {
+      "id": "c2",
+      "name": "••0932",
+      "type": "card",
+      "amountTHB": 3800
+    },
+    {
+      "id": "c3",
+      "name": "••7781",
+      "type": "card",
+      "amountTHB": 2100
+    },
+    {
+      "id": "food",
+      "name": "Food",
+      "type": "cat",
+      "amountTHB": 3000
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "type": "cat",
+      "amountTHB": 3500
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion",
+      "type": "cat",
+      "amountTHB": 2600
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "type": "cat",
+      "amountTHB": 1400
+    },
+    {
+      "id": "taco",
+      "name": "Taco Bell",
+      "type": "shop",
+      "amountTHB": 1200
+    },
+    {
+      "id": "grab",
+      "name": "GrabFood",
+      "type": "shop",
+      "amountTHB": 900
+    },
+    {
+      "id": "seven",
+      "name": "7-Eleven",
+      "type": "shop",
+      "amountTHB": 500
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "type": "shop",
+      "amountTHB": 400
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "type": "shop",
+      "amountTHB": 1700
+    },
+    {
+      "id": "ikea",
+      "name": "IKEA",
+      "type": "shop",
+      "amountTHB": 900
+    },
+    {
+      "id": "shopee",
+      "name": "Shopee",
+      "type": "shop",
+      "amountTHB": 500
+    },
+    {
+      "id": "homepro",
+      "name": "HomePro",
+      "type": "shop",
+      "amountTHB": 400
+    },
+    {
+      "id": "uniqlo",
+      "name": "Uniqlo",
+      "type": "shop",
+      "amountTHB": 1900
+    },
+    {
+      "id": "hm",
+      "name": "H&M",
+      "type": "shop",
+      "amountTHB": 400
+    },
+    {
+      "id": "zara",
+      "name": "Zara",
+      "type": "shop",
+      "amountTHB": 300
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "type": "shop",
+      "amountTHB": 430
+    },
+    {
+      "id": "agoda",
+      "name": "Agoda",
+      "type": "shop",
+      "amountTHB": 520
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "type": "shop",
+      "amountTHB": 450
+    }
+  ],
+  "edges": [
+    {
+      "from_": "you",
+      "to": "c1",
+      "amountTHB": 1500
+    },
+    {
+      "from_": "you",
+      "to": "c2",
+      "amountTHB": 2300
+    },
+    {
+      "from_": "muse",
+      "to": "c1",
+      "amountTHB": 3100
+    },
+    {
+      "from_": "muse",
+      "to": "c2",
+      "amountTHB": 1500
+    },
+    {
+      "from_": "errand",
+      "to": "c3",
+      "amountTHB": 2100
+    },
+    {
+      "from_": "c1",
+      "to": "food",
+      "amountTHB": 3000
+    },
+    {
+      "from_": "c1",
+      "to": "home",
+      "amountTHB": 1000
+    },
+    {
+      "from_": "c1",
+      "to": "other",
+      "amountTHB": 600
+    },
+    {
+      "from_": "c2",
+      "to": "fashion",
+      "amountTHB": 2000
+    },
+    {
+      "from_": "c2",
+      "to": "home",
+      "amountTHB": 1300
+    },
+    {
+      "from_": "c2",
+      "to": "other",
+      "amountTHB": 500
+    },
+    {
+      "from_": "c3",
+      "to": "home",
+      "amountTHB": 1200
+    },
+    {
+      "from_": "c3",
+      "to": "fashion",
+      "amountTHB": 600
+    },
+    {
+      "from_": "c3",
+      "to": "other",
+      "amountTHB": 300
+    },
+    {
+      "from_": "food",
+      "to": "taco",
+      "amountTHB": 1200
+    },
+    {
+      "from_": "food",
+      "to": "grab",
+      "amountTHB": 900
+    },
+    {
+      "from_": "food",
+      "to": "seven",
+      "amountTHB": 500
+    },
+    {
+      "from_": "food",
+      "to": "starbucks",
+      "amountTHB": 400
+    },
+    {
+      "from_": "home",
+      "to": "amazon",
+      "amountTHB": 1700
+    },
+    {
+      "from_": "home",
+      "to": "ikea",
+      "amountTHB": 900
+    },
+    {
+      "from_": "home",
+      "to": "shopee",
+      "amountTHB": 500
+    },
+    {
+      "from_": "home",
+      "to": "homepro",
+      "amountTHB": 400
+    },
+    {
+      "from_": "fashion",
+      "to": "uniqlo",
+      "amountTHB": 1900
+    },
+    {
+      "from_": "fashion",
+      "to": "hm",
+      "amountTHB": 400
+    },
+    {
+      "from_": "fashion",
+      "to": "zara",
+      "amountTHB": 300
+    },
+    {
+      "from_": "other",
+      "to": "netflix",
+      "amountTHB": 430
+    },
+    {
+      "from_": "other",
+      "to": "agoda",
+      "amountTHB": 520
+    },
+    {
+      "from_": "other",
+      "to": "spotify",
+      "amountTHB": 450
+    }
+  ],
+  "month": "November",
+  "dayOfMonth": 29,
+  "totalTHB": 10500,
+  "aiPaidShare": 0.64
+}

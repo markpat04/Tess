@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Spend Tracker — Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+.st-card{position:absolute;left:30px;width:270px;height:170px;border-radius:16px;box-sizing:border-box;padding:14px 16px;overflow:hidden;text-align:left;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .55s cubic-bezier(.2,.9,.25,1.15),outline-color .2s;outline:2px solid transparent;outline-offset:3px}
+.st-front{position:absolute;border-radius:14px;overflow:hidden;isolation:isolate;left:0;bottom:0;width:330px;height:190px;backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(var(--f1),.78));clip-path:path('M0 36 Q0 22 14 22 H88 Q100 22 108 32 L118 46 Q124 54 136 54 H316 Q330 54 330 68 V176 Q330 190 316 190 H14 Q0 190 0 176 Z')}
+.st-pocket{position:absolute;left:0;bottom:0;width:330px;height:136px;border:none;background:none;padding:0 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:0 0 16px 16px}
+.st-pocket:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.st-glass{position:absolute;left:0;bottom:0;width:330px;height:190px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(var(--f2),.88));clip-path:path('M0 36 Q0 22 14 22 H88 Q100 22 108 32 L118 46 Q124 54 136 54 H316 Q330 54 330 68 V176 Q330 190 316 190 H14 Q0 190 0 176 Z');pointer-events:none}
+
+
+.cf-card{font-family:inherit;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;position:absolute;text-align:left;left:30px;width:270px;height:170px;border-radius:16px;box-sizing:border-box;padding:14px 16px;overflow:hidden;transition:transform .55s cubic-bezier(.2,.9,.25,1.15);box-shadow:0 10px 24px rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18)}
+.cf-sheen{position:absolute;right:-90px;top:-140px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+.cf-glass{position:absolute;border-radius:14px;overflow:hidden;isolation:isolate;left:0;bottom:0;width:330px;height:190px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(var(--f2),.85));clip-path:path('M0 36 Q0 22 14 22 H88 Q100 22 108 32 L118 46 Q124 54 136 54 H316 Q330 54 330 68 V176 Q330 190 316 190 H14 Q0 190 0 176 Z')}
+
+
+.st-scroll::-webkit-scrollbar{display:none}
+
+.hx-gb{width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:relative}
+.hx-gb:focus-visible,.hx-sw:focus-visible,.hx-tab:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+.hx-badge{position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%;background:#FF735F;box-shadow:0 0 0 1.2px #EBEBEB}
+.hx-theme{position:absolute;right:14px;top:110px;width:272px;padding:14px 14px 12px;box-sizing:border-box;border-radius:20px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);z-index:5;animation:hxin .32s cubic-bezier(.34,1.5,.5,1)}
+@keyframes hxin{from{transform:translateY(-6px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.hx-theme h2{margin:0 0 10px;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.hx-sws{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center}
+.hx-sw{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.hx-sw.on{box-shadow:0 0 0 2px var(--a1),inset 0 0 0 1px rgba(255,255,255,.5)}
+.hx-theme p{margin:10px 0 0;font:500 10px/1.45 'IBM Plex Mono',monospace}
+.hx-bar{margin:0 18px 22px;height:62px;box-sizing:border-box;padding:7px;border-radius:31px;display:flex;align-items:center;gap:4px;flex-shrink:0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hx-tab{flex:1;height:48px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#4A4A4A;text-decoration:none;font:500 11px/1 'IBM Plex Sans',system-ui,sans-serif}
+.hx-tab.on{flex:1.6;flex-direction:row;gap:8px;background:#141414;color:#FFFFFF;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.hx-tab.on svg{color:var(--a1)}
+.hx-card{background:rgba(20,20,20,.72);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@keyframes adIn{from{opacity:0}to{opacity:1}}@keyframes adUp{from{transform:translateY(100%)}to{transform:none}}
+.cf-plus{position:absolute;right:20px;bottom:20px;width:48px;height:48px;border-radius:24px;border:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .2s}
+.cf-plus:active{transform:scale(.92)}
+.acc-blue .st-front{position:absolute;border-radius:14px;overflow:hidden;isolation:isolate;left:0;bottom:0;width:330px;height:190px;backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(222,228,255,.78));clip-path:path('M0 36 Q0 22 14 22 H88 Q100 22 108 32 L118 46 Q124 54 136 54 H316 Q330 54 330 68 V176 Q330 190 316 190 H14 Q0 190 0 176 Z')}
+.acc-blue .st-glass{position:absolute;left:0;bottom:0;width:330px;height:190px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(226,231,255,.88));clip-path:path('M0 36 Q0 22 14 22 H88 Q100 22 108 32 L118 46 Q124 54 136 54 H316 Q330 54 330 68 V176 Q330 190 316 190 H14 Q0 190 0 176 Z');pointer-events:none}
+.acc-blue .cf-glass{position:absolute;border-radius:14px;overflow:hidden;isolation:isolate;left:0;bottom:0;width:330px;height:190px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(226,231,255,.85));clip-path:path('M0 36 Q0 22 14 22 H88 Q100 22 108 32 L118 46 Q124 54 136 54 H316 Q330 54 330 68 V176 Q330 190 316 190 H14 Q0 190 0 176 Z')}
+</style>
+</helmet>
+<div onClick="{{closeTheme}}" style="--a1:{{acc_a1}};--a1r:{{acc_a1r}};--a2:{{acc_a2}};--a3:{{acc_a3}};--a4:{{acc_a4}};--f1:{{acc_f1}};--f2:{{acc_f2}};--f3:{{acc_f3}};--f4:{{acc_f4}};--f5:{{acc_f5}};--c1:{{acc_c1}};--c2:{{acc_c2}};position:relative;width:390px;height:844px;box-sizing:border-box;background:{{bg}};color:#F4F4F4;font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden" class="{{accClass}}">
+  <div class="st-scroll" style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:62px 16px 20px;display:flex;flex-direction:column;gap:14px">
+    
+
+    <!-- Card folder component (exact), fixed height so the fan never pushes the layout -->
+    <span style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 6px">
+      <span style="display:flex;flex-direction:column;gap:4px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:1px;color:{{subTop}}">SETTINGS</span><span style="font:400 36px/40px 'Instrument Serif',serif;color:{{inkTop}}">Cards &amp; AI rules</span></span>
+      <span style="padding-top:6px"><button class="hx-gb" onClick="{{toggleTheme}}" aria-label="Background colour" aria-expanded="{{themeOpen}}" style="{{glass}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.6" stroke="{{icon}}" stroke-width="1.5"></circle><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2Z" fill="{{icon}}"></path></svg></button></span>
+    </span><div style="flex-shrink:0;border-radius:24px;background:transparent;height:400px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:30px;box-sizing:border-box">
+  <div style="position: relative; width: 330px; height: 300px; padding: 0; border: none; background: none; border-radius: 14px">
+    <svg width="330" height="250" viewBox="0 0 330 250" style="position:absolute;left:0;bottom:0;filter:drop-shadow(0 18px 30px rgba(var(--f5),.18))" aria-hidden="true">
+      <path d="M0 50 Q0 36 14 36 H196 Q208 36 216 26 L226 12 Q234 0 248 0 H316 Q330 0 330 14 V236 Q330 250 316 250 H14 Q0 250 0 236 Z" fill="var(--a3)"></path>
+    </svg>
+    <div style="position: absolute; left: 0; bottom: 0; width: 330px; height: 250px; border-radius: 13px">
+      <button onClick="{{pick1}}" aria-pressed="{{p1}}" aria-label="Card ending 4417" class="cf-card" style="outline:2px solid {{o1}};outline-offset:3px;cursor:pointer;top:20px;background:linear-gradient(135deg,#1C1C1C,#000000);color:#F4F4F4;transform:{{t1}}">
+        <div class="cf-sheen" style="background:rgba(255,255,255,.05)"></div>
+        <span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Instrument Serif',serif;font-size:19px">Lumen Bank</span><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;opacity:.7">EVERYDAY</span></span>
+        <span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:8px;opacity:.55;margin-top:2px">Used by You + <span style="color:var(--a1)">Muse</span></span>
+        <span style="position:absolute;left:16px;top:66px;width:34px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--c1),var(--c2))"></span>
+        <span style="position:absolute;left:16px;top:106px;font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:1px">•••• •••• •••• 4417</span>
+        <span style="position:absolute;left:16px;bottom:12px;font-size:11px;font-weight:500">SEA K.</span>
+        <span style="position:absolute;right:14px;bottom:10px;display:flex"><span style="width:22px;height:22px;border-radius:11px;background:var(--a1);opacity:.85"></span><span style="width:22px;height:22px;border-radius:11px;background:var(--a1);opacity:.45;margin-left:-9px"></span></span>
+      </button>
+      <button onClick="{{pick2}}" aria-pressed="{{p2}}" aria-label="Card ending 0932" class="cf-card" style="outline:2px solid {{o2}};outline-offset:3px;cursor:pointer;top:36px;background:linear-gradient(135deg,#EFEFEC,#BDBDB8);color:#111111;transform:{{t2}}">
+        <div class="cf-sheen" style="background:rgba(255,255,255,.3)"></div>
+        <span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Instrument Serif',serif;font-size:19px">Lumen Bank</span><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;opacity:.7">PLATINUM</span></span>
+        <span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:8px;opacity:.55;margin-top:2px">Used by You + Muse</span>
+        <span style="position:absolute;left:16px;top:66px;width:34px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--c1),var(--c2))"></span>
+        <span style="position:absolute;left:16px;top:106px;font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:1px">•••• •••• •••• 0932</span>
+        <span style="position:absolute;left:16px;bottom:12px;font-size:11px;font-weight:500">SEA K.</span>
+        <span style="position:absolute;right:14px;bottom:10px;display:flex"><span style="width:22px;height:22px;border-radius:11px;background:#111111;opacity:.8"></span><span style="width:22px;height:22px;border-radius:11px;background:#111111;opacity:.35;margin-left:-9px"></span></span>
+      </button>
+      <button onClick="{{pick3}}" aria-pressed="{{p3}}" aria-label="Card ending 7781" class="cf-card" style="outline:2px solid {{o3}};outline-offset:3px;cursor:pointer;top:52px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0A0A0A;transform:{{t3}}">
+        <div class="cf-sheen" style="background:rgba(255,255,255,.22)"></div>
+        <span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Instrument Serif',serif;font-size:19px">Lumen Bank</span><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;opacity:.7">AGENT CARD</span></span>
+        <span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:8px;opacity:.6;margin-top:2px">Virtual · AI only</span>
+        <span style="position:absolute;left:16px;top:66px;width:34px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--c1),var(--c2))"></span>
+        <span style="position:absolute;left:16px;top:106px;font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:1px">•••• •••• •••• 7781</span>
+        <span style="position:absolute;left:16px;bottom:12px;font-size:11px;font-weight:500">AI AGENT</span>
+        <span style="position:absolute;right:14px;bottom:10px;display:flex"><span style="width:22px;height:22px;border-radius:11px;background:#0A0A0A;opacity:.8"></span><span style="width:22px;height:22px;border-radius:11px;background:#0A0A0A;opacity:.35;margin-left:-9px"></span></span>
+      </button>
+      <div class="cf-glass"></div>
+      <button onClick="{{toggle}}" aria-expanded="{{openStr}}" aria-label="Open your cards" style="position:absolute;left:0;bottom:0;width:330px;height:136px;border:none;background:none;padding:0;cursor:pointer;font-family:inherit">
+      <span style="position:absolute;left:22px;bottom:22px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:var(--f3)">
+        <span style="font-size:17px;font-weight:500">Your cards</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px">{{cardCount}}</span>
+      </span>
+      </button>
+      <button class="cf-plus" onClick="{{openAdd}}" aria-label="Add a card" style="background:radial-gradient(circle at 35% 30%,#FFFFFF,var(--f4));box-shadow:0 6px 14px rgba(var(--f5),.2),inset 0 -2px 4px rgba(var(--f5),.15);color:var(--f3)">+</button>
+    </div>
+  </div>
+    </div>
+
+    <sc-if value="{{hasCard}}" hint-placeholder-val="{{ false }}">
+      <div class="hx-card" style="border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+        <span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 22px/26px 'Instrument Serif',serif">{{cardName}}</span><span style="font:400 20px/24px 'Instrument Serif',serif;color:var(--a1)">{{cardAmt}}</span></span>
+        <span style="font-size:12px;color:#A8A8A8">{{cardWho}}</span>
+        <span style="display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin-top:4px"><span style="flex:{{cardAi}};background:var(--a1)"></span><span style="flex:{{cardYou}};background:#F4F4F4"></span></span>
+      </div>
+    </sc-if>
+    <sc-if value="{{noCard}}" hint-placeholder-val="{{ true }}">
+      <span style="text-align:center;font:500 11px/1.4 'IBM Plex Mono',monospace;color:{{subMid}}">{{folderHint}}</span>
+    <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><span role="status" style="align-self:center;margin-top:-6px;padding:8px 14px;border-radius:16px;background:rgba(20,20,20,.82);color:#F4F4F4;font:500 12px/1 'IBM Plex Mono',monospace">✓ {{toast}}</span></sc-if>
+    </sc-if>
+
+    <!-- Category goals -->
+    <span style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px 0"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;color:{{subMid}}">CATEGORY GOALS</span><span style="font:500 11px/1 'IBM Plex Mono',monospace;color:{{subMid}}">{{goalNote}}</span></span>
+    <div class="hx-card" style="border-radius:22px;border:1px solid #1F1F1F;padding:6px 16px;display:flex;flex-direction:column">
+      <sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:{{g.line}}">
+          <span style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font:400 20px/22px 'Instrument Serif',serif">{{g.name}}</span><span style="font:500 11px/1.3 'IBM Plex Mono',monospace;color:#8D8D8D">{{g.spent}} spent</span></span>
+            <span style="display:flex;align-items:center;gap:6px">
+              <button onClick="{{g.minus}}" aria-label="{{g.minusLabel}}" style="width:30px;height:30px;border-radius:15px;border:1px solid #333333;background:none;color:#F4F4F4;font-size:16px">−</button>
+              <span style="width:64px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px">{{g.goal}}</span>
+              <button onClick="{{g.plus}}" aria-label="{{g.plusLabel}}" style="width:30px;height:30px;border-radius:15px;border:1px solid #333333;background:none;color:#F4F4F4;font-size:16px">+</button>
+            </span>
+          </span>
+          <span style="height:6px;border-radius:3px;background:#222222;overflow:hidden"><span style="display:block;height:6px;width:{{g.pct}};background:{{g.barColor}};transition:width .3s"></span></span>
+          <span style="font-size:12px;color:{{g.noteColor}}">{{g.note}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- AI rules -->
+    <span style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px 0"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;color:{{subMid}}">AI RULES</span><span style="font:500 11px/1 'IBM Plex Mono',monospace;color:{{subMid}}">{{rulesNote}}</span></span>
+    <sc-for list="{{agents}}" as="a" hint-placeholder-count="2">
+      <div class="hx-card" style="border-radius:22px;border:1px solid {{a.border}};padding:16px;display:flex;flex-direction:column;gap:14px;opacity:{{a.fade}};transition:opacity .3s">
+        <span style="display:flex;align-items:center;gap:10px">
+          <span style="width:36px;height:36px;border-radius:18px;background:{{a.dot}};color:#000000;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">{{a.initial}}</span>
+          <span style="flex:1;display:flex;flex-direction:column"><span style="font:400 22px/24px 'Instrument Serif',serif">{{a.name}}</span><span style="font-size:12px;color:#8D8D8D">{{a.status}}</span></span>
+          <button onClick="{{a.togglePause}}" role="switch" aria-checked="{{a.onStr}}" aria-label="{{a.switchLabel}}" style="width:50px;height:30px;border-radius:15px;border:none;background:{{a.swBg}};position:relative;padding:0"><span style="position:absolute;top:3px;left:{{a.swX}};width:24px;height:24px;border-radius:12px;background:#000000;transition:left .2s"></span></button>
+        </span>
+
+        <span style="display:flex;flex-direction:column;gap:8px">
+          <span style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:#C6C6C6">Monthly limit</span>
+            <span style="display:flex;align-items:center;gap:6px">
+              <button onClick="{{a.minus}}" aria-label="Lower limit" style="width:30px;height:30px;border-radius:15px;border:1px solid #333333;background:none;color:#F4F4F4;font-size:16px">−</button>
+              <span style="width:74px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px">{{a.limit}}</span>
+              <button onClick="{{a.plus}}" aria-label="Raise limit" style="width:30px;height:30px;border-radius:15px;border:1px solid #333333;background:none;color:#F4F4F4;font-size:16px">+</button>
+            </span></span>
+          <span style="height:6px;border-radius:3px;background:#222222;overflow:hidden"><span style="display:block;height:6px;width:{{a.pct}};background:{{a.barColor}}"></span></span>
+          <span style="font-size:12px;color:{{a.leftColor}}">{{a.left}}</span>
+        </span>
+
+        <span style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;color:#C6C6C6">Cards it can use</span>
+          <span style="display:flex;gap:6px;flex-wrap:wrap">
+            <sc-for list="{{a.cards}}" as="c" hint-placeholder-count="3">
+              <button onClick="{{c.toggle}}" aria-pressed="{{c.onStr}}" style="height:32px;padding:0 12px;border-radius:16px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font-family:'IBM Plex Mono',monospace;font-size:12px">{{c.label}}</button>
+            </sc-for>
+          </span></span>
+
+        <span style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;color:#C6C6C6">Can buy</span>
+          <span style="display:flex;gap:6px;flex-wrap:wrap">
+            <sc-for list="{{a.cats}}" as="c" hint-placeholder-count="4">
+              <button onClick="{{c.toggle}}" aria-pressed="{{c.onStr}}" style="height:32px;padding:0 12px;border-radius:16px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font-size:12px">{{c.label}}</button>
+            </sc-for>
+          </span></span>
+
+        <button onClick="{{a.toggleAsk}}" role="switch" aria-checked="{{a.askStr}}" style="display:flex;align-items:center;gap:10px;padding:0;border:none;background:none;color:#F4F4F4;text-align:left">
+          <span style="flex:1;font-size:13px;color:#C6C6C6">Ask me before buying over THB 1,000</span>
+          <span style="width:22px;height:22px;border-radius:6px;border:1.5px solid {{a.askBorder}};background:{{a.askBg}};color:#000000;font-size:14px;display:flex;align-items:center;justify-content:center">{{a.askTick}}</span>
+        </button>
+      </div>
+    </sc-for>
+  </div>
+
+  <nav class="hx-bar" aria-label="Main">
+    <a class="hx-tab" href="Home.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg>Home</a>
+    <a class="hx-tab" href="Flow.dc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6c8 0 10 12 18 12M3 12h18M3 18c8 0 10-12 18-12"></path></svg>Flow</a>
+    <span class="hx-tab on" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>Settings</span>
+  </nav>
+  <sc-if value="{{addOpen}}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{closeAdd}}" style="position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:6;animation:adIn .25s ease"></div>
+    <div role="dialog" aria-label="Add a card" class="hx-card" style="position:absolute;left:0;right:0;bottom:0;z-index:7;border-radius:28px 28px 0 0;padding:18px 18px 26px;display:flex;flex-direction:column;gap:14px;background:rgba(18,18,18,.94);animation:adUp .38s cubic-bezier(.2,.9,.25,1.1)">
+      <span style="align-self:center;width:38px;height:4px;border-radius:2px;background:#3A3A3A"></span>
+      <span style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column;gap:3px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:1px;color:#8D8D8D">NEW CARD</span><span style="font:400 28px/30px 'Instrument Serif',serif">Add a card</span></span>
+        <button onClick="{{closeAdd}}" aria-label="Close" style="width:34px;height:34px;border-radius:17px;border:1px solid #333333;background:none;color:#F4F4F4;font-size:18px;line-height:1">×</button></span>
+      <span style="position:relative;align-self:center;width:250px;height:150px;border-radius:14px;box-sizing:border-box;padding:12px 14px;background:{{pvBg}};color:{{pvInk}};box-shadow:0 10px 24px rgba(0,0,0,.4);overflow:hidden">
+        <span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 18px/1 'Instrument Serif',serif">{{pvBank}}</span><span style="font:500 8px/1 'IBM Plex Mono',monospace;letter-spacing:1px;opacity:.7">{{pvType}}</span></span>
+        <span style="position:absolute;left:14px;top:56px;width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,var(--c1),var(--c2))"></span>
+        <span style="position:absolute;left:14px;top:92px;font:500 14px/1 'IBM Plex Mono',monospace;letter-spacing:1px">•••• •••• •••• {{pvLast}}</span>
+        <span style="position:absolute;left:14px;bottom:11px;font:500 9px/1 'IBM Plex Mono',monospace;opacity:.7">{{pvWho}}</span>
+      </span>
+      <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#C6C6C6">Bank / card name</span>
+        <input onInput="{{inName}}" onChange="{{commit}}" value="{{fName}}" placeholder="e.g. Lumen Bank" style="height:40px;border-radius:12px;border:1px solid #333333;background:#0E0E0E;color:#F4F4F4;padding:0 12px;font:400 14px 'IBM Plex Sans',sans-serif;outline:none"></label>
+      <span style="display:flex;gap:10px">
+        <label style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#C6C6C6">Last 4 digits</span>
+          <input onInput="{{inLast}}" onChange="{{commit}}" value="{{fLast}}" inputmode="numeric" maxlength="4" placeholder="0000" aria-describedby="ad-err" style="height:40px;border-radius:12px;border:1px solid {{lastBorder}};background:#0E0E0E;color:#F4F4F4;padding:0 12px;font:500 15px 'IBM Plex Mono',monospace;letter-spacing:2px;outline:none;width:100%;box-sizing:border-box"></label>
+        <span style="flex:1.3;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#C6C6C6">Monthly credit line</span>
+          <span style="height:40px;display:flex;align-items:center;justify-content:space-between;border-radius:12px;border:1px solid #333333;padding:0 4px">
+            <button onClick="{{lineMinus}}" aria-label="Lower credit line" style="width:30px;height:30px;border-radius:15px;border:none;background:none;color:#F4F4F4;font-size:16px">−</button>
+            <span style="font:500 13px/1 'IBM Plex Mono',monospace">{{fLine}}</span>
+            <button onClick="{{linePlus}}" aria-label="Raise credit line" style="width:30px;height:30px;border-radius:15px;border:none;background:none;color:#F4F4F4;font-size:16px">+</button></span></span>
+      </span>
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#C6C6C6">Card type</span>
+        <span style="display:flex;gap:6px"><sc-for list="{{types}}" as="c" hint-placeholder-count="2"><button onClick="{{c.pick}}" aria-pressed="{{c.onStr}}" style="height:32px;padding:0 14px;border-radius:16px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font-size:12px">{{c.label}}</button></sc-for></span></span>
+      <span style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#C6C6C6">Who can use it</span>
+        <span style="display:flex;gap:6px"><sc-for list="{{whos}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" aria-pressed="{{c.onStr}}" style="height:32px;padding:0 14px;border-radius:16px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font-size:12px">{{c.label}}</button></sc-for></span></span>
+      <span id="ad-err" style="font:500 11px/1.4 'IBM Plex Mono',monospace;color:{{errColor}}">{{errText}}</span>
+      <button onClick="{{saveAdd}}" style="height:48px;border-radius:24px;border:none;background:var(--a1);color:#0A0A0A;font:500 15px 'IBM Plex Sans',sans-serif">Add card</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{themeOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="hx-theme" role="dialog" aria-label="Background colour" style="{{panel}}">
+      <h2 style="color:{{panelInk}}">Background</h2>
+      <div class="hx-sws">
+        <sc-for list="{{themes}}" as="t" hint-placeholder-count="7">
+          <button class="hx-sw {{t.on}}" onClick="{{t.pick}}" aria-label="{{t.name}}" aria-pressed="{{t.pressed}}" style="background:{{t.bg}}"></button>
+        </sc-for>
+      </div>
+      <p style="color:{{panelSub}}">Gradients only. On a dark background the text and icons switch to white, so nothing sinks.</p>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+window.__ACC = { lime: { a1:'#D4F55B', a1r:'212,245,91', a2:'#9DB83F', a3:'#FFDD61', a4:'#FF8A65', glow:'#FFFFFF', f1:'255,244,200', f2:'255,248,214', f3:'#5A4A10', f4:'#F2E3A8', f5:'120,90,0', c1:'#E8D9A8', c2:'#B89B5E' }, blue: { a1:'#8FA4FF', a1r:'143,164,255', a2:'#6E5BE6', a3:'#AEB9FF', a4:'#E08AD8', glow:'#8FA4FF', f1:'222,228,255', f2:'226,231,255', f3:'#22285E', f4:'#DCE2FF', f5:'40,50,140', c1:'#E3E7FA', c2:'#99A3CC' } };
+window.__A = window.__ACC.lime;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // shared theme kit (same as Home): gradients only, text flips to white on dark
+    this.themes = [
+      { acc: 'lime', id: 'mist', name: 'Mist', stops: [['#ABABAB', 29], ['#555555', 86]] },
+      { acc: 'lime', id: 'graphite', name: 'Graphite', stops: [['#080808', 21], ['#545454', 80], ['#ABABAB', 100]] },
+      { acc: 'lime', id: 'dusk', name: 'Dusk', stops: [['#120E24', 15], ['#3D3470', 60], ['#A79FD6', 100]] },
+      { acc: 'lime', id: 'sea', name: 'Deep sea', stops: [['#04161D', 12], ['#1E4B57', 60], ['#86B6C0', 100]] },
+      { acc: 'lime', id: 'slate', name: 'Blue grey', stops: [['#27313D', 14], ['#56677C', 60], ['#B3C0CF', 100]] },
+      { acc: 'lime', id: 'lime', name: 'Lime haze', stops: [['#E9F3BE', 10], ['#BFD08A', 60], ['#7E8C5A', 100]] },
+      { acc: 'lime', id: 'blush', name: 'Blush', stops: [['#F2E4E1', 10], ['#CDB0AC', 60], ['#7B6461', 100]] },
+      { acc: 'blue', id: 'cloud', name: 'Cloud', stops: [['#F7F7FA', 10], ['#E6E9F7', 60], ['#C9D0F2', 100]] },
+      { acc: 'blue', id: 'peri', name: 'Periwinkle', stops: [['#E9EDFF', 10], ['#B7C2FA', 60], ['#7D8FE8', 100]] },
+      { acc: 'blue', id: 'lilac', name: 'Lilac', stops: [['#F4EEFB', 10], ['#D9C8F2', 60], ['#A68CE0', 100]] },
+      { acc: 'blue', id: 'indigo', name: 'Indigo', stops: [['#0C1030', 14], ['#283A9C', 60], ['#9AA8EE', 100]] },
+      { acc: 'blue', id: 'violet', name: 'Violet', stops: [['#160C38', 14], ['#4B34B8', 60], ['#D7B6F0', 100]] },
+      { acc: 'blue', id: 'ocean', name: 'Ocean', stops: [['#06173A', 12], ['#1E4FB8', 60], ['#A9C7F5', 100]] },
+      { acc: 'blue', id: 'midnight', name: 'Midnight', stops: [['#05060F', 20], ['#1A1F4D', 75], ['#6A76C9', 100]] }
+    ];
+    let th = 'mist'; try { th = localStorage.getItem('hx-theme-mix') || 'mist'; } catch (e) {}
+    if (!this.themes.some((t) => t.id === th)) th = 'mist';
+    this.SPENT = { food: 3000, home: 3500, fashion: 2600, other: 1400 };
+    this.form = { name: '', last: '' };
+    this.state = {
+      open: false, card: null,
+      ag: {
+        muse: { on: true, limit: 6000, spent: 4600, cards: { c1: true, c2: true, c3: false }, cats: { food: true, home: true, fashion: false, other: true }, ask: true },
+        errand: { on: true, limit: 3000, spent: 2100, cards: { c1: false, c2: false, c3: true }, cats: { food: false, home: true, fashion: true, other: true }, ask: false }
+      },
+      add: { open: false, name: '', last: '', line: 30000, type: 'Physical', who: { you: true, muse: false, errand: false }, err: '' }, extra: [], toast: '',
+      goals: { food: 3500, home: 3000, fashion: 2000, other: 1500 },
+      theme: th, themeOpen: false
+    };
+  }
+
+  grad(t) { return 'linear-gradient(180deg,' + t.stops.map(([c, p]) => c + ' ' + p + '%').join(',') + ')'; }
+  at(t, f) {
+    const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const s = t.stops, p = f * 100;
+    if (p <= s[0][1]) return hex(s[0][0]); if (p >= s[s.length - 1][1]) return hex(s[s.length - 1][0]);
+    for (let i = 0; i < s.length - 1; i++) if (p >= s[i][1] && p <= s[i + 1][1]) { const k = (p - s[i][1]) / (s[i + 1][1] - s[i][1]), a = hex(s[i][0]), b = hex(s[i + 1][0]); return a.map((v, j) => v + (b[j] - v) * k); }
+    return hex(s[0][0]);
+  }
+  dark(t, f) { const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const [r, g, b] = this.at(t, f).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.18; }
+  themeVals(yTop, yMid) {
+    const s = this.state, T = this.themes.find((t) => t.id === s.theme), dTop = this.dark(T, yTop / 844), dMid = this.dark(T, yMid / 844);
+    return {
+      bg: this.grad(T),
+      inkTop: dTop ? '#FFFFFF' : '#1C1C1C', subTop: dTop ? 'rgba(255,255,255,.72)' : 'rgba(28,28,28,.66)',
+      inkMid: dMid ? '#FFFFFF' : '#1C1C1C', subMid: dMid ? 'rgba(255,255,255,.75)' : 'rgba(28,28,28,.68)',
+      glass: dTop ? 'background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.32);box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.25)' : 'background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.22));border:1px solid rgba(255,255,255,.75);box-shadow:0 3px 8px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.7)',
+      icon: dTop ? '#FFFFFF' : '#1C1C1C',
+      panel: dTop ? 'background:rgba(20,20,24,.55);border:1px solid rgba(255,255,255,.18)' : 'background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(0,0,0,.15)',
+      panelInk: dTop ? '#FFFFFF' : '#1C1C1C', panelSub: dTop ? 'rgba(255,255,255,.7)' : 'rgba(28,28,28,.65)',
+      themeOpen: s.themeOpen,
+      themes: this.themes.map((t) => ({ name: t.name, bg: this.grad(t), on: t.id === s.theme ? 'on' : '', pressed: t.id === s.theme ? 'true' : 'false',
+        pick: (e) => { e.stopPropagation(); try { localStorage.setItem('hx-theme-mix', t.id); } catch (err) {} this.setState({ theme: t.id }); } })),
+      toggleTheme: (e) => { e.stopPropagation(); this.setState({ themeOpen: !s.themeOpen }); },
+      closeTheme: (e) => { if (s.themeOpen && !(e.target.closest && e.target.closest('.hx-theme,.hx-gb'))) this.setState({ themeOpen: false }); }
+    };
+  }
+  upd(id, fn) { const ag = JSON.parse(JSON.stringify(this.state.ag)); fn(ag[id]); this.setState({ ag }); }
+  renderVals() {
+    const __T = (this.themes || []).find((t) => t.id === (this.state && this.state.theme)) || (this.themes || [])[0] || {};
+    window.__A = window.__ACC[__T.acc === 'blue' ? 'blue' : 'lime'];
+    const __acc = { accClass: __T.acc === 'blue' ? 'acc-blue' : 'acc-lime', acc_a1: window.__A.a1, acc_a1r: window.__A.a1r, acc_a2: window.__A.a2, acc_a3: window.__A.a3, acc_a4: window.__A.a4, acc_f1: window.__A.f1, acc_f2: window.__A.f2, acc_f3: window.__A.f3, acc_f4: window.__A.f4, acc_f5: window.__A.f5, acc_c1: window.__A.c1, acc_c2: window.__A.c2 };
+    const s = this.state, o = s.open, fmt = (v) => 'THB ' + v.toLocaleString('en-US');
+    const CARD = { c1: { name: 'Lumen Everyday ••4417', amt: 4600, ai: 3100, who: 'Used by You and Muse' }, c2: { name: 'Lumen Platinum ••0932', amt: 3800, ai: 1500, who: 'Used by You and Muse' }, c3: { name: 'Lumen Agent Card ••7781', amt: 2100, ai: 2100, who: 'Virtual card · only AI Agent can use it' } };
+    const pick = (id) => () => o ? this.setState({ card: s.card === id ? null : id }) : this.setState({ open: true });
+    const sel = s.card ? CARD[s.card] : null;
+    const tf = (open, sel, y, r) => open ? 'translateY(' + y + 'px) rotate(' + r + 'deg)' + (sel ? ' scale(1.03)' : '') : 'none';
+    const chip = (on) => ({ border: on ? window.__A.a1 : '#333333', bg: on ? ('rgba('+window.__A.a1r+',0.12)') : 'transparent', fg: on ? window.__A.a1 : '#8D8D8D', onStr: on ? 'true' : 'false' });
+    const AG = [['muse', 'Muse', 'M', window.__A.a1], ['errand', 'AI Agent', 'A', window.__A.a2]];
+    return Object.assign({}, __acc, Object.assign(this.themeVals(90, 470), {
+      toggle: () => this.setState({ open: !o, card: o ? null : s.card }),
+      openStr: o ? 'true' : 'false', plusRot: o ? 'rotate(45deg)' : 'none', pe: o ? 'auto' : 'none',
+      t1: o ? 'translateY(-140px) rotate(-5deg)' + (s.card === 'c1' ? ' scale(1.04)' : '') : 'none', t2: o ? 'translateY(-93px) rotate(1deg)' + (s.card === 'c2' ? ' scale(1.04)' : '') : 'none', t3: o ? 'translateY(-46px) rotate(6deg)' + (s.card === 'c3' ? ' scale(1.04)' : '') : 'none',
+      pocketHint: o ? 'tap to close' : 'tap to open',
+      o1: s.card === 'c1' ? window.__A.a1 : 'transparent', o2: s.card === 'c2' ? window.__A.a1 : 'transparent', o3: s.card === 'c3' ? '#F4F4F4' : 'transparent',
+      p1: s.card === 'c1' ? 'true' : 'false', p2: s.card === 'c2' ? 'true' : 'false', p3: s.card === 'c3' ? 'true' : 'false',
+      pick1: pick('c1'), pick2: pick('c2'), pick3: pick('c3'),
+      hasCard: !!sel, noCard: !sel,
+      folderHint: o ? 'Tap a card to see who uses it' : 'Tap the folder to see your cards',
+      cardName: sel ? sel.name : '', cardAmt: sel ? fmt(sel.amt) : '', cardWho: sel ? sel.who + ' · AI ' + fmt(sel.ai) : '',
+      cardAi: sel ? sel.ai : 0, cardYou: sel ? sel.amt - sel.ai : 0,
+      addOpen: s.add.open,
+      openAdd: (e) => { e.stopPropagation(); this.form = { name: '', last: '' }; this.setState({ add: { open: true, name: '', last: '', line: 30000, type: 'Physical', who: { you: true, muse: false, errand: false }, err: '' } }); },
+      closeAdd: () => this.setState({ add: Object.assign({}, s.add, { open: false }) }),
+      inName: (e) => { this.form.name = e.target.value; },
+      inLast: (e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 4); if (v !== e.target.value) e.target.value = v; this.form.last = v; },
+      commit: () => this.setState({ add: Object.assign({}, s.add, { name: this.form.name, last: this.form.last, err: '' }) }),
+      fName: s.add.name, fLast: s.add.last, fLine: s.add.line.toLocaleString('en-US'),
+      lineMinus: () => this.setState({ add: Object.assign({}, s.add, this.form, { line: Math.max(5000, s.add.line - 5000) }) }),
+      linePlus: () => this.setState({ add: Object.assign({}, s.add, this.form, { line: Math.min(500000, s.add.line + 5000) }) }),
+      types: ['Physical', 'Virtual'].map((label) => Object.assign({ label, pick: () => this.setState({ add: Object.assign({}, s.add, this.form, { type: label }) }) }, chip(s.add.type === label))),
+      whos: [['you', 'You'], ['muse', 'Muse'], ['errand', 'AI Agent']].map(([k, label]) => Object.assign({ label, pick: () => this.setState({ add: Object.assign({}, s.add, this.form, { who: Object.assign({}, s.add.who, { [k]: !s.add.who[k] }) }) }) }, chip(s.add.who[k]))),
+      pvBank: s.add.name || 'Your bank', pvLast: s.add.last || '····', pvType: s.add.type.toUpperCase() + ' · THB ' + s.add.line.toLocaleString('en-US') + '/MO',
+      pvWho: (['you', 'muse', 'errand'].filter((k) => s.add.who[k]).map((k) => ({ you: 'YOU', muse: 'MUSE', errand: 'AI AGENT' })[k]).join(' + ')) || 'NOBODY YET',
+      pvBg: s.add.type === 'Virtual' ? ('linear-gradient(135deg,'+window.__A.a1+','+window.__A.a2+')') : 'linear-gradient(135deg,#2A2A2A,#050505)', pvInk: s.add.type === 'Virtual' ? '#0A0A0A' : '#F4F4F4',
+      lastBorder: s.add.err ? window.__A.a4 : '#333333', errText: s.add.err || 'Only the last 4 digits are kept in the app.', errColor: s.add.err ? window.__A.a4 : '#6E6E6E',
+      saveAdd: () => {
+        const f = Object.assign({}, s.add, this.form);
+        if (!/^\d{4}$/.test(f.last)) { this.setState({ add: Object.assign(f, { err: 'Enter the last 4 digits of the card.' }) }); return; }
+        const id = 'x' + f.last, ag = JSON.parse(JSON.stringify(s.ag)); ag.muse.cards[id] = !!f.who.muse; ag.errand.cards[id] = !!f.who.errand;
+        this.setState({ ag, extra: s.extra.concat([{ id, last: f.last, name: f.name || 'New card', ai: !!(f.who.muse || f.who.errand) }]), add: Object.assign(f, { open: false }), toast: 'Card ••' + f.last + ' added' });
+        clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600);
+      },
+      cardCount: (3 + s.extra.length) + ' cards · ' + (2 + s.extra.filter((x) => x.ai).length) + ' used by AI',
+      toast: s.toast, hasToast: !!s.toast,
+      goalNote: (() => { const n = ['food', 'home', 'fashion', 'other'].filter((k) => this.SPENT[k] > s.goals[k]).length; return n ? n + ' over goal' : 'all on track'; })(),
+      goals: [['food', 'Food'], ['home', 'Home'], ['fashion', 'Fashion'], ['other', 'Other']].map(([k, name], i) => {
+        const goal = s.goals[k], spent = this.SPENT[k], pct = Math.round(spent / goal * 100), set = (d) => () => this.setState({ goals: Object.assign({}, s.goals, { [k]: Math.min(20000, Math.max(500, goal + d)) }) });
+        return { name, spent: fmt(spent), goal: goal.toLocaleString('en-US'), line: i ? '1px solid #1F1F1F' : 'none',
+          minus: set(-500), plus: set(500), minusLabel: 'Lower ' + name + ' goal', plusLabel: 'Raise ' + name + ' goal',
+          pct: Math.min(100, pct) + '%', barColor: pct > 100 ? window.__A.a4 : pct >= 80 ? window.__A.a3 : window.__A.a1,
+          note: pct > 100 ? 'Over goal by ' + fmt(spent - goal) : fmt(goal - spent) + ' left · ' + pct + '% used', noteColor: pct > 100 ? window.__A.a4 : pct >= 80 ? window.__A.a3 : '#8D8D8D' };
+      }),
+      rulesNote: s.card ? 'Showing agents on ' + s.card.replace('c1', '••4417').replace('c2', '••0932').replace('c3', '••7781') : '2 agents',
+      agents: AG.map(([id, name, initial, dot]) => {
+        const a = s.ag[id], uses = !s.card || a.cards[s.card], left = a.limit - a.spent, pct = Math.min(100, Math.round(a.spent / a.limit * 100));
+        return {
+          name, initial, dot: a.on ? dot : '#333333',
+          status: a.on ? fmt(a.spent) + ' spent this month' : 'Paused · can’t buy anything',
+          border: s.card && uses ? window.__A.a1 : '#1F1F1F', fade: uses ? (a.on ? 1 : 0.55) : 0.3,
+          onStr: a.on ? 'true' : 'false', switchLabel: 'Let ' + name + ' spend', swBg: a.on ? window.__A.a1 : '#333333', swX: a.on ? '23px' : '3px',
+          togglePause: () => this.upd(id, (x) => { x.on = !x.on; }),
+          limit: a.limit.toLocaleString('en-US'),
+          minus: () => this.upd(id, (x) => { x.limit = Math.max(1000, x.limit - 500); }),
+          plus: () => this.upd(id, (x) => { x.limit = Math.min(20000, x.limit + 500); }),
+          pct: pct + '%', barColor: pct >= 90 ? window.__A.a4 : pct >= 80 ? window.__A.a3 : window.__A.a1,
+          left: left >= 0 ? fmt(left) + ' left · alert at 80%' : 'Over limit by ' + fmt(-left), leftColor: pct >= 80 ? window.__A.a3 : '#8D8D8D',
+          cards: [['c1', '••4417'], ['c2', '••0932'], ['c3', '••7781']].concat(s.extra.map((x) => [x.id, '••' + x.last])).map(([cid, label]) => Object.assign({ label, toggle: () => this.upd(id, (x) => { x.cards[cid] = !x.cards[cid]; }) }, chip(!!a.cards[cid]))),
+          cats: [['food', 'Food'], ['home', 'Home'], ['fashion', 'Fashion'], ['other', 'Other']].map(([k, label]) => Object.assign({ label, toggle: () => this.upd(id, (x) => { x.cats[k] = !x.cats[k]; }) }, chip(a.cats[k]))),
+          askStr: a.ask ? 'true' : 'false', toggleAsk: () => this.upd(id, (x) => { x.ask = !x.ask; }),
+          askBorder: a.ask ? window.__A.a1 : '#555555', askBg: a.ask ? window.__A.a1 : 'transparent', askTick: a.ask ? '✓' : ''
+        };
+      })
+    }));
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+{
+  "font": {
+    "display": "Instrument Serif 400",
+    "body": "IBM Plex Sans 400/500",
+    "mono": "IBM Plex Mono 500",
+    "label": "Blinker 600 (ring labels)",
+    "digits": "Bitcount Single 600 (if used)"
+  },
+  "screen": {
+    "width": 390,
+    "height": 844,
+    "paddingX": 24
+  },
+  "accent": {
+    "lime": {
+      "a1": "#D4F55B",
+      "a2": "#9DB83F",
+      "a3": "#FFDD61",
+      "a4": "#FF8A65",
+      "folder": "#F2E3A8",
+      "onAccent": "#141414"
+    },
+    "blue": {
+      "a1": "#8FA4FF",
+      "a2": "#6E5BE6",
+      "a3": "#AEB9FF",
+      "a4": "#E08AD8",
+      "folder": "#DCE2FF",
+      "onAccent": "#0B1240"
+    }
+  },
+  "ink": {
+    "onLight": "#1C1C1C",
+    "onLightSub": "rgba(28,28,28,.66)",
+    "onDark": "#FFFFFF",
+    "onDarkSub": "rgba(255,255,255,.72)",
+    "rule": "background luminance < 0.18 => onDark"
+  },
+  "surface": {
+    "card": "#2E2E2E (dark summary card)",
+    "tabBar": "glass, blur 14px",
+    "pillActive": "#141414"
+  },
+  "radius": {
+    "card": 20,
+    "pill": 999,
+    "folder": 14,
+    "phone": 44
+  },
+  "themes": [
+    {
+      "id": "mist",
+      "name": "Mist",
+      "accentFamily": "lime",
+      "gradientStops": [
+        {
+          "color": "#ABABAB",
+          "pos": 29
+        },
+        {
+          "color": "#555555",
+          "pos": 86
+        }
+      ]
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "accentFamily": "lime",
+      "gradientStops": [
+        {
+          "color": "#080808",
+          "pos": 21
+        },
+        {
+          "color": "#545454",
+          "pos": 80
+        },
+        {
+          "color": "#ABABAB",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "accentFamily": "lime",
+      "gradientStops": [
+        {
+          "color": "#120E24",
+          "pos": 15
+        },
+        {
+          "color": "#3D3470",
+          "pos": 60
+        },
+        {
+          "color": "#A79FD6",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "sea",
+      "name": "Deep sea",
+      "accentFamily": "lime",
+      "gradientStops": [
+        {
+          "color": "#04161D",
+          "pos": 12
+        },
+        {
+          "color": "#1E4B57",
+          "pos": 60
+        },
+        {
+          "color": "#86B6C0",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "slate",
+      "name": "Blue grey",
+      "accentFamily": "lime",
+      "gradientStops": [
+        {
+          "color": "#27313D",
+          "pos": 14
+        },
+        {
+          "color": "#56677C",
+          "pos": 60
+        },
+        {
+          "color": "#B3C0CF",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "lime",
+      "name": "Lime haze",
+      "accentFamily": "lime",
+      "gradientStops": [
+        {
+          "color": "#E9F3BE",
+          "pos": 10
+        },
+        {
+          "color": "#BFD08A",
+          "pos": 60
+        },
+        {
+          "color": "#7E8C5A",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "blush",
+      "name": "Blush",
+      "accentFamily": "lime",
+      "gradientStops": [
+        {
+          "color": "#F2E4E1",
+          "pos": 10
+        },
+        {
+          "color": "#CDB0AC",
+          "pos": 60
+        },
+        {
+          "color": "#7B6461",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud",
+      "accentFamily": "blue",
+      "gradientStops": [
+        {
+          "color": "#F7F7FA",
+          "pos": 10
+        },
+        {
+          "color": "#E6E9F7",
+          "pos": 60
+        },
+        {
+          "color": "#C9D0F2",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "peri",
+      "name": "Periwinkle",
+      "accentFamily": "blue",
+      "gradientStops": [
+        {
+          "color": "#E9EDFF",
+          "pos": 10
+        },
+        {
+          "color": "#B7C2FA",
+          "pos": 60
+        },
+        {
+          "color": "#7D8FE8",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "lilac",
+      "name": "Lilac",
+      "accentFamily": "blue",
+      "gradientStops": [
+        {
+          "color": "#F4EEFB",
+          "pos": 10
+        },
+        {
+          "color": "#D9C8F2",
+          "pos": 60
+        },
+        {
+          "color": "#A68CE0",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "indigo",
+      "name": "Indigo",
+      "accentFamily": "blue",
+      "gradientStops": [
+        {
+          "color": "#0C1030",
+          "pos": 14
+        },
+        {
+          "color": "#283A9C",
+          "pos": 60
+        },
+        {
+          "color": "#9AA8EE",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "accentFamily": "blue",
+      "gradientStops": [
+        {
+          "color": "#160C38",
+          "pos": 14
+        },
+        {
+          "color": "#4B34B8",
+          "pos": 60
+        },
+        {
+          "color": "#D7B6F0",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "accentFamily": "blue",
+      "gradientStops": [
+        {
+          "color": "#06173A",
+          "pos": 12
+        },
+        {
+          "color": "#1E4FB8",
+          "pos": 60
+        },
+        {
+          "color": "#A9C7F5",
+          "pos": 100
+        }
+      ]
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight",
+      "accentFamily": "blue",
+      "gradientStops": [
+        {
+          "color": "#05060F",
+          "pos": 20
+        },
+        {
+          "color": "#1A1F4D",
+          "pos": 75
+        },
+        {
+          "color": "#6A76C9",
+          "pos": 100
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "popIn": {
+      "keyframes": "translateY(-6px) scale(.96), opacity 0 -> none, 1",
+      "duration": 320,
+      "easing": "cubic-bezier(.34,1.5,.5,1)",
+      "use": "theme picker, menus"
+    },
+    "stateFade": {
+      "property": "opacity",
+      "duration": 280,
+      "easing": "ease",
+      "use": "Home wheel state images crossfade when a slice / payer is tapped"
+    },
+    "tapRipple": {
+      "keyframes": "scale(.3), opacity 1 -> scale(1.4), opacity 0",
+      "duration": 500,
+      "easing": "ease-out",
+      "use": "tap feedback on wheel"
+    },
+    "cardSlide": {
+      "property": "transform",
+      "duration": 550,
+      "easing": "cubic-bezier(.2,.9,.25,1.15)",
+      "use": "summary card carousel / card folder"
+    },
+    "spring": {
+      "property": "transform",
+      "duration": 450,
+      "easing": "cubic-bezier(.34,1.7,.5,1)",
+      "use": "folder open, card fan-out"
+    },
+    "sheetUp": {
+      "keyframes": "translateY(100%) -> 0",
+      "duration": 380,
+      "easing": "cubic-bezier(.2,.9,.25,1.1)",
+      "use": "Add card sheet"
+    },
+    "sheetScrim": {
+      "keyframes": "opacity 0 -> 1",
+      "duration": 250,
+      "easing": "ease"
+    },
+    "flowFocus": {
+      "properties": "opacity, filter(glow)",
+      "duration": 350,
+      "use": "Flow: selected strand glows, others dim"
+    },
+    "barGrow": {
+      "property": "width",
+      "duration": 300,
+      "use": "progress / spend bars"
+    },
+    "graph": {
+      "type": "3D force layout, auto-spin; drag rotates (yaw/pitch * 0.012 per px); tap a dot focuses its links"
+    }
+  }
+}

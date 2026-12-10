@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Spend Tracker — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@600&amp;family=Instrument+Serif&amp;family=Blinker:wght@600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;min-height:100%}
+.hx-st{position:absolute;left:0;top:0;width:390px;height:844px;user-select:none;transition:opacity .28s ease}
+.hx-hot{position:absolute;display:block;border-radius:24px;-webkit-tap-highlight-color:transparent}
+.hx-hot:focus-visible,.hx-gb:focus-visible,.hx-sw:focus-visible,.hx-pill:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+.hx-dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(var(--a1r),.35);pointer-events:none;animation:hx .5s ease-out forwards}
+@keyframes hx{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.hx-strip{position:absolute;left:0;top:490px;width:390px;height:218px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;display:flex;gap:5px;padding:0 15.5px;box-sizing:border-box;scrollbar-width:none;overscroll-behavior-x:contain}
+.hx-strip::-webkit-scrollbar{display:none}
+.hx-slide{flex:0 0 359px;height:218px;scroll-snap-align:center;position:relative;overflow:hidden;transform:scale(.88);opacity:.7;transition:transform .45s cubic-bezier(.34,1.7,.5,1),opacity .3s ease}
+.hx-slide.on{transform:scale(1);opacity:1}.hx-slide.l{transform-origin:right center}.hx-slide.r{transform-origin:left center}
+.hx-slide img{display:block;user-select:none;-webkit-user-drag:none}
+.hx-dots{position:absolute;left:0;right:0;top:716px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.hx-dots i{width:5px;height:5px;border-radius:3px;transition:width .2s,background .2s}
+.hx-dots i.on{width:14px}
+.hx-gb{position:absolute;top:68px;width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hx-gb svg{display:block}
+.hx-badge{position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%;background:#FF735F;box-shadow:0 0 0 1.2px #EBEBEB}
+.hx-pill{position:absolute;left:24px;top:112px;height:22px;border:0;padding:0 4px 0 0;background:transparent;cursor:pointer;display:flex;align-items:center;gap:7px;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;white-space:nowrap}
+.hx-pill i{width:6px;height:6px;border-radius:50%;background:#FF735F;flex-shrink:0}
+.hx-pill b{font-weight:500;opacity:.62}
+.hx-theme{position:absolute;right:14px;top:110px;width:272px;padding:14px 14px 12px;box-sizing:border-box;border-radius:20px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:hxin .32s cubic-bezier(.34,1.5,.5,1)}
+@keyframes hxin{from{transform:translateY(-6px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.hx-theme h2{margin:0 0 10px;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.hx-sws{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center}
+.hx-sw{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.hx-sw.on{box-shadow:0 0 0 2px var(--a1),inset 0 0 0 1px rgba(255,255,255,.5)}
+.hx-theme p{margin:10px 0 0;font:500 10px/1.45 'IBM Plex Mono',monospace}
+.hx-ctr{position:absolute;left:135px;width:120px;text-align:center;pointer-events:none;transition:opacity .28s ease}
+</style>
+</helmet>
+<div style="--a1:{{acc_a1}};--a1r:{{acc_a1r}};--a2:{{acc_a2}};--a3:{{acc_a3}};--a4:{{acc_a4}};--f1:{{acc_f1}};--f2:{{acc_f2}};--f3:{{acc_f3}};--f4:{{acc_f4}};--f5:{{acc_f5}};--c1:{{acc_c1}};--c2:{{acc_c2}};min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;background:#141414" class="{{accClass}}">
+<div onClick="{{tap}}" style="position:relative;width:390px;height:844px;overflow:hidden;flex-shrink:0;background:{{bg}}">
+    <img src="{{im0}}" alt="" data-s="total" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_total}}">
+    <img src="{{im1}}" alt="" data-s="default" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_default}}">
+    <img src="{{im2}}" alt="" data-s="home" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_home}}">
+    <img src="{{im3}}" alt="" data-s="fashion" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_fashion}}">
+    <img src="{{im4}}" alt="" data-s="food" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_food}}">
+    <img src="{{im5}}" alt="" data-s="other" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_other}}">
+    <img src="{{im6}}" alt="" data-s="c1" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_c1}}">
+    <img src="{{im7}}" alt="" data-s="c2" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_c2}}">
+    <img src="{{im8}}" alt="" data-s="c3" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_c3}}">
+    <img src="{{im9}}" alt="" data-s="you" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_you}}">
+    <img src="{{im10}}" alt="" data-s="muse" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_muse}}">
+    <img src="{{im11}}" alt="" data-s="errand" width="390" height="844" draggable="false" class="hx-st" style="opacity:{{op_errand}}">
+    <img src="/_blob/047c091562d7f81e38c6f49441c09829" alt="" draggable="false" style="position:absolute;left:218px;top:238px;width:44px;height:24px;pointer-events:none;transition:opacity .28s;opacity:{{lw_c1}}">
+    <img src="/_blob/79941ea3c96b6f26c4b64d1fe809ac1f" alt="" draggable="false" style="position:absolute;left:205px;top:262px;width:37px;height:26px;pointer-events:none;transition:opacity .28s;opacity:{{lw_you}}">
+    <img src="/_blob/647908ad7a34ffb2f1c523685b10a69f" alt="" draggable="false" style="position:absolute;left:105px;top:285px;width:23px;height:51px;pointer-events:none;transition:opacity .28s;opacity:{{lw_c3}}">
+    <img src="/_blob/7fa93f30d6141959b9a6237f4c988974" alt="" draggable="false" style="position:absolute;left:172px;top:400px;width:52px;height:14px;pointer-events:none;transition:opacity .28s;opacity:{{lw_c2}}">
+    <img src="/_blob/c644aa98dc97ae7a77f81e57d8054005" alt="" draggable="false" style="position:absolute;left:285px;top:234px;width:18px;height:17px;pointer-events:none;transition:opacity .28s;opacity:{{iw_home}}">
+    <img src="/_blob/55b59e9f38ac82fedaf473fe2b2c34dc" alt="" draggable="false" style="position:absolute;left:267px;top:410px;width:20px;height:17px;pointer-events:none;transition:opacity .28s;opacity:{{iw_fashion}}">
+    <img src="/_blob/01a3fcaee2e3ef5502d9503e7ce72ada" alt="" draggable="false" style="position:absolute;left:75px;top:370px;width:18px;height:18px;pointer-events:none;transition:opacity .28s;opacity:{{iw_food}}">
+    <img src="/_blob/8b6b07740d33951881b4f44e80f907a9" alt="" draggable="false" style="position:absolute;left:69px;top:272px;width:18px;height:11px;pointer-events:none;transition:opacity .28s;opacity:{{iw_other}}">
+  <div style="position:absolute;left:24px;top:65px;height:40px;font:400 36px/40px 'Instrument Serif',serif;color:{{inkTop}};pointer-events:none;white-space:nowrap">Day 29</div>
+  <div class="hx-ctr" style="top:296px;opacity:{{cTotal}}" aria-hidden="true">
+    <div style="height:12px;font:500 9px/12px 'IBM Plex Mono',monospace;color:{{inkSub}}">TOTAL</div>
+    <div style="height:28px;margin-top:1px;font:400 30px/28px 'Instrument Serif',serif;color:{{inkMid}}">10,500</div>
+    <div style="height:11px;margin-top:-1px;font:500 8.5px/11px 'IBM Plex Mono',monospace;color:{{inkSub}}">AI paid 64%</div>
+  </div>
+  <div class="hx-ctr" style="top:296px;opacity:{{cAi}}" aria-hidden="true">
+    <div style="height:12px;font:500 9px/12px 'IBM Plex Mono',monospace;color:{{inkSub}}">AI PAID</div>
+    <div style="height:24px;margin-top:2px;font:400 28px/24px 'Instrument Serif',serif;color:{{inkMid}}">6,700</div>
+    <div style="height: 11px; margin-top: 2px; font: 500 8.5px/11px 'IBM Plex Mono',monospace; color: {{inkSub}}; font-size: 4.5px">64% of 10,500</div>
+  </div>
+  <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" aria-live="polite">{{srCentre}}</span>
+  <div aria-hidden="true" style="position:absolute;left:0;top:490px;width:390px;height:218px;background:{{bg}};background-size:390px 844px;background-position:0 -490px"></div>
+  <div class="hx-strip" ref="{{setStrip}}" onScroll="{{onStrip}}" aria-label="Details and alerts, swipe for more">
+    <div class="hx-slide {{s0}}"><img ref="{{setWin}}" alt="Details for the current selection" draggable="false" style="position:absolute;left:-16px;top:-490px;width:390px;height:844px"></div>
+    <div class="hx-slide {{s1}}"><img src="{{im20}}" alt="Card limits: bar is the bank credit limit, tick is your monthly cap. 0932 used 3,800 of 20,000, 300 over its 3,500 cap; 4417 used 4,600 of 30,000, 92% of cap; 7781 used 2,100 of 50,000, 53% of cap" draggable="false" style="width:359px;height:218px"></div>
+    <div class="hx-slide {{s2}}"><img src="{{im21}}" alt="Budgets: Fashion 600 over, Home 500 over, Other at 93%, Food at 86%" draggable="false" style="width:359px;height:218px"></div>
+  </div>
+  <div class="hx-dots"><i class="{{d0}}" style="background:{{dc0}}"></i><i class="{{d1}}" style="background:{{dc1}}"></i><i class="{{d2}}" style="background:{{dc2}}"></i></div>
+  <button class="hx-pill" onClick="{{tapPill}}" aria-label="3 alerts: card 0932 over its cap, Fashion and Home over budget. Tap to see details" style="color:{{inkTop}}"><i></i><b>3 ALERTS · TAP TO VIEW</b></button>
+  <button class="hx-gb" onClick="{{toggleTheme}}" aria-label="Background colour" aria-expanded="{{themeOpen}}" style="left:259px;{{glass}}">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.6" stroke="{{icon}}" stroke-width="1.5"></circle><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2Z" fill="{{icon}}"></path></svg>
+  </button>
+  <a class="hx-gb" href="Settings.dc.html" aria-label="Edit cards, limits and rules" style="left:301px;{{glass}}">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="{{icon}}" stroke-width="1.7" stroke-linecap="round"></path></svg>
+  </a>
+  <button class="hx-gb" onClick="{{toAlerts}}" aria-label="Alerts: 3 limits passed or close" style="left:343px;{{glass}}">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 11.5V7.5a4 4 0 0 1 8 0v4l1 1H3l1-1Z" stroke="{{icon}}" stroke-width="1.5" stroke-linejoin="round"></path><path d="M6.6 14a1.5 1.5 0 0 0 2.8 0" stroke="{{icon}}" stroke-width="1.5" stroke-linecap="round"></path></svg>
+    <i class="hx-badge"></i>
+  </button>
+  <sc-if value="{{themeOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="hx-theme" role="dialog" aria-label="Background colour" style="{{panel}}">
+      <h2 style="color:{{panelInk}}">Background</h2>
+      <div class="hx-sws">
+        <sc-for list="{{themes}}" as="t" hint-placeholder-count="7">
+          <button class="hx-sw {{t.on}}" onClick="{{t.pick}}" aria-label="{{t.name}}" aria-pressed="{{t.pressed}}" style="background:{{t.bg}}"></button>
+        </sc-for>
+      </div>
+      <p style="color:{{panelSub}}">Gradients only. On a dark background the text and icons switch to white, so nothing sinks.</p>
+    </div>
+  </sc-if>
+  <sc-if value="{{showDot}}" hint-placeholder-val="{{ false }}"><span class="hx-dot" style="left:{{dotX}};top:{{dotY}}"></span></sc-if>
+  <a class="hx-hot" href="Flow.dc.html" aria-label="Flow" style="left:160px;top:762px;width:76px;height:54px"></a>
+  <a class="hx-hot" href="Settings.dc.html" aria-label="Settings" style="left:250px;top:762px;width:84px;height:54px"></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+window.__ACC = { lime: { a1:'#D4F55B', a1r:'212,245,91', a2:'#9DB83F', a3:'#FFDD61', a4:'#FF8A65', glow:'#FFFFFF', f1:'255,244,200', f2:'255,248,214', f3:'#5A4A10', f4:'#F2E3A8', f5:'120,90,0', c1:'#E8D9A8', c2:'#B89B5E' }, blue: { a1:'#8FA4FF', a1r:'143,164,255', a2:'#6E5BE6', a3:'#AEB9FF', a4:'#E08AD8', glow:'#8FA4FF', f1:'222,228,255', f2:'226,231,255', f3:'#22285E', f4:'#DCE2FF', f5:'40,50,140', c1:'#E3E7FA', c2:'#99A3CC' } };
+window.__A = window.__ACC.lime;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // every wheel state is an exact Figma export with a see-through background
+    this.C = { x: 196.1, y: 322.1 };
+    this.items = [
+      ['home','cat',-2.576,-0.482],['fashion','cat',-0.482,1.074],['food','cat',1.074,2.869],['other','cat',2.869,3.707],
+      ['c1','card',-2.376,0.377],['c2','card',0.377,2.65],['c3','card',2.65,3.907],
+      ['you','pay',-2.226,0.048],['muse','pay',0.048,2.8],['errand','pay',2.8,4.057]
+    ].map(([id,ring,a0,a1]) => ({ id, ring, a0, a1 }));
+    this.flows = [['you','c1','food',1200],['you','c1','other',300],['you','c2','fashion',2000],['you','c2','other',300],['muse','c1','food',1800],['muse','c1','home',1000],['muse','c1','other',300],['muse','c2','home',1300],['muse','c2','other',200],['errand','c3','home',1200],['errand','c3','fashion',600],['errand','c3','other',300]];
+    // rule: backgrounds are always gradients (top to bottom)
+    this.themes = [
+      { acc: 'lime', id: 'mist', name: 'Mist', stops: [['#ABABAB', 29], ['#555555', 86]] },
+      { acc: 'lime', id: 'graphite', name: 'Graphite', stops: [['#080808', 21], ['#545454', 80], ['#ABABAB', 100]] },
+      { acc: 'lime', id: 'dusk', name: 'Dusk', stops: [['#120E24', 15], ['#3D3470', 60], ['#A79FD6', 100]] },
+      { acc: 'lime', id: 'sea', name: 'Deep sea', stops: [['#04161D', 12], ['#1E4B57', 60], ['#86B6C0', 100]] },
+      { acc: 'lime', id: 'slate', name: 'Blue grey', stops: [['#27313D', 14], ['#56677C', 60], ['#B3C0CF', 100]] },
+      { acc: 'lime', id: 'lime', name: 'Lime haze', stops: [['#E9F3BE', 10], ['#BFD08A', 60], ['#7E8C5A', 100]] },
+      { acc: 'lime', id: 'blush', name: 'Blush', stops: [['#F2E4E1', 10], ['#CDB0AC', 60], ['#7B6461', 100]] },
+      { acc: 'blue', id: 'cloud', name: 'Cloud', stops: [['#F7F7FA', 10], ['#E6E9F7', 60], ['#C9D0F2', 100]] },
+      { acc: 'blue', id: 'peri', name: 'Periwinkle', stops: [['#E9EDFF', 10], ['#B7C2FA', 60], ['#7D8FE8', 100]] },
+      { acc: 'blue', id: 'lilac', name: 'Lilac', stops: [['#F4EEFB', 10], ['#D9C8F2', 60], ['#A68CE0', 100]] },
+      { acc: 'blue', id: 'indigo', name: 'Indigo', stops: [['#0C1030', 14], ['#283A9C', 60], ['#9AA8EE', 100]] },
+      { acc: 'blue', id: 'violet', name: 'Violet', stops: [['#160C38', 14], ['#4B34B8', 60], ['#D7B6F0', 100]] },
+      { acc: 'blue', id: 'ocean', name: 'Ocean', stops: [['#06173A', 12], ['#1E4FB8', 60], ['#A9C7F5', 100]] },
+      { acc: 'blue', id: 'midnight', name: 'Midnight', stops: [['#05060F', 20], ['#1A1F4D', 75], ['#6A76C9', 100]] }
+    ];
+    let th = 'mist'; try { th = localStorage.getItem('hx-theme-mix') || 'mist'; } catch (e) {}
+    if (!this.themes.some((t) => t.id === th)) th = 'mist';
+    this.state = { sel: null, ai: false, x: 0, y: 0, n: 0, page: 0, pill: 0, theme: th, themeOpen: false };
+    this.strip = null; this.win = null;
+  }
+  grad(t) { return 'linear-gradient(180deg,' + t.stops.map(([c, p]) => c + ' ' + p + '%').join(',') + ')'; }
+  // colour of the gradient at a height (0..1), used to pick black or white text
+  at(t, f) {
+    const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const s = t.stops, p = f * 100;
+    if (p <= s[0][1]) return hex(s[0][0]); if (p >= s[s.length - 1][1]) return hex(s[s.length - 1][0]);
+    for (let i = 0; i < s.length - 1; i++) if (p >= s[i][1] && p <= s[i + 1][1]) { const k = (p - s[i][1]) / (s[i + 1][1] - s[i][1]), a = hex(s[i][0]), b = hex(s[i + 1][0]); return a.map((v, j) => v + (b[j] - v) * k); }
+    return hex(s[0][0]);
+  }
+  dark(t, f) { const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const [r, g, b] = this.at(t, f).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.18; }
+  rel(s, id) { return !s || s === id || this.flows.some((f) => f.includes(s) && f.includes(id)); }
+  syncWin() { const s = this.state, cur = s.sel || (s.ai ? 'default' : 'total'); const im = this.strip && this.strip.parentNode.querySelector('img[data-s="' + cur + '"]'); if (im && this.win && this.win.src !== im.src) this.win.src = im.src; }
+  componentDidMount() { this.syncWin(); }
+  componentWillUnmount() { clearInterval(this.pt); }
+  componentDidUpdate() { this.syncWin(); }
+  go(i) { if (this.strip) this.strip.scrollTo({ left: i * 364, behavior: 'smooth' }); }
+  renderVals() {
+    const __T = (this.themes || []).find((t) => t.id === (this.state && this.state.theme)) || (this.themes || [])[0] || {};
+    window.__A = window.__ACC[__T.acc === 'blue' ? 'blue' : 'lime'];
+    const __acc = { accClass: __T.acc === 'blue' ? 'acc-blue' : 'acc-lime', acc_a1: window.__A.a1, acc_a1r: window.__A.a1r, acc_a2: window.__A.a2, acc_a3: window.__A.a3, acc_a4: window.__A.a4, acc_f1: window.__A.f1, acc_f2: window.__A.f2, acc_f3: window.__A.f3, acc_f4: window.__A.f4, acc_f5: window.__A.f5, acc_c1: window.__A.c1, acc_c2: window.__A.c2, im0: '/_blob/' + (__T.acc === 'blue' ? 'dcdbbf22e22eec10fea01677e5757a3d' : '4eaa9fa5b9a835791b964992b8e09227'), im1: '/_blob/' + (__T.acc === 'blue' ? '2bac4654ea329b997808b5438755eece' : '54e81e40288023e53a151da11ec630cd'), im2: '/_blob/' + (__T.acc === 'blue' ? '566949dbb54cf597cd67706a047f4718' : '5232528922b8f12ffe3bdbcf330513e0'), im3: '/_blob/' + (__T.acc === 'blue' ? '6f6cd253934493e217dc6e2ba5dddbd3' : '578245349a59cddccafbfdfe3efde820'), im4: '/_blob/' + (__T.acc === 'blue' ? '735672093e2601357a7b7da8ec21a772' : 'c1c86d26180857f16c393d0d6682a699'), im5: '/_blob/' + (__T.acc === 'blue' ? '178b6dfcebb168b38741c6e10bd33030' : 'd2a61784af81765280ef1f68a9cabd9a'), im6: '/_blob/' + (__T.acc === 'blue' ? 'ac2c944c22b2125073107acaeb03a793' : '73d2def28b300562fff5132a246aaf83'), im7: '/_blob/' + (__T.acc === 'blue' ? '4ff5187911a5d46b5052acb6bc4e520a' : 'a1cbe73b4730344ad0d425c838588951'), im8: '/_blob/' + (__T.acc === 'blue' ? 'b47c4e9715886eb5ea86d94314e40c81' : 'ad19623d3ea5d03f9ba0460b25695110'), im9: '/_blob/' + (__T.acc === 'blue' ? 'e833c62c3b3e358fd1aa704a7f688cc0' : '84d00db4ac3523cc387ec230c3fc6f5a'), im10: '/_blob/' + (__T.acc === 'blue' ? 'fd115b0a6982345689da23e8de9f199f' : '1d67a9732ee66e21ecaad01cb83c1db8'), im11: '/_blob/' + (__T.acc === 'blue' ? '713c77dd7ef95b0c5d5edb9c657bd106' : '26a56576f392636762372b1cc454b788'), im20: '/_blob/' + (__T.acc === 'blue' ? '366740e90f8fe59f471d9e9764b1e637' : '2059715fc71de9afa3b1e90bbc164577'), im21: '/_blob/' + (__T.acc === 'blue' ? '0fc755d89625a3abbfd8aab76a45cce9' : '844b0e69f743d57edaa356ba6a9a7358') };
+    const s = this.state, out = {}, T = this.themes.find((t) => t.id === s.theme);
+    ["total", "default", "home", "fashion", "food", "other", "c1", "c2", "c3", "you", "muse", "errand"].forEach((n) => { out['op_' + n] = (s.sel || (s.ai ? 'default' : 'total')) === n ? 1 : 0; });
+    const dTop = this.dark(T, 85 / 844), dMid = this.dark(T, 322 / 844), dBot = this.dark(T, 716 / 844);
+    ['you', 'c1', 'c2', 'c3'].forEach((k) => { out['lw_' + k] = dMid ? (this.rel(s.sel, k) ? 1 : 0.07) : 0; });
+    // same rule for icons: sample the background behind each icon
+    [['home', 242], ['fashion', 418], ['food', 379], ['other', 277]].forEach(([k, y]) => { out['iw_' + k] = this.dark(T, y / 844) ? (this.rel(s.sel, k) ? 1 : 0.07) : 0; });
+    const lightGlass = 'background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.22));border:1px solid rgba(255,255,255,.75);box-shadow:0 3px 8px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.7)';
+    const darkGlass = 'background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.32);box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.25)';
+    const showAi = !!s.sel || s.ai;
+    return Object.assign({}, __acc, Object.assign(out, {
+      bg: this.grad(T),
+      inkTop: dTop ? '#FFFFFF' : '#1C1C1C', inkMid: dMid ? '#FFFFFF' : '#1C1C1C', inkSub: dMid ? 'rgba(255,255,255,.82)' : 'rgba(28,28,28,.72)',
+      glass: dTop ? darkGlass : lightGlass, icon: dTop ? '#FFFFFF' : '#1C1C1C',
+      panel: dTop ? 'background:rgba(20,20,24,.55);border:1px solid rgba(255,255,255,.18)' : 'background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(0,0,0,.15)',
+      panelInk: dTop ? '#FFFFFF' : '#1C1C1C', panelSub: dTop ? 'rgba(255,255,255,.7)' : 'rgba(28,28,28,.65)',
+      cTotal: showAi ? 0 : 1, cAi: showAi ? 1 : 0, srCentre: showAi ? 'AI paid 6,700, 64% of 10,500' : 'Total 10,500, AI paid 64%',
+      themeOpen: s.themeOpen,
+      themes: this.themes.map((t) => ({ name: t.name, bg: this.grad(t), on: t.id === s.theme ? 'on' : '', pressed: t.id === s.theme ? 'true' : 'false',
+        pick: (e) => { e.stopPropagation(); try { localStorage.setItem('hx-theme-mix', t.id); } catch (err) {} this.setState({ theme: t.id }); } })),
+      toggleTheme: (e) => { e.stopPropagation(); this.setState({ themeOpen: !s.themeOpen }); },
+      setStrip: (el) => { this.strip = el; }, setWin: (el) => { this.win = el; this.syncWin(); },
+      onStrip: (e) => { const p = Math.round(e.currentTarget.scrollLeft / 364); if (p !== s.page) this.setState({ page: p }); },
+      p0: s.pill === 0 ? 1 : 0, p1: s.pill === 1 ? 1 : 0, p2: s.pill === 2 ? 1 : 0,
+      pillLabel: ['Alert: card 0932 is 300 over your cap', 'Alert: Fashion is 600 over budget', 'Alert: Home is 500 over budget'][s.pill] + '. Tap to see details',
+      tapPill: (e) => { e.stopPropagation(); this.go(1); },
+      toAlerts: (e) => { e.stopPropagation(); this.go(1); },
+      s0: s.page === 0 ? 'on' : s.page > 0 ? 'l' : 'r', s1: s.page === 1 ? 'on' : s.page > 1 ? 'l' : 'r', s2: s.page === 2 ? 'on' : 'r',
+      d0: s.page === 0 ? 'on' : '', d1: s.page === 1 ? 'on' : '', d2: s.page === 2 ? 'on' : '',
+      dc0: s.page === 0 ? (dBot ? '#FFFFFF' : '#141414') : (dBot ? 'rgba(255,255,255,.35)' : 'rgba(20,20,20,.25)'),
+      dc1: s.page === 1 ? (dBot ? '#FFFFFF' : '#141414') : (dBot ? 'rgba(255,255,255,.35)' : 'rgba(20,20,20,.25)'),
+      dc2: s.page === 2 ? (dBot ? '#FFFFFF' : '#141414') : (dBot ? 'rgba(255,255,255,.35)' : 'rgba(20,20,20,.25)'),
+      tap: (e) => {
+        if (e.target.closest && e.target.closest('a,button,.hx-strip,.hx-theme')) return;
+        if (s.themeOpen) { this.setState({ themeOpen: false }); return; }
+        const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) * 390 / r.width, y = (e.clientY - r.top) * 844 / r.height;
+        const d = Math.hypot(x - this.C.x, y - this.C.y), a = Math.atan2(y - this.C.y, x - this.C.x);
+        const inA = (o) => { let b = a; while (b < o.a0) b += Math.PI * 2; return b <= o.a1; };
+        const ring = d < 48 ? 'centre' : d < 72 ? 'pay' : d < 94.5 ? 'card' : d < 165 ? 'cat' : null;
+        let sel = s.sel, ai = s.ai;
+        // centre: clear a selection, or flip total <-> AI paid
+        if (ring === 'centre') { if (sel) sel = null; else ai = !ai; } else if (ring) { const hit = this.items.find((o) => o.ring === ring && inA(o)); if (hit) sel = hit.id === s.sel ? null : hit.id; }
+        if (ring) this.go(0); this.setState({ sel, ai, x, y, n: s.n + 1 }); clearTimeout(this.tm); this.tm = setTimeout(() => this.setState({ n: 0 }), 520);
+      },
+      showDot: s.n > 0, dotX: s.x + 'px', dotY: s.y + 'px'
+    }));
+  }
+}
+</script>
+</body>
+</html>

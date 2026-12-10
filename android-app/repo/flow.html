@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Spend Tracker — Flow</title>
+<style>html,body{margin:0;background:#0d0d0f;overflow:hidden;height:100%}#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}#root{width:390px;height:844px;flex:none;position:relative;overflow:hidden;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.5)}body.m #root{border-radius:0;box-shadow:none}</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}button{font-family:inherit;cursor:pointer}
+.fx-wrap svg{display:block;width:358px;height:416px}
+.fx-wrap [data-fx]{transition:opacity .35s,filter .35s}
+.fx-wrap.fx-sel [data-fx="strand"]{opacity:.1}
+.fx-wrap.fx-sel [data-fx="strand"].fx-on{opacity:1;filter:drop-shadow(0 0 3px rgba(255,255,255,.35)) drop-shadow(0 0 8px rgba(255,255,255,.12))}
+.fx-wrap.fx-sel [data-fx="deco"]{opacity:.3}
+.fx-wrap.fx-sel [data-fx="deco"].fx-on{opacity:1}
+.fx-wrap.fx-sel [data-fx="glow"]{opacity:.15}
+.fx-wrap .fx-band{opacity:0;transition:opacity .35s;pointer-events:none}
+.fx-wrap.fx-sel [data-fx="deco"].fx-pill{fill:#F2F2F2;fill-opacity:.78;opacity:1;stroke:rgba(255,255,255,.9);stroke-width:.6;filter:drop-shadow(0 0 6px rgba(255,255,255,.22))}
+.fx-wrap.fx-sel [data-fx="deco"].fx-ink{fill:#141414;opacity:1}
+.fx-wrap.fx-sel [data-fx="link"]{opacity:.1}
+.fx-wrap.fx-sel [data-fx="link"].fx-on{opacity:1;filter:drop-shadow(0 0 3px rgba(255,255,255,.35)) drop-shadow(0 0 8px rgba(255,255,255,.12))}
+.fx-fade{animation:fxf .35s ease}
+@keyframes fxf{from{opacity:0}to{opacity:1}}
+
+.hx-gb{width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:relative}
+.hx-gb:focus-visible,.hx-sw:focus-visible,.hx-tab:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+.hx-badge{position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%;background:#FF735F;box-shadow:0 0 0 1.2px #EBEBEB}
+.hx-theme{position:absolute;right:14px;top:110px;width:272px;padding:14px 14px 12px;box-sizing:border-box;border-radius:20px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);z-index:5;animation:hxin .32s cubic-bezier(.34,1.5,.5,1)}
+@keyframes hxin{from{transform:translateY(-6px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.hx-theme h2{margin:0 0 10px;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.hx-sws{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center}
+.hx-sw{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.hx-sw.on{box-shadow:0 0 0 2px var(--a1),inset 0 0 0 1px rgba(255,255,255,.5)}
+.hx-theme p{margin:10px 0 0;font:500 10px/1.45 'IBM Plex Mono',monospace}
+.hx-bar{margin:0 18px 22px;height:62px;box-sizing:border-box;padding:7px;border-radius:31px;display:flex;align-items:center;gap:4px;flex-shrink:0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.hx-tab{flex:1;height:48px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#4A4A4A;text-decoration:none;font:500 11px/1 'IBM Plex Sans',system-ui,sans-serif}
+.hx-tab.on{flex:1.6;flex-direction:row;gap:8px;background:#141414;color:#FFFFFF;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.hx-tab.on svg{color:var(--a1)}
+.hx-card{background:rgba(20,20,20,.72);border:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+.hx-seg{display:flex;gap:3px;padding:3px;border-radius:20px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);align-self:flex-start}
+.hx-seg a,.hx-seg span{height:30px;padding:0 16px;border-radius:15px;display:flex;align-items:center;gap:6px;font:500 12px/1 'IBM Plex Sans',sans-serif;text-decoration:none}
+.hx-seg span{background:#141414;color:#FFFFFF}
+.hx-seg span svg{color:var(--a1)}
+.hx-seg a:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+
+.hx-desc{flex:1;min-height:0;margin:10px 16px 12px;border-radius:22px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;overflow:hidden;color:#F4F4F4}
+.hx-rows{display:flex;flex-direction:column;overflow:auto;min-height:0;margin:2px -6px 0;scrollbar-width:none}
+.hx-row{display:flex;align-items:center;gap:10px;padding:6px;border:none;border-radius:10px;background:transparent;color:#F4F4F4;text-align:left;font:400 13px/1.2 'IBM Plex Sans',sans-serif;cursor:pointer}
+.acc-blue .fx-wrap.fx-sel [data-fx="strand"].fx-on{opacity:1;filter:drop-shadow(0 0 3px rgba(143,164,255,.55)) drop-shadow(0 0 8px rgba(143,164,255,.18))}
+.acc-blue .fx-wrap.fx-sel [data-fx="deco"].fx-pill{fill:#8FA4FF;fill-opacity:1;opacity:1}
+.acc-blue .fx-wrap.fx-sel [data-fx="deco"].fx-ink{fill:#0B1240;opacity:1}
+.acc-blue .fx-wrap.fx-sel [data-fx="link"].fx-on{opacity:1;filter:drop-shadow(0 0 3px rgba(143,164,255,.55)) drop-shadow(0 0 8px rgba(143,164,255,.18))}
+</style>
+
+<script src="preact.umd.js"></script><script src="runtime.js"></script>
+</head><body><div id="stage"><div id="root"></div></div>
+<template id="T">
+<div onClick="{{closeTheme}}" style="--a1:{{acc_a1}};--a1r:{{acc_a1r}};--a2:{{acc_a2}};--a3:{{acc_a3}};--a4:{{acc_a4}};--f1:{{acc_f1}};--f2:{{acc_f2}};--f3:{{acc_f3}};--f4:{{acc_f4}};--f5:{{acc_f5}};--c1:{{acc_c1}};--c2:{{acc_c2}};position:relative;width:390px;height:844px;box-sizing:border-box;background:{{bg}};color:{{inkTop}};font-family:'IBM Plex Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden" class="{{accClass}}">
+  <div style="display:flex;flex-direction:column;gap:12px;padding:58px 16px 12px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 6px">
+    <span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:1px;color:{{subTop}}">FLOW · NOVEMBER</span><span style="font:400 36px/40px 'Instrument Serif',serif;color:{{inkTop}};white-space:nowrap">{{head}}</span></span>
+    <span style="display:flex;gap:8px;align-items:center;padding-top:6px">
+      <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}"><button onClick="{{clear}}" class="hx-gb" style="width:auto;padding:0 14px;border-radius:17px;font:500 12px/1 'IBM Plex Sans',sans-serif;color:{{icon}};{{glass}}">Show all</button></sc-if>
+      <button class="hx-gb" onClick="{{toggleTheme}}" aria-label="Background colour" aria-expanded="{{themeOpen}}" style="{{glass}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.6" stroke="{{icon}}" stroke-width="1.5"></circle><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2Z" fill="{{icon}}"></path></svg></button>
+    </span>
+    </div>
+    <nav class="hx-seg" aria-label="View" style="{{glass}}"><span aria-current="page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6c8 0 10 12 18 12M3 12h18M3 18c8 0 10-12 18-12"></path></svg>Flow</span><a href="graph.html" style="color:{{icon}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="7" r="2.5"></circle><circle cx="18" cy="6" r="2"></circle><circle cx="12" cy="17" r="3"></circle><path d="M8 8l3 6.5M16.5 7.5l-3 7M8.5 7l7.5-1"></path></svg>Graph</a></nav>
+  </div>
+  <div ref="{{setWrap}}" onClick="{{tap}}" class="fx-wrap" role="img" aria-label="{{label}}" style="width:358px;height:416px;flex-shrink:0;margin:0 16px;cursor:pointer;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.28);outline:1px solid rgba(255,255,255,.08)"></div>
+  <div class="hx-desc hx-card">
+    <span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 22px/26px 'Instrument Serif',serif">{{infoName}}</span><span style="font:400 20px/24px 'Instrument Serif',serif;color:var(--a1)">{{infoAmt}}</span></span>
+    <span style="font:500 10.5px/1.4 'IBM Plex Mono',monospace;color:#8D8D8D">{{infoType}}</span>
+    <div class="hx-rows">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+        <button class="hx-row" onClick="{{r.pick}}">
+          <span style="width:8px;height:8px;border-radius:{{r.rad}};flex-shrink:0;background:{{r.color}};border:{{r.border}}"></span>
+          <span style="flex:1">{{r.name}}</span>
+          <span style="width:64px;height:4px;border-radius:2px;background:#2A2A2A;overflow:hidden"><span style="display:block;height:4px;width:{{r.bar}};background:{{r.barColor}}"></span></span>
+          <span style="width:56px;text-align:right;font:500 12px/1 'IBM Plex Mono',monospace">{{r.amt}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  <nav class="hx-bar" aria-label="Main">
+    <a class="hx-tab" href="index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg>Home</a>
+    <span class="hx-tab on" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6c8 0 10 12 18 12M3 12h18M3 18c8 0 10-12 18-12"></path></svg>Flow</span>
+    <a class="hx-tab" href="settings.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>Settings</a>
+  </nav>
+  <sc-if value="{{themeOpen}}" hint-placeholder-val="{{ false }}">
+    <div class="hx-theme" role="dialog" aria-label="Background colour" style="{{panel}}">
+      <h2 style="color:{{panelInk}}">Background</h2>
+      <div class="hx-sws">
+        <sc-for list="{{themes}}" as="t" hint-placeholder-count="7">
+          <button class="hx-sw {{t.on}}" onClick="{{t.pick}}" aria-label="{{t.name}}" aria-pressed="{{t.pressed}}" style="background:{{t.bg}}"></button>
+        </sc-for>
+      </div>
+      <p style="color:{{panelSub}}">Gradients only. On a dark background the text and icons switch to white, so nothing sinks.</p>
+    </div>
+  </sc-if>
+</div>
+</template>
+<script>
+
+window.__ACC = { lime: { a1:'#D4F55B', a1r:'212,245,91', a2:'#9DB83F', a3:'#FFDD61', a4:'#FF8A65', glow:'#FFFFFF', f1:'255,244,200', f2:'255,248,214', f3:'#5A4A10', f4:'#F2E3A8', f5:'120,90,0', c1:'#E8D9A8', c2:'#B89B5E' }, blue: { a1:'#8FA4FF', a1r:'143,164,255', a2:'#6E5BE6', a3:'#AEB9FF', a4:'#E08AD8', glow:'#8FA4FF', f1:'222,228,255', f2:'226,231,255', f3:'#22285E', f4:'#DCE2FF', f5:'40,50,140', c1:'#E3E7FA', c2:'#99A3CC' } };
+window.__A = window.__ACC.lime;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // pill positions in the Figma frame (left phone)
+    this.ROWS = [
+      { y: [207, 224], band: [218, 240], nodes: { you: [204, 361], muse: [377, 534], errand: [539, 659] } },
+      { y: [409, 426], band: [398, 437], nodes: { c1: [204, 389], c2: [398, 551], c3: [557, 659] } },
+      { y: [619, 636], band: [606, 640], nodes: { food: [203, 368], home: [380, 517], fashion: [528, 604], other: [617, 659] } },
+      { y: [700, 715], band: [690, 720], nodes: { taco: [204, 247], grab: [262, 294], amazon: [309, 370], ikea: [385, 417], uniqlo: [432, 501], more: [516, 659] } }
+    ];
+    this.NAME = { you: 'You', muse: 'Muse', errand: 'AI Agent', c1: 'Card 1', c2: 'Card 2', c3: 'Card 3', food: 'Food', home: 'Home', fashion: 'Fashion', other: 'Other', taco: 'Taco', grab: 'Grab', amazon: 'Amazon', ikea: 'IKEA', uniqlo: 'Uniqlo', more: '+46 shops' };
+    this.LEFT = '180 193 497 578'; this.RIGHT = '760 104 507 708';
+
+    // shared theme kit (same as Home): gradients only, text flips to white on dark
+    this.themes = [
+      { acc: 'lime', id: 'mist', name: 'Mist', stops: [['#ABABAB', 29], ['#555555', 86]] },
+      { acc: 'lime', id: 'graphite', name: 'Graphite', stops: [['#080808', 21], ['#545454', 80], ['#ABABAB', 100]] },
+      { acc: 'lime', id: 'dusk', name: 'Dusk', stops: [['#120E24', 15], ['#3D3470', 60], ['#A79FD6', 100]] },
+      { acc: 'lime', id: 'sea', name: 'Deep sea', stops: [['#04161D', 12], ['#1E4B57', 60], ['#86B6C0', 100]] },
+      { acc: 'lime', id: 'slate', name: 'Blue grey', stops: [['#27313D', 14], ['#56677C', 60], ['#B3C0CF', 100]] },
+      { acc: 'lime', id: 'lime', name: 'Lime haze', stops: [['#E9F3BE', 10], ['#BFD08A', 60], ['#7E8C5A', 100]] },
+      { acc: 'lime', id: 'blush', name: 'Blush', stops: [['#F2E4E1', 10], ['#CDB0AC', 60], ['#7B6461', 100]] },
+      { acc: 'blue', id: 'cloud', name: 'Cloud', stops: [['#F7F7FA', 10], ['#E6E9F7', 60], ['#C9D0F2', 100]] },
+      { acc: 'blue', id: 'peri', name: 'Periwinkle', stops: [['#E9EDFF', 10], ['#B7C2FA', 60], ['#7D8FE8', 100]] },
+      { acc: 'blue', id: 'lilac', name: 'Lilac', stops: [['#F4EEFB', 10], ['#D9C8F2', 60], ['#A68CE0', 100]] },
+      { acc: 'blue', id: 'indigo', name: 'Indigo', stops: [['#0C1030', 14], ['#283A9C', 60], ['#9AA8EE', 100]] },
+      { acc: 'blue', id: 'violet', name: 'Violet', stops: [['#160C38', 14], ['#4B34B8', 60], ['#D7B6F0', 100]] },
+      { acc: 'blue', id: 'ocean', name: 'Ocean', stops: [['#06173A', 12], ['#1E4FB8', 60], ['#A9C7F5', 100]] },
+      { acc: 'blue', id: 'midnight', name: 'Midnight', stops: [['#05060F', 20], ['#1A1F4D', 75], ['#6A76C9', 100]] }
+    ];
+    let th = 'mist'; try { th = localStorage.getItem('hx-theme-mix') || 'mist'; } catch (e) {}
+    if (!this.themes.some((t) => t.id === th)) th = 'mist';
+    // numbers behind the description box (same data as Home)
+    this.FL = [['you','c1','food',1200],['you','c1','other',300],['you','c2','fashion',2000],['you','c2','other',300],['muse','c1','food',1800],['muse','c1','home',1000],['muse','c1','other',300],['muse','c2','home',1300],['muse','c2','other',200],['errand','c3','home',1200],['errand','c3','fashion',600],['errand','c3','other',300]];
+    this.SHOP = { taco: ['food', 1200], grab: ['food', 900], amazon: ['home', 1700], ikea: ['home', 900], uniqlo: ['fashion', 1900], more: ['other', 3900] };
+    this.SHOPS = { food: [['Taco Bell', 1200], ['GrabFood', 900], ['7-Eleven', 500], ['Starbucks', 400]], home: [['Amazon', 1700], ['IKEA', 900], ['Shopee', 500], ['HomePro', 400]], fashion: [['Uniqlo', 1900], ['H&M', 400], ['Zara', 300]], other: [['Agoda', 520], ['Spotify', 450], ['Netflix', 430]] };
+    this.state = { sel: null, theme: th, themeOpen: false };
+    this.wrap = null; this.svg = null; this.items = [];
+  }
+  componentDidMount() { this.load(); }
+  componentDidUpdate() { this.apply(); }
+  async load() {
+    if (!this.wrap || this.svg || this.loading) return;
+    this.loading = true;
+    try {
+      const txt = await (await fetch('flow-neutral.svg')).text();
+      this.wrap.innerHTML = txt; this.svg = this.wrap.querySelector('svg');
+      this.svg.removeAttribute('width'); this.svg.removeAttribute('height'); this.svg.setAttribute('viewBox', this.LEFT); this.svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      this.analyse(); this.makeBands(); this.makeLinks(); this.numbers(); this.apply();
+    } catch (e) { this.wrap.textContent = 'Could not load the flow artwork.'; }
+  }
+  owner(x, row) { const n = this.ROWS[row].nodes; let best = null, bd = 1e9; Object.keys(n).forEach((id) => { const [a, b] = n[id]; const d = x < a ? a - x : x > b ? x - b : 0; if (d < bd) { bd = d; best = id; } }); return bd < 14 ? best : null; }
+  analyse() {
+    const els = Array.from(this.svg.querySelectorAll('path, rect, image, g[filter]'));
+    els.forEach((el) => {
+      if (el.closest('[data-fx]')) return;
+      let bb; try { bb = el.getBBox(); } catch (e) { return; }
+      if (bb.x + bb.width > 690 || bb.x < 175) return;           // left phone only
+      if (bb.width > 480 && bb.height > 680) return;              // phone background
+      if (el.tagName === 'g' || el.tagName === 'image' || (el.tagName === 'rect' && bb.height > 100)) { el.setAttribute('data-fx', 'glow'); this.items.push({ el, kind: 'glow', ids: [] }); return; }
+      if (el.tagName === 'path' && bb.height > 80) {
+        const L = el.getTotalLength(), ids = new Set();
+        const acc = this.ROWS.map(() => []);
+        for (let s = 0; s <= L; s += 2) { const p = el.getPointAtLength(s); this.ROWS.forEach((r, i) => { if (p.y >= r.band[0] && p.y <= r.band[1]) acc[i].push(p.x); }); }
+        acc.forEach((xs, i) => { if (xs.length) { const id = this.owner(xs.reduce((a, b) => a + b, 0) / xs.length, i); if (id) ids.add(id); } });
+        el.setAttribute('data-fx', 'strand'); this.items.push({ el, kind: 'strand', ids: Array.from(ids) }); return;
+      }
+      const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+      let id = null;
+      this.ROWS.forEach((r, i) => { if (cy >= r.y[0] - 4 && cy <= r.y[1] + 4) id = this.owner(cx, i) || id; });
+      if (!id && cy > 720 && cy < 765) id = this.owner(cx, 3);
+      el.setAttribute('data-fx', 'deco'); this.items.push({ el, kind: 'deco', ids: id ? [id] : [] });
+    });
+  }
+  makeBands() {
+    const defs = this.svg.querySelector('defs') || this.svg.insertBefore(document.createElementNS('http://www.w3.org/2000/svg', 'defs'), this.svg.firstChild);
+    const lg = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+    lg.setAttribute('id', 'fxBand'); lg.setAttribute('x1', '0'); lg.setAttribute('y1', '0'); lg.setAttribute('x2', '0'); lg.setAttribute('y2', '1');
+    lg.innerHTML = '<stop offset="0" stop-color="'+window.__A.glow+'" stop-opacity="0.16"/><stop offset="0.5" stop-color="'+window.__A.glow+'" stop-opacity="0.10"/><stop offset="1" stop-color="'+window.__A.glow+'" stop-opacity="0.05"/>';
+    defs.appendChild(lg);
+    this.items.filter((it) => it.kind === 'strand').forEach((it) => {
+      const band = it.el.cloneNode(false); band.removeAttribute('data-fx'); band.removeAttribute('id'); band.removeAttribute('filter'); band.removeAttribute('opacity');
+      band.setAttribute('class', 'fx-band'); band.setAttribute('fill', 'none'); band.setAttribute('stroke', 'url(#fxBand)'); band.setAttribute('stroke-width', '16'); band.setAttribute('stroke-linecap', 'butt');
+      it.el.parentNode.insertBefore(band, it.el); it.band = band;
+    });
+    // which deco shapes are pill backgrounds (vs text / amount fills)
+    this.items.filter((it) => it.kind === 'deco' && it.ids.length).forEach((it) => {
+      const id = it.ids[0], row = this.ROWS.find((r) => r.nodes[id]), [a, b2] = row.nodes[id], bb = it.el.getBBox();
+      it.pill = bb.width >= (b2 - a) * 0.85 && bb.height >= 12 && bb.y < row.y[1];
+      it.ink = !it.pill && bb.y < row.y[1] + 2 && bb.height < 14 && !it.el.getAttribute('opacity');
+    });
+  }
+  makeLinks() {
+    const NS = 'http://www.w3.org/2000/svg', R = this.ROWS, cat = R[2].nodes, shop = R[3].nodes;
+    const MAP = { food: ['taco', 'grab', 'more'], home: ['amazon', 'ikea', 'more'], fashion: ['uniqlo', 'more'], other: ['more'] };
+    const ref = this.items.find((it) => it.kind === 'strand');
+    const stroke = (ref && ref.el.getAttribute('stroke')) || '#6A6A6A';
+    const first = this.items.find((it) => it.kind === 'deco' && it.ids.length && R[2].nodes[it.ids[0]]);
+    const defs = this.svg.querySelector('defs'), lg = document.createElementNS(NS, 'linearGradient');
+    lg.setAttribute('id', 'fxLink'); lg.setAttribute('gradientUnits', 'userSpaceOnUse'); lg.setAttribute('x1', '0'); lg.setAttribute('x2', '0'); lg.setAttribute('y1', '702'); lg.setAttribute('y2', '634');
+    lg.innerHTML = '<stop offset="0" stop-color="#202020"/><stop offset="0.25" stop-color="#474747"/><stop offset="0.55" stop-color="#8D8D8D"/><stop offset="0.85" stop-color="#CECECE"/><stop offset="1" stop-color="#F5F5F5"/>';
+    defs.appendChild(lg);
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('id', 'cat-to-shop');
+    (first ? first.el.parentNode : this.svg).insertBefore(g, first ? first.el : null);
+    // the strands from Figma now run all the way to the shops, so no extra lines are drawn here
+    [].forEach((k) => {
+      const [a, b2] = cat[k], list = MAP[k];
+      list.forEach((m, i) => {
+        const x0 = a + 12 + (b2 - a - 24) * (list.length === 1 ? 0.5 : i / (list.length - 1)), [sa, sb] = shop[m], x1 = (sa + sb) / 2 + (m === 'more' ? (Object.keys(MAP).indexOf(k) - 1.5) * 22 : 0);
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', 'M' + x0 + ' 636 C' + x0 + ' 668 ' + x1 + ' 668 ' + x1 + ' 700');
+        p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'url(#fxLink)'); p.setAttribute('stroke-width', '3.94'); p.setAttribute('stroke-miterlimit', '10');
+        p.setAttribute('data-fx', 'link'); g.appendChild(p); this.items.push({ el: p, kind: 'link', ids: [k, m] });
+      });
+    });
+    // text sitting on an amount fill (lights up when its pill is related)
+    const fills = this.items.filter((it) => it.kind === 'deco' && it.ids.length && it.el.getAttribute('opacity'));
+    this.items.filter((it) => it.ink).forEach((it) => { const bb = it.el.getBBox(), cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+      it.onFill = fills.some((f) => { const fb = f.el.getBBox(); return cx >= fb.x && cx <= fb.x + fb.width && cy >= fb.y - 2 && cy <= fb.y + fb.height + 2; }); });
+  }
+  // real amounts on every value box (the artwork only had placeholders)
+  numbers() {
+    const NS = 'http://www.w3.org/2000/svg', FL = this.FL, sum = (f) => FL.filter(f).reduce((a, x) => a + x[3], 0);
+    const AMT = {}; ['you', 'muse', 'errand'].forEach((k) => AMT[k] = sum((x) => x[0] === k)); ['c1', 'c2', 'c3'].forEach((k) => AMT[k] = sum((x) => x[1] === k)); ['food', 'home', 'fashion', 'other'].forEach((k) => AMT[k] = sum((x) => x[2] === k));
+    const fmt = (v) => v.toLocaleString('en-US');
+    this.items.filter((it) => it.ink && it.onFill).forEach((it) => { it.el.style.display = 'none'; it.ink = false; });
+    const fills = this.items.filter((it) => it.kind === 'deco' && it.ids.length && it.el.getAttribute('opacity') && AMT[it.ids[0]] != null);
+    const done = new Set();
+    const put = (id, x, y, w, anchor, host) => {
+      const t = document.createElementNS(NS, 'text'), full = fmt(AMT[id]) + ' THB', fs = 9;
+      t.textContent = full.length * fs * 0.6 > w - 4 ? fmt(AMT[id]) : full;
+      t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('text-anchor', anchor); t.setAttribute('dominant-baseline', 'central');
+      t.setAttribute('font-family', "'IBM Plex Mono', monospace"); t.setAttribute('font-weight', '500'); t.setAttribute('font-size', fs); t.setAttribute('fill', '#EDEDED');
+      t.setAttribute('data-fx', 'deco'); (host || this.svg).appendChild(t); this.items.push({ el: t, kind: 'deco', ids: [id], ink: true, onFill: true }); done.add(id);
+    };
+    fills.forEach((f) => { const id = f.ids[0]; if (done.has(id)) return; const b = f.el.getBBox(); put(id, b.x + b.width / 2, b.y + b.height / 2, b.width, 'middle', f.el.parentNode); });
+  }
+  // the page may redraw and hand us a new box: always keep the artwork in the current one, never in a stray element
+  home() { if (!this.svg || !this.wrap) return; if (this.svg.parentNode !== this.wrap) { this.wrap.textContent = ''; this.wrap.appendChild(this.svg); } this.wrap.classList.add('fx-wrap'); }
+  apply() {
+    if (!this.svg) return;
+    this.home();
+    const sel = this.state.sel, exact = false;
+    const vb = exact ? this.RIGHT : this.LEFT;
+    if (this.svg.getAttribute('viewBox') !== vb) { this.svg.setAttribute('viewBox', vb); this.wrap.classList.remove('fx-fade'); void this.wrap.offsetWidth; this.wrap.classList.add('fx-fade'); }
+    this.wrap.classList.toggle('fx-sel', !!sel && !exact);
+    const isShop = sel && this.ROWS[3].nodes[sel], rel = new Set();
+    const anchors = new Set([sel]);
+    if (isShop) this.items.forEach((it) => { if (it.kind === 'link' && it.ids[1] === sel) anchors.add(it.ids[0]); });
+    if (sel) this.items.forEach((it) => { if (it.kind === 'strand' && it.ids.some((i) => anchors.has(i))) it.ids.forEach((i) => rel.add(i)); });
+    anchors.forEach((a) => rel.add(a));
+    const linkOn = (it) => it.ids.includes(sel) || (!isShop && rel.has(it.ids[0]));
+    if (sel && !isShop) this.items.forEach((it) => { if (it.kind === 'link' && linkOn(it)) rel.add(it.ids[1]); });
+    this.items.forEach((it) => {
+      const on = !!sel && (it.kind === 'strand' ? it.ids.some((i) => anchors.has(i)) : it.kind === 'link' ? linkOn(it) : it.ids.some((i) => rel.has(i)));
+      it.el.classList.toggle('fx-on', on);
+      if (it.band) it.band.classList.toggle('fx-on', on);
+      const mine = !!sel && it.ids[0] === sel;
+      it.el.classList.toggle('fx-pill', mine && !!it.pill); it.el.classList.toggle('fx-ink', !!it.ink && (mine || (on && it.onFill)));
+    });
+  }
+
+  grad(t) { return 'linear-gradient(180deg,' + t.stops.map(([c, p]) => c + ' ' + p + '%').join(',') + ')'; }
+  at(t, f) {
+    const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const s = t.stops, p = f * 100;
+    if (p <= s[0][1]) return hex(s[0][0]); if (p >= s[s.length - 1][1]) return hex(s[s.length - 1][0]);
+    for (let i = 0; i < s.length - 1; i++) if (p >= s[i][1] && p <= s[i + 1][1]) { const k = (p - s[i][1]) / (s[i + 1][1] - s[i][1]), a = hex(s[i][0]), b = hex(s[i + 1][0]); return a.map((v, j) => v + (b[j] - v) * k); }
+    return hex(s[0][0]);
+  }
+  dark(t, f) { const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const [r, g, b] = this.at(t, f).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.18; }
+  themeVals(yTop, yMid) {
+    const s = this.state, T = this.themes.find((t) => t.id === s.theme), dTop = this.dark(T, yTop / 844), dMid = this.dark(T, yMid / 844);
+    return {
+      bg: this.grad(T),
+      inkTop: dTop ? '#FFFFFF' : '#1C1C1C', subTop: dTop ? 'rgba(255,255,255,.72)' : 'rgba(28,28,28,.66)',
+      inkMid: dMid ? '#FFFFFF' : '#1C1C1C', subMid: dMid ? 'rgba(255,255,255,.75)' : 'rgba(28,28,28,.68)',
+      glass: dTop ? 'background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.32);box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.25)' : 'background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.22));border:1px solid rgba(255,255,255,.75);box-shadow:0 3px 8px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.7)',
+      icon: dTop ? '#FFFFFF' : '#1C1C1C',
+      panel: dTop ? 'background:rgba(20,20,24,.55);border:1px solid rgba(255,255,255,.18)' : 'background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(0,0,0,.15)',
+      panelInk: dTop ? '#FFFFFF' : '#1C1C1C', panelSub: dTop ? 'rgba(255,255,255,.7)' : 'rgba(28,28,28,.65)',
+      themeOpen: s.themeOpen,
+      themes: this.themes.map((t) => ({ name: t.name, bg: this.grad(t), on: t.id === s.theme ? 'on' : '', pressed: t.id === s.theme ? 'true' : 'false',
+        pick: (e) => { e.stopPropagation(); try { localStorage.setItem('hx-theme-mix', t.id); } catch (err) {} this.setState({ theme: t.id }); } })),
+      toggleTheme: (e) => { e.stopPropagation(); this.setState({ themeOpen: !s.themeOpen }); },
+      closeTheme: (e) => { if (s.themeOpen && !(e.target.closest && e.target.closest('.hx-theme,.hx-gb'))) this.setState({ themeOpen: false }); }
+    };
+  }
+  info(sel) {
+    const L = ['you', 'muse', 'errand'], K = ['c1', 'c2', 'c3'], fmt = (v) => v.toLocaleString('en-US'), FL = this.FL;
+    const sum = (fn) => FL.filter(fn).reduce((a, x) => a + x[3], 0);
+    const col = (id) => id === 'muse' || id === 'errand' ? window.__A.a1 : id === 'you' ? '#F4F4F4' : K.includes(id) ? 'transparent' : '#8D8D8D';
+    const row = (id, name, v, mx) => ({ name, amt: fmt(v), bar: Math.round(v / mx * 100) + '%', color: col(id), border: K.includes(id) ? '1.5px solid #A8A8A8' : 'none', rad: K.includes(id) ? '2px' : '4px', barColor: id === 'muse' || id === 'errand' ? window.__A.a1 : '#8D8D8D', pick: () => this.setState({ sel: this.NAME[id] ? id : this.state.sel }) });
+    const agg = (k, fn) => { const m = {}; FL.filter(fn).forEach((x) => { m[x[k]] = (m[x[k]] || 0) + x[3]; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+    const list = (pairs) => { const mx = Math.max(1, ...pairs.map((x) => x[1])); return pairs.map(([id, v]) => row(id, this.NAME[id] || id, v, mx)); };
+    if (!sel) return { name: 'All spending', amt: 'THB 10,500', sub: 'Who paid · tap a pill or a row to follow the money', rows: list(agg(0, () => true)) };
+    if (L.includes(sel)) return { name: this.NAME[sel], amt: 'THB ' + fmt(sum((x) => x[0] === sel)), sub: (sel === 'you' ? 'You' : 'AI agent') + ' · where it went', rows: list(agg(2, (x) => x[0] === sel)) };
+    if (K.includes(sel)) return { name: this.NAME[sel], amt: 'THB ' + fmt(sum((x) => x[1] === sel)), sub: 'Card · who paid with it', rows: list(agg(0, (x) => x[1] === sel)) };
+    if (this.SHOPS[sel]) { const sh = this.SHOPS[sel], mx = sh[0][1]; return { name: this.NAME[sel], amt: 'THB ' + fmt(sum((x) => x[2] === sel)), sub: 'Category · shops', rows: sh.map(([n, v]) => row('shop', n, v, mx)) }; }
+    const [cat, v] = this.SHOP[sel] || ['other', 0];
+    return { name: this.NAME[sel], amt: 'THB ' + fmt(v), sub: 'Shop · in ' + this.NAME[cat], rows: list(agg(0, (x) => x[2] === cat)) };
+  }
+  renderVals() {
+    const __T = (this.themes || []).find((t) => t.id === (this.state && this.state.theme)) || (this.themes || [])[0] || {};
+    window.__A = window.__ACC[__T.acc === 'blue' ? 'blue' : 'lime'];
+    const __acc = { accClass: __T.acc === 'blue' ? 'acc-blue' : 'acc-lime', acc_a1: window.__A.a1, acc_a1r: window.__A.a1r, acc_a2: window.__A.a2, acc_a3: window.__A.a3, acc_a4: window.__A.a4, acc_f1: window.__A.f1, acc_f2: window.__A.f2, acc_f3: window.__A.f3, acc_f4: window.__A.f4, acc_f5: window.__A.f5, acc_c1: window.__A.c1, acc_c2: window.__A.c2 };
+    const sel = this.state.sel, I = this.info(sel);
+    return Object.assign({}, __acc, Object.assign(this.themeVals(90, 690), {
+      setWrap: (el) => { if (!el) return; this.wrap = el; if (!this.svg) this.load(); else this.home(); },
+      tap: (e) => {
+        if (!this.svg) return;
+                const r = e.currentTarget.getBoundingClientRect(), [vx, vy, vw, vh] = this.LEFT.split(' ').map(Number);
+        const x = vx + (e.clientX - r.left) / r.width * vw, y = vy + (e.clientY - r.top) / r.height * vh;
+        let hit = null;
+        this.ROWS.forEach((row, i) => { const top = row.y[0] - 8, bot = i === 3 ? 760 : row.y[1] + 8; if (y >= top && y <= bot) hit = this.owner(x, i); });
+        this.setState({ sel: hit && hit !== sel ? hit : null });
+      },
+      clear: () => this.setState({ sel: null }),
+      hasSel: !!sel,
+      infoName: I.name, infoAmt: I.amt, infoType: sel ? I.sub + ' · tap again to reset' : I.sub, rows: I.rows,
+      head: sel ? this.NAME[sel] : 'THB 10,500',
+      hint: sel ? 'Only the lines through ' + this.NAME[sel] + ' · tap again to reset' : 'Tap any pill to follow its money',
+      label: 'Spending flow from who paid, to card, to category, to merchant.' + (sel ? ' Focused on ' + this.NAME[sel] + '.' : '')
+    }));
+  }
+}
+
+DCRun(Component);
+</script></body></html>
