@@ -152,6 +152,10 @@ class ReferenceParityTest {
                 compose.mainClock.advanceTimeBy(1000)
                 compose.onNodeWithContentDescription("Home tab").performClick()
                 compose.mainClock.advanceTimeBy(1000)
+                repeat(2) {
+                    compose.onNodeWithContentDescription("Spending wheel. Total THB 10,500.00").performTouchInput { click(center) }
+                    compose.mainClock.advanceTimeBy(1000)
+                }
                 screenshot("home-$themeName")
                 compose.onNodeWithContentDescription("Flow tab").performClick()
                 compose.mainClock.advanceTimeBy(1000)
@@ -249,22 +253,30 @@ class ReferenceParityTest {
 
     private fun referenceFixture(): LedgerState {
         val accounts = listOf("••4417", "••0932", "••7781")
-        data class Row(val owner: String, val card: Int, val category: String, val amount: Long)
-        val rows =
-            listOf(
-                Row("You", 0, "Food", 1200),
-                Row("You", 0, "Other", 300),
-                Row("You", 1, "Fashion", 2000),
-                Row("You", 1, "Other", 300),
-                Row("Muse", 0, "Food", 1800),
-                Row("Muse", 0, "Home", 1000),
-                Row("Muse", 0, "Other", 300),
-                Row("Muse", 1, "Home", 1300),
-                Row("Muse", 1, "Other", 200),
-                Row("AI Agent", 2, "Home", 1200),
-                Row("AI Agent", 2, "Fashion", 600),
-                Row("AI Agent", 2, "Other", 300),
-            )
+        data class Row(val owner: String, val card: Int, val category: String, val amount: Long, val shop: String)
+        val rows = listOf(
+            Row("You", 0, "Food", 1200, "Taco Bell"),
+            Row("You", 0, "Food", 300, "GrabFood"),
+            Row("You", 1, "Fashion", 1900, "Uniqlo"),
+            Row("You", 1, "Fashion", 100, "H&M"),
+            Row("You", 1, "Home", 300, "Amazon"),
+            Row("Muse", 0, "Food", 600, "GrabFood"),
+            Row("Muse", 0, "Food", 500, "7-Eleven"),
+            Row("Muse", 0, "Food", 400, "Starbucks"),
+            Row("Muse", 0, "Home", 1000, "Amazon"),
+            Row("Muse", 0, "Other", 430, "Netflix"),
+            Row("Muse", 0, "Other", 170, "Agoda"),
+            Row("Muse", 1, "Home", 400, "Amazon"),
+            Row("Muse", 1, "Home", 600, "IKEA"),
+            Row("Muse", 1, "Other", 350, "Agoda"),
+            Row("Muse", 1, "Other", 150, "Spotify"),
+            Row("AI Agent", 2, "Home", 300, "IKEA"),
+            Row("AI Agent", 2, "Home", 500, "Shopee"),
+            Row("AI Agent", 2, "Home", 400, "HomePro"),
+            Row("AI Agent", 2, "Fashion", 300, "H&M"),
+            Row("AI Agent", 2, "Fashion", 300, "Zara"),
+            Row("AI Agent", 2, "Other", 300, "Spotify"),
+        )
         return LedgerState(
             entries =
                 rows.mapIndexed { index, row ->

@@ -40,7 +40,7 @@ jobs:
       - name: Verify immutable website reference
         run: python3 ../tools/reference_provenance.py
       - name: Compile app and tests, run lint and JVM tests
-        run: bash ./gradlew --no-daemon :app:verifyOcr :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug :app:testDebugUnitTest
+        run: bash ./gradlew --no-daemon --stacktrace --info :app:verifyOcr :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug :app:testDebugUnitTest
       - name: Upload debug APKs and reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -90,7 +90,7 @@ jobs:
           working-directory: android-app
           disable-animations: true
           script: |
-            bash ./gradlew --no-daemon :app:connectedDebugAndroidTest
+            bash ./gradlew --no-daemon --stacktrace --info :app:connectedDebugAndroidTest
             adb pull /sdcard/Download/TESS-public-evidence build/public-evidence
       - name: Require executed instrumentation results
         if: always()
