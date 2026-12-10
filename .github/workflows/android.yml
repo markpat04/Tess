@@ -89,7 +89,9 @@ jobs:
           profile: pixel_6
           working-directory: android-app
           disable-animations: true
-          script: bash ./gradlew --no-daemon :app:connectedDebugAndroidTest
+          script: |
+            bash ./gradlew --no-daemon :app:connectedDebugAndroidTest
+            adb pull /sdcard/Download/TESS-public-evidence build/public-evidence
       - name: Require executed instrumentation results
         if: always()
         run: python3 ../tools/verify_instrumentation.py app/build/outputs/androidTest-results
@@ -102,3 +104,4 @@ jobs:
           path: |
             android-app/app/build/outputs/androidTest-results/
             android-app/app/build/reports/androidTests/
+            android-app/build/public-evidence/

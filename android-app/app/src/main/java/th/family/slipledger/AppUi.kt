@@ -144,7 +144,7 @@ fun FamilySlip(
                             originalDensity.fontScale,
                         )
                 ) {
-                    Box(Modifier.size(390.dp, 844.dp).background(theme.brush)) {
+                    Box(Modifier.size(390.dp, 844.dp).background(theme.brush).semantics { contentDescription = "TESS reference scene" }) {
                         when (page) {
                             0 -> {
                                 if (originalDensity.fontScale > 1.15f) {

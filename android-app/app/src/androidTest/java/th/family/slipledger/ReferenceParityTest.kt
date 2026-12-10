@@ -10,14 +10,14 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.io.File
+import java.time.LocalDate
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
-import java.time.LocalDate
 
 /** Public evidence uses only synthetic transactions, never gallery photos or imported slips. */
 @RunWith(AndroidJUnit4::class)
@@ -26,7 +26,10 @@ class ReferenceParityTest {
 
     @Test
     fun referenceNavigationThemeAndLiveLedgerProducePublicEvidence() {
-        assumeTrue("Public evidence capture runs only on an emulator", Build.MODEL.startsWith("sdk_") || Build.FINGERPRINT.startsWith("generic"))
+        assumeTrue(
+            "Public evidence capture runs only on an emulator",
+            Build.MODEL.startsWith("sdk_") || Build.FINGERPRINT.startsWith("generic"),
+        )
         val app = compose.activity.application as SlipApp
         val repository = app.repository
         compose.waitUntil(20000) { repository.ready }
@@ -43,7 +46,12 @@ class ReferenceParityTest {
             val wheel = compose.onNodeWithContentDescription("Spending wheel. Total THB 10,500.00")
             wheel.assertIsDisplayed()
             val bounds = wheel.fetchSemanticsNode().boundsInRoot
-            assertEquals("Reference wheel keeps its 390:344 scene ratio", 390f / 344f, bounds.width / bounds.height, .025f)
+            assertEquals(
+                "Reference wheel keeps its 390:344 scene ratio",
+                390f / 344f,
+                bounds.width / bounds.height,
+                .025f,
+            )
             screenshot("home")
 
             compose.onNodeWithContentDescription("View alerts").performClick()
@@ -57,7 +65,9 @@ class ReferenceParityTest {
 
             compose.onNodeWithContentDescription("Background colour").performClick()
             compose.onNodeWithContentDescription("Periwinkle").performClick()
-            compose.waitUntil(10000) { repository.state.value.theme == 8 && !repository.isSaving.value }
+            compose.waitUntil(10000) {
+                repository.state.value.theme == 8 && !repository.isSaving.value
+            }
             compose.onNodeWithText("BACKGROUND").assertIsDisplayed()
             compose.onNodeWithContentDescription("Periwinkle").assertIsSelected()
             compose.activityRule.scenario.recreate()
@@ -66,14 +76,20 @@ class ReferenceParityTest {
             compose.onNodeWithContentDescription("Background colour").performClick()
             compose.onNodeWithContentDescription("Periwinkle").assertIsSelected()
             compose.onNodeWithContentDescription("Mist").performClick()
-            compose.waitUntil(10000) { repository.state.value.theme == 0 && !repository.isSaving.value }
+            compose.waitUntil(10000) {
+                repository.state.value.theme == 0 && !repository.isSaving.value
+            }
             // Selecting a theme leaves the panel open. Navigation closes it.
             compose.onNodeWithText("BACKGROUND").assertIsDisplayed()
             compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
             compose.waitForIdle()
 
             compose.onNodeWithContentDescription("Flow tab").performClick()
-            compose.onNodeWithContentDescription("Spending flow: people, cards, categories and shops. Total THB 10,500.00").assertIsDisplayed()
+            compose
+                .onNodeWithContentDescription(
+                    "Spending flow: people, cards, categories and shops. Total THB 10,500.00"
+                )
+                .assertIsDisplayed()
             compose.onNodeWithText("All spending").assertIsDisplayed()
             screenshot("flow")
 
@@ -81,7 +97,8 @@ class ReferenceParityTest {
             compose.mainClock.autoAdvance = false
             compose.onNodeWithText("Graph", substring = false).performClick()
             compose.mainClock.advanceTimeBy(100)
-            val spinning = compose.onAllNodesWithText("Spinning", substring = false).fetchSemanticsNodes()
+            val spinning =
+                compose.onAllNodesWithText("Spinning", substring = false).fetchSemanticsNodes()
             if (spinning.isNotEmpty()) {
                 compose.onNodeWithText("Spinning", substring = false).performClick()
             } else {
@@ -89,12 +106,19 @@ class ReferenceParityTest {
                 compose.onNodeWithText("Spin", substring = false).assertIsDisplayed()
             }
             compose.mainClock.advanceTimeBy(6000)
-            compose.onNodeWithContentDescription("3D spending graph. Drag to rotate. Spin paused.").assertIsDisplayed()
+            compose
+                .onNodeWithContentDescription("3D spending graph. Drag to rotate. Spin paused.")
+                .assertIsDisplayed()
             compose.onNodeWithText("Reset", substring = false).performClick()
             compose.mainClock.advanceTimeBy(6000)
             compose.onNodeWithText("All spending").assertIsDisplayed()
             screenshot("graph")
-            val reducedMotion = Settings.Global.getFloat(app.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+            val reducedMotion =
+                Settings.Global.getFloat(
+                    app.contentResolver,
+                    Settings.Global.ANIMATOR_DURATION_SCALE,
+                    1f,
+                ) == 0f
             if (reducedMotion) {
                 compose.onNodeWithText("Spin", substring = false).assertIsDisplayed()
             } else {
@@ -114,8 +138,47 @@ class ReferenceParityTest {
             compose.mainClock.advanceTimeBy(100)
             compose.onNodeWithContentDescription("Home tab").performClick()
             compose.mainClock.advanceTimeBy(1000)
-            compose.onNodeWithContentDescription("Spending wheel. Total THB 10,500.00").assertIsDisplayed()
-            assertEquals("All screens retain the same ledger", 1050000L, MoneyGraph.from(repository.state.value.entries).total)
+            compose
+                .onNodeWithContentDescription("Spending wheel. Total THB 10,500.00")
+                .assertIsDisplayed()
+            assertEquals(
+                "All screens retain the same ledger",
+                1050000L,
+                MoneyGraph.from(repository.state.value.entries).total,
+            )
+            for ((themeIndex, themeName) in
+                listOf(0 to "mist", 8 to "peri", 1 to "graphite", 13 to "midnight")) {
+                runBlocking { repository.update { it.copy(theme = themeIndex) }.join() }
+                compose.mainClock.advanceTimeBy(1000)
+                compose.onNodeWithContentDescription("Home tab").performClick()
+                compose.mainClock.advanceTimeBy(1000)
+                screenshot("home-$themeName")
+                compose.onNodeWithContentDescription("Flow tab").performClick()
+                compose.mainClock.advanceTimeBy(1000)
+                screenshot("flow-$themeName")
+                compose.onNodeWithText("Graph", substring = false).performClick()
+                compose.mainClock.advanceTimeBy(100)
+                if (
+                    compose
+                        .onAllNodesWithText("Spinning", substring = false)
+                        .fetchSemanticsNodes()
+                        .isNotEmpty()
+                )
+                    compose.onNodeWithText("Spinning", substring = false).performClick()
+                compose.mainClock.advanceTimeBy(6000)
+                screenshot("graph-$themeName")
+                compose.onNodeWithContentDescription("Settings tab").performClick()
+                compose.mainClock.advanceTimeBy(1000)
+                screenshot("settings-$themeName")
+            }
+            compose.onNodeWithContentDescription("Open your cards").performClick()
+            compose.mainClock.advanceTimeBy(1000)
+            screenshot("settings-open")
+            compose.onNodeWithContentDescription("Add a card").performClick()
+            compose.mainClock.advanceTimeBy(1000)
+            screenshot("add-card")
+            compose.onNodeWithContentDescription("Close", useUnmergedTree = true).performClick()
+            compose.mainClock.advanceTimeBy(1000)
         } finally {
             // Leave continuous graph animation before restoring the normal test clock.
             compose.mainClock.autoAdvance = false
@@ -125,9 +188,12 @@ class ReferenceParityTest {
             }
             compose.mainClock.autoAdvance = originalClock
             replace(repository, original)
-            preferences.edit().apply {
-                if (hadEnabled) putBoolean("enabled", wasEnabled) else remove("enabled")
-            }.commit()
+            preferences
+                .edit()
+                .apply {
+                    if (hadEnabled) putBoolean("enabled", wasEnabled) else remove("enabled")
+                }
+                .commit()
         }
     }
 
@@ -139,8 +205,9 @@ class ReferenceParityTest {
 
     private fun screenshot(name: String) {
         compose.waitForIdle()
-        val directory = File(compose.activity.getExternalFilesDir(null), "screenshots").apply { mkdirs() }
-        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        val directory =
+            File(compose.activity.getExternalFilesDir(null), "screenshots").apply { mkdirs() }
+        val bitmap = (if(name=="add-card") compose.onRoot() else compose.onNodeWithContentDescription("TESS reference scene")).captureToImage().asAndroidBitmap()
         File(directory, "$name.png").outputStream().use {
             assertTrue("PNG evidence saved", bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
         }
@@ -148,19 +215,32 @@ class ReferenceParityTest {
         val resolver = compose.activity.contentResolver
         val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
         val relative = Environment.DIRECTORY_DOWNLOADS + "/TESS-public-evidence/"
-        resolver.delete(collection, "${MediaStore.MediaColumns.DISPLAY_NAME} = ? AND ${MediaStore.MediaColumns.RELATIVE_PATH} = ?", arrayOf("$name.png", relative))
-        val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, "$name.png")
-            put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
-            put(MediaStore.MediaColumns.RELATIVE_PATH, relative)
-            put(MediaStore.MediaColumns.IS_PENDING, 1)
-        }
+        resolver.delete(
+            collection,
+            "${MediaStore.MediaColumns.DISPLAY_NAME} = ? AND ${MediaStore.MediaColumns.RELATIVE_PATH} = ?",
+            arrayOf("$name.png", relative),
+        )
+        val values =
+            ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, "$name.png")
+                put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, relative)
+                put(MediaStore.MediaColumns.IS_PENDING, 1)
+            }
         val uri = checkNotNull(resolver.insert(collection, values))
         try {
             checkNotNull(resolver.openOutputStream(uri)).use {
-                assertTrue("Public PNG evidence saved", bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                assertTrue(
+                    "Public PNG evidence saved",
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, it),
+                )
             }
-            resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+            resolver.update(
+                uri,
+                ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) },
+                null,
+                null,
+            )
         } catch (error: Throwable) {
             resolver.delete(uri, null, null)
             throw error
@@ -170,34 +250,80 @@ class ReferenceParityTest {
     private fun referenceFixture(): LedgerState {
         val accounts = listOf("••4417", "••0932", "••7781")
         data class Row(val owner: String, val card: Int, val category: String, val amount: Long)
-        val rows = listOf(
-            Row("You", 0, "Food", 1200), Row("You", 0, "Other", 300),
-            Row("You", 1, "Fashion", 2000), Row("You", 1, "Other", 300),
-            Row("Muse", 0, "Food", 1800), Row("Muse", 0, "Home", 1000),
-            Row("Muse", 0, "Other", 300), Row("Muse", 1, "Home", 1300),
-            Row("Muse", 1, "Other", 200), Row("AI Agent", 2, "Home", 1200),
-            Row("AI Agent", 2, "Fashion", 600), Row("AI Agent", 2, "Other", 300),
-        )
+        val rows =
+            listOf(
+                Row("You", 0, "Food", 1200),
+                Row("You", 0, "Other", 300),
+                Row("You", 1, "Fashion", 2000),
+                Row("You", 1, "Other", 300),
+                Row("Muse", 0, "Food", 1800),
+                Row("Muse", 0, "Home", 1000),
+                Row("Muse", 0, "Other", 300),
+                Row("Muse", 1, "Home", 1300),
+                Row("Muse", 1, "Other", 200),
+                Row("AI Agent", 2, "Home", 1200),
+                Row("AI Agent", 2, "Fashion", 600),
+                Row("AI Agent", 2, "Other", 300),
+            )
         return LedgerState(
-            entries = rows.mapIndexed { index, row ->
-                Entry(
-                    id = "public-reference-$index", amount = row.amount * 100,
-                    payee = listOf("Test Cafe", "Test Market", "Test Studio", "Test Store")[index % 4],
-                    day = LocalDate.now().toString(), category = row.category,
-                    owner = row.owner, account = accounts[row.card], confirmed = true,
-                )
-            },
+            entries =
+                rows.mapIndexed { index, row ->
+                    Entry(
+                        id = "public-reference-$index",
+                        amount = row.amount * 100,
+                        payee =
+                            listOf("Test Cafe", "Test Market", "Test Studio", "Test Store")[
+                                index % 4],
+                        day = LocalDate.now().toString(),
+                        category = row.category,
+                        owner = row.owner,
+                        account = accounts[row.card],
+                        confirmed = true,
+                    )
+                },
             accounts = accounts,
-            cards = listOf(
-                CardProfile(accounts[0], "4417", creditLimit = 3000000, monthlyCap = 500000, users = setOf("You", "Muse")),
-                CardProfile(accounts[1], "0932", creditLimit = 2000000, monthlyCap = 350000, users = setOf("You", "Muse")),
-                CardProfile(accounts[2], "7781", type = "Virtual", creditLimit = 5000000, monthlyCap = 400000, users = setOf("AI Agent")),
-            ),
-            budgets = mapOf("Food" to 350000L, "Home" to 300000L, "Fashion" to 200000L, "Other" to 150000L),
-            agents = listOf(
-                AgentPolicy("Muse", accounts = setOf(accounts[0], accounts[1])),
-                AgentPolicy("AI Agent", monthlyLimit = 300000, accounts = setOf(accounts[2]), askBeforeSave = false),
-            ),
+            cards =
+                listOf(
+                    CardProfile(
+                        accounts[0],
+                        "4417",
+                        creditLimit = 3000000,
+                        monthlyCap = 500000,
+                        users = setOf("You", "Muse"),
+                    ),
+                    CardProfile(
+                        accounts[1],
+                        "0932",
+                        creditLimit = 2000000,
+                        monthlyCap = 350000,
+                        users = setOf("You", "Muse"),
+                    ),
+                    CardProfile(
+                        accounts[2],
+                        "7781",
+                        type = "Virtual",
+                        creditLimit = 5000000,
+                        monthlyCap = 400000,
+                        users = setOf("AI Agent"),
+                    ),
+                ),
+            budgets =
+                mapOf(
+                    "Food" to 350000L,
+                    "Home" to 300000L,
+                    "Fashion" to 200000L,
+                    "Other" to 150000L,
+                ),
+            agents =
+                listOf(
+                    AgentPolicy("Muse", accounts = setOf(accounts[0], accounts[1])),
+                    AgentPolicy(
+                        "AI Agent",
+                        monthlyLimit = 300000,
+                        accounts = setOf(accounts[2]),
+                        askBeforeSave = false,
+                    ),
+                ),
         )
     }
 }

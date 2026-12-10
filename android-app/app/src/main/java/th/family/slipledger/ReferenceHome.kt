@@ -1,7 +1,6 @@
 package th.family.slipledger
 
 import android.graphics.Paint
-import android.graphics.RectF
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -386,20 +385,17 @@ fun ReferenceWheel(
                                 face,
                             )
                         p.alpha = (255 * alpha).toInt()
-                        val path =
-                            android.graphics.Path().apply {
-                                addArc(RectF(c.x - r, c.y - r, c.x + r, c.y + r), angle, sweep)
-                            }
                         val available = (r * sweep * PI / 180).toFloat() - 6 * scale
                         if (p.measureText(node.name) > available && available > 0)
                             p.textSize *= available / p.measureText(node.name)
-                        native.drawTextOnPath(
-                            node.name,
-                            path,
-                            (r * sweep * PI / 180 / 2).toFloat(),
-                            3 * scale,
-                            p,
-                        )
+                        val x = c.x + r * cos(rad).toFloat()
+                        val y = c.y + r * sin(rad).toFloat()
+                        var rotation = (mid + 90f + 360f) % 360f
+                        if (rotation > 90f && rotation < 270f) rotation += 180f
+                        native.save()
+                        native.rotate(rotation, x, y)
+                        native.drawText(node.name, x, y + 3 * scale, p)
+                        native.restore()
                     }
                     angle += sweep
                 }
@@ -446,11 +442,24 @@ fun ReferenceWheel(
                     color = Color(0xFF252525),
                 )
             }
-            ReferenceIcon(
-                node.name,
-                Color(0xFF656565).copy(alpha),
-                Modifier.offset((iconPosition.x - 9).dp, (iconPosition.y - 159).dp).size(18.dp),
-            )
+            Box(
+                Modifier.offset((iconPosition.x - 24).dp, (iconPosition.y - 174).dp)
+                    .size(48.dp)
+                    .graphicsLayer { this.alpha = alpha }
+                    .clip(CircleShape)
+                    .background(
+                        Brush.linearGradient(listOf(Color.White.copy(.30f), Color.White.copy(.08f)))
+                    )
+                    .border(.6.dp, Color.White.copy(.4f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    Modifier.size(30.dp).border(.6.dp, Color.White.copy(.5f), CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    ReferenceIcon(node.name, Color(0xFF656565), Modifier.size(18.dp))
+                }
+            }
         }
         val showAi = aiOnly || selected != null
         val display =

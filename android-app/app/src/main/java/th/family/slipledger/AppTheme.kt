@@ -20,7 +20,11 @@ val sans =
 val blinker = FontFamily(Font(R.font.blinker_semibold, FontWeight.SemiBold))
 val bitcount = FontFamily(Font(R.font.bitcount_single, FontWeight.SemiBold))
 val serif = FontFamily(Font(R.font.instrument_serif))
-val mono = FontFamily(Font(R.font.plex_mono))
+val mono =
+    FontFamily(
+        Font(R.font.plex_mono_regular, FontWeight.Normal),
+        Font(R.font.plex_mono, FontWeight.Medium),
+    )
 val accent = Color(0xFFD4F55B)
 val graphColors = listOf(Color(0xFFD4F55B), Color(0xFFAEB9FF), Color(0xFFFFDD61), Color(0xFFFF8A65))
 
