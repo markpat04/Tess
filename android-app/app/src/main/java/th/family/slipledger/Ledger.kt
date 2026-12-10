@@ -125,8 +125,8 @@ object MakeParser {
             .findAll(text)
             .mapNotNull {
                 runCatching {
-                        BigDecimal(it.value.replace(",", "")).movePointRight(2).longValueExact()
-                    }
+                    BigDecimal(it.value.replace(",", "")).movePointRight(2).longValueExact()
+                }
                     .getOrNull()
             }
             .filter { it in 1..999999999999L }
@@ -135,10 +135,9 @@ object MakeParser {
 
     fun parse(lines: List<OcrLine>, digest: String): Entry {
         val text = lines.joinToString("\n") { it.text }
-        val amountLabel =
-            lines.firstOrNull {
-                it.text.trim().equals("Amount", true) || it.text.trim() == "จำนวนเงิน"
-            }
+        val amountLabel = lines.firstOrNull {
+            it.text.trim().equals("Amount", true) || it.text.trim() == "จำนวนเงิน"
+        }
         val labeledAmounts =
             amountLabel
                 ?.let { label ->
@@ -158,15 +157,15 @@ object MakeParser {
         val numericDate =
             Regex("([0-9]{1,2})[/-]([0-9]{1,2})[/-]([0-9]{4})").find(text)?.let { match ->
                 runCatching {
-                        var year = match.groupValues[3].toInt()
-                        if (year > 2400) year -= 543
-                        LocalDate.of(
-                                year,
-                                match.groupValues[2].toInt(),
-                                match.groupValues[1].toInt(),
-                            )
-                            .toString()
-                    }
+                    var year = match.groupValues[3].toInt()
+                    if (year > 2400) year -= 543
+                    LocalDate.of(
+                            year,
+                            match.groupValues[2].toInt(),
+                            match.groupValues[1].toInt(),
+                        )
+                        .toString()
+                }
                     .getOrNull()
             }
         val englishDate =
@@ -176,17 +175,17 @@ object MakeParser {
                 .find(text)
                 ?.let { match ->
                     runCatching {
-                            LocalDate.parse(
-                                    match.value,
-                                    java.time.format
-                                        .DateTimeFormatterBuilder()
-                                        .parseCaseInsensitive()
-                                        .appendPattern("d MMM uuuu")
-                                        .toFormatter(java.util.Locale.ENGLISH)
-                                        .withResolverStyle(java.time.format.ResolverStyle.STRICT),
-                                )
-                                .toString()
-                        }
+                        LocalDate.parse(
+                                match.value,
+                                java.time.format
+                                    .DateTimeFormatterBuilder()
+                                    .parseCaseInsensitive()
+                                    .appendPattern("d MMM uuuu")
+                                    .toFormatter(java.util.Locale.ENGLISH)
+                                    .withResolverStyle(java.time.format.ResolverStyle.STRICT),
+                            )
+                            .toString()
+                    }
                         .getOrNull()
                 }
         val thaiMonths =
@@ -210,21 +209,19 @@ object MakeParser {
                     .find(text)
                     ?.let { match ->
                         runCatching {
-                                var year = match.groupValues[2].toInt()
-                                if (year < 100) year += 2500
-                                if (year > 2400) year -= 543
-                                LocalDate.of(year, month + 1, match.groupValues[1].toInt())
-                                    .toString()
-                            }
+                            var year = match.groupValues[2].toInt()
+                            if (year < 100) year += 2500
+                            if (year > 2400) year -= 543
+                            LocalDate.of(year, month + 1, match.groupValues[1].toInt()).toString()
+                        }
                             .getOrNull()
                     }
             }
-        val recipientLabel =
-            lines.indexOfFirst {
-                it.text.trim().let { t ->
-                    t == "ไปยัง" || t == "ผู้รับ" || t == "ถึง" || t.equals("To", true)
-                }
+        val recipientLabel = lines.indexOfFirst {
+            it.text.trim().let { t ->
+                t == "ไปยัง" || t == "ผู้รับ" || t == "ถึง" || t.equals("To", true)
             }
+        }
         val accounts =
             lines
                 .filter { Regex("(?i)[x*•]{2,}[-x*•0-9\\s]{4,}").containsMatchIn(it.text) }
@@ -259,17 +256,15 @@ object MakeParser {
                 .orEmpty()
         fun tail(account: OcrLine?): String =
             account?.text?.filter(Char::isDigit)?.takeIf { it.length == 4 }.orEmpty()
-        val referenceLine =
-            lines.firstOrNull {
-                it.text.contains("Transaction ID", true) ||
-                    it.text.contains("เลขที่รายการ") ||
-                    it.text.contains("เลขอ้างอิง")
-            }
+        val referenceLine = lines.firstOrNull {
+            it.text.contains("Transaction ID", true) ||
+                it.text.contains("เลขที่รายการ") ||
+                it.text.contains("เลขอ้างอิง")
+        }
         val reference = referenceLine?.text?.substringAfter(":", "")?.replace(" ", "").orEmpty()
-        val feeLabel =
-            lines.firstOrNull {
-                it.text.trim().equals("Fee", true) || it.text.contains("ค่าธรรมเนียม")
-            }
+        val feeLabel = lines.firstOrNull {
+            it.text.trim().equals("Fee", true) || it.text.contains("ค่าธรรมเนียม")
+        }
         val fee =
             feeLabel?.let { label ->
                 lines
@@ -282,10 +277,8 @@ object MakeParser {
                     .firstNotNullOfOrNull { line ->
                         moneyPattern.find(line.text)?.value?.let {
                             runCatching {
-                                    BigDecimal(it.replace(",", ""))
-                                        .movePointRight(2)
-                                        .longValueExact()
-                                }
+                                BigDecimal(it.replace(",", "")).movePointRight(2).longValueExact()
+                            }
                                 .getOrNull()
                         }
                     }
@@ -368,27 +361,26 @@ class LedgerModel(private val app: Application) {
         }
     }
 
-    fun update(onSuccess: () -> Unit = {}, transform: (LedgerState) -> LedgerState) =
-        scope.launch {
-            if (!ready && !runCatching { initialized.await() }.isSuccess) return@launch
-            mutex.lock()
-            isSaving.value = true
-            message.value = ""
-            try {
-                val next = transform(mutable.value)
-                withContext(Dispatchers.IO) { storage.save(next) }
-                mutable.value = next
-                onSuccess()
-            } catch (e: Exception) {
-                if (e is kotlinx.coroutines.CancellationException) throw e
-                message.value =
-                    e.message?.takeIf { it.startsWith("Agent rule") }
-                        ?: "Could not save. Check the details and available storage."
-            } finally {
-                isSaving.value = false
-                mutex.unlock()
-            }
+    fun update(onSuccess: () -> Unit = {}, transform: (LedgerState) -> LedgerState) = scope.launch {
+        if (!ready && !runCatching { initialized.await() }.isSuccess) return@launch
+        mutex.lock()
+        isSaving.value = true
+        message.value = ""
+        try {
+            val next = transform(mutable.value)
+            withContext(Dispatchers.IO) { storage.save(next) }
+            mutable.value = next
+            onSuccess()
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            message.value =
+                e.message?.takeIf { it.startsWith("Agent rule") }
+                    ?: "Could not save. Check the details and available storage."
+        } finally {
+            isSaving.value = false
+            mutex.unlock()
         }
+    }
 
     fun save(
         entry: Entry,
@@ -432,7 +424,8 @@ class LedgerModel(private val app: Application) {
     fun submitAgent(agentName: String, entry: Entry, onSuccess: () -> Unit = {}) =
         update(onSuccess) { s ->
             val policy = s.agents.first { it.name == agentName }
-            val candidate = entry.copy(owner = agentName, confirmed = !(policy.askBeforeSave && entry.amount > policy.approvalThreshold))
+            val candidate =
+                entry.copy(owner = agentName, confirmed = !policy.requiresApproval(entry.amount))
             LocalAgent.violation(policy, candidate, s)?.let { error("Agent rule · $it") }
             require(candidate.amount > 0 && candidate.payee.isNotBlank())
             LocalDate.parse(candidate.day)
@@ -571,30 +564,29 @@ class LedgerModel(private val app: Application) {
 
     suspend fun syncGallery() = importBatch { GalleryAccess.candidates(app) }
 
-    fun scanFolder(uri: Uri) =
-        scope.launch {
-            importBatch {
-                val root = android.provider.DocumentsContract.getTreeDocumentId(uri)
-                val children =
-                    android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(uri, root)
-                val columns = arrayOf("document_id", "mime_type", "last_modified", "_size")
-                val images = mutableListOf<ImportCandidate>()
-                app.contentResolver.query(children, columns, null, null, null)?.use { c ->
-                    while (c.moveToNext()) if (c.getString(1)?.startsWith("image/") == true)
-                        images.add(
-                            ImportCandidate(
-                                android.provider.DocumentsContract.buildDocumentUriUsingTree(
-                                    uri,
-                                    c.getString(0),
-                                ),
-                                "${c.getLong(2)}:${c.getLong(3)}",
-                                true,
-                            )
+    fun scanFolder(uri: Uri) = scope.launch {
+        importBatch {
+            val root = android.provider.DocumentsContract.getTreeDocumentId(uri)
+            val children =
+                android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(uri, root)
+            val columns = arrayOf("document_id", "mime_type", "last_modified", "_size")
+            val images = mutableListOf<ImportCandidate>()
+            app.contentResolver.query(children, columns, null, null, null)?.use { c ->
+                while (c.moveToNext()) if (c.getString(1)?.startsWith("image/") == true)
+                    images.add(
+                        ImportCandidate(
+                            android.provider.DocumentsContract.buildDocumentUriUsingTree(
+                                uri,
+                                c.getString(0),
+                            ),
+                            "${c.getLong(2)}:${c.getLong(3)}",
+                            true,
                         )
-                } ?: error("Folder unavailable")
-                images
-            }
+                    )
+            } ?: error("Folder unavailable")
+            images
         }
+    }
 
     private suspend fun importBatch(list: () -> List<ImportCandidate>) {
         if (!ready && !runCatching { initialized.await() }.isSuccess) return

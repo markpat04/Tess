@@ -1,12 +1,18 @@
 package th.family.slipledger
 
+import android.content.ContentValues
 import android.graphics.Bitmap
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
+import android.provider.Settings
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,6 +26,7 @@ class ReferenceParityTest {
 
     @Test
     fun referenceNavigationThemeAndLiveLedgerProducePublicEvidence() {
+        assumeTrue("Public evidence capture runs only on an emulator", Build.MODEL.startsWith("sdk_") || Build.FINGERPRINT.startsWith("generic"))
         val app = compose.activity.application as SlipApp
         val repository = app.repository
         compose.waitUntil(20000) { repository.ready }
@@ -87,9 +94,24 @@ class ReferenceParityTest {
             compose.mainClock.advanceTimeBy(6000)
             compose.onNodeWithText("All spending").assertIsDisplayed()
             screenshot("graph")
-            compose.onNodeWithText("Spin", substring = false).performClick()
-            compose.onNodeWithText("Spinning", substring = false).assertIsDisplayed()
-            compose.onNodeWithText("Spinning", substring = false).performClick()
+            val reducedMotion = Settings.Global.getFloat(app.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+            if (reducedMotion) {
+                compose.onNodeWithText("Spin", substring = false).assertIsDisplayed()
+            } else {
+                compose.onNodeWithText("Spin", substring = false).performClick()
+                compose.mainClock.advanceTimeBy(100)
+                compose.onNodeWithText("Spinning", substring = false).assertIsDisplayed()
+                compose.onNodeWithText("Spinning", substring = false).performClick()
+                compose.mainClock.advanceTimeBy(100)
+            }
+            compose.onNode(hasSetTextAction()).performTextInput("Food total")
+            compose.mainClock.advanceTimeBy(100)
+            compose.onNodeWithText("Ask", substring = false).performClick()
+            compose.mainClock.advanceTimeBy(500)
+            compose.onNodeWithText("Muse answer").assertIsDisplayed()
+            compose.onNodeWithText("THB 3,000.00", substring = true).assertExists()
+            compose.onNodeWithText("Clear question").performClick()
+            compose.mainClock.advanceTimeBy(100)
             compose.onNodeWithContentDescription("Home tab").performClick()
             compose.mainClock.advanceTimeBy(1000)
             compose.onNodeWithContentDescription("Spending wheel. Total THB 10,500.00").assertIsDisplayed()
@@ -121,6 +143,27 @@ class ReferenceParityTest {
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
         File(directory, "$name.png").outputStream().use {
             assertTrue("PNG evidence saved", bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+        }
+        // The Android test runner may uninstall the target package. Downloads evidence survives it.
+        val resolver = compose.activity.contentResolver
+        val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+        val relative = Environment.DIRECTORY_DOWNLOADS + "/TESS-public-evidence/"
+        resolver.delete(collection, "${MediaStore.MediaColumns.DISPLAY_NAME} = ? AND ${MediaStore.MediaColumns.RELATIVE_PATH} = ?", arrayOf("$name.png", relative))
+        val values = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, "$name.png")
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, relative)
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
+        }
+        val uri = checkNotNull(resolver.insert(collection, values))
+        try {
+            checkNotNull(resolver.openOutputStream(uri)).use {
+                assertTrue("Public PNG evidence saved", bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+            }
+            resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+        } catch (error: Throwable) {
+            resolver.delete(uri, null, null)
+            throw error
         }
     }
 

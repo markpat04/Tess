@@ -133,6 +133,8 @@ data class AgentPolicy(
     val askBeforeSave: Boolean = true,
     val approvalThreshold: Long = 100000,
 ) {
+    fun requiresApproval(amount: Long) = askBeforeSave && amount > approvalThreshold
+
     fun json() =
         JSONObject()
             .put("name", name)

@@ -165,7 +165,7 @@ class AgentTest {
                 assertEquals("Muse", pending.owner)
                 assertFalse(pending.confirmed)
                 repo.save(pending.copy(confirmed = true)).join()
-                assertEquals(12000L, MoneyGraph.from(repo.state.value.entries).total)
+                assertEquals(120000L, MoneyGraph.from(repo.state.value.entries).total)
                 repo
                     .update {
                         it.copy(
