@@ -10,4 +10,4 @@
 
 Public source and release assets exclude signing keys, passwords and the owner's private bank-slip fixture.
 
-IBM Plex Sans regular400 and medium500 are static instances of the upstream Google Fonts variable face (`ofl/ibmplexsans/IBMPlexSans[wdth,wght].ttf`, width100), generated with fontTools. The original OFL is bundled. The TESS Blue Phoenix launcher vector is project-authored and covered by the Android source license.
+IBM Plex Sans Regular400 and Medium500 are unmodified official static TTF releases from [IBM/plex](https://github.com/IBM/plex/tree/master/packages/plex-sans/fonts/complete/ttf). Their original OFL is bundled. The TESS Blue Phoenix launcher vector is project-authored and covered by the Android source license.

@@ -1,0 +1,12 @@
+{
+  "source": "Original prototype font families. IBM Plex Sans static faces: IBM/plex@ba3013d72a8419a22c758cc51c44e04ac7ea565b; other bundled faces from Google Fonts, original OFL notices retained.",
+  "files": {
+    "bitcount_single.ttf": "007608c704d41cfff140892070b71f31971ec6d85b9f8ad5fdd0d2625f517c70",
+    "blinker_semibold.ttf": "a9a701eb18cbd5f786f28f986c16895ffc0d0337e4a9a63131b619d9542e07d4",
+    "instrument_serif.ttf": "498efd461f6ddfcb7a111bf9a565709d2085d48201d501ead960d93e84ffbb88",
+    "plex_mono.ttf": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755",
+    "plex_mono_regular.ttf": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+    "plex_sans_medium.ttf": "a494d5a69fa094f7071a9ffbc98e86c85337d1a29f3fc1ff7c2e1c46161ddf27",
+    "plex_sans_regular.ttf": "b47ebd72b5ce53b60f909033ff84d6fc12358cc147e2981f8c321ad3f36246b6"
+  }
+}

@@ -90,7 +90,7 @@ jobs:
           working-directory: android-app
           disable-animations: true
           script: |
-            bash ./gradlew --no-daemon --stacktrace --info :app:connectedDebugAndroidTest
+            bash ./gradlew --no-daemon --stacktrace --info :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notAnnotation=th.family.slipledger.PrivateFixtureTest
             adb pull /sdcard/Download/TESS-public-evidence build/public-evidence
       - name: Require executed instrumentation results
         if: always()

@@ -106,6 +106,7 @@ class DeviceTest {
     }
 
     @Test
+    @PrivateFixtureTest
     fun readsPrivateMakeFixture() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val bytes =

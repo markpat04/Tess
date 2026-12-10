@@ -27,3 +27,5 @@ CI uses unprivileged pull-request jobs, read-only repository access and pinned a
 ## License
 
 Contributions to the Android application are under [Apache-2.0](android-app/LICENSE). Preserve notices for model weights, fonts and third-party code. Add provenance and license details for any new asset. The project owner supplied the website reference; bank names identify supported slip formats and do not imply endorsement.
+
+Public instrumentation excludes the two owner-only slip tests explicitly: `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notAnnotation=th.family.slipledger.PrivateFixtureTest`. With the private fixture installed locally, run the full suite without this filter. This keeps missing personal data out of public CI rather than treating assumptions as passing OCR tests.

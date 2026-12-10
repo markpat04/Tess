@@ -336,8 +336,8 @@ fun ReferenceWheel(
                     typeface = font
                     textAlign = Paint.Align.CENTER
                 }
-            val radii = listOf(128f, 84f, 60f)
-            val widths = listOf(68f, 22f, 23f)
+            val radii = listOf(126f, 86f, 60f)
+            val widths = listOf(52f, 26f, 24f)
             allGroups.forEachIndexed { ring, items ->
                 val r = radii[ring] * scale
                 val w = widths[ring] * scale
