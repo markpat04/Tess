@@ -196,9 +196,11 @@ fun ReferenceCircle(
 @Composable
 fun ReferenceNav(page: Int, onPage: (Int) -> Unit) {
     val theme = LocalAppTheme.current
+    val barHeight =
+        maxOf(62f, 39f + 12f * androidx.compose.ui.platform.LocalDensity.current.fontScale).dp
     Row(
         Modifier.width(354.dp)
-            .height(62.dp)
+            .height(barHeight)
             .clip(RoundedCornerShape(31.dp))
             .background(
                 Brush.verticalGradient(listOf(Color.White.copy(.22f), Color.White.copy(.06f)))
@@ -226,7 +228,13 @@ fun ReferenceNav(page: Int, onPage: (Int) -> Unit) {
                         horizontalArrangement = Arrangement.spacedBy(9.dp),
                     ) {
                         ReferenceIcon(label, theme.accent, Modifier.size(22.dp))
-                        Text(label, fontFamily = sans, fontSize = 15.sp, color = ink)
+                        Text(
+                            label,
+                            fontFamily = sans,
+                            fontSize = 15.sp,
+                            lineHeight = 18.sp,
+                            color = ink,
+                        )
                     }
                 else
                     Column(
@@ -234,7 +242,13 @@ fun ReferenceNav(page: Int, onPage: (Int) -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(3.dp),
                     ) {
                         ReferenceIcon(label, ink, Modifier.size(22.dp))
-                        Text(label, fontFamily = sans, fontSize = 11.sp, color = ink)
+                        Text(
+                            label,
+                            fontFamily = sans,
+                            fontSize = 11.sp,
+                            lineHeight = 12.sp,
+                            color = ink,
+                        )
                     }
             }
         }
@@ -310,7 +324,24 @@ fun ReferenceWheel(
     Box(Modifier.size(390.dp, 344.dp)) {
         Canvas(
             Modifier.fillMaxSize()
-                .semantics { contentDescription = "Spending wheel. Total ${money(graph.total)}" }
+                .semantics {
+                    contentDescription = "Spending wheel. Total ${money(graph.total)}"
+                    stateDescription =
+                        "AI paid ${money(graph.paths.filter { it.nodes[0].name in state.agentNames() }.sumOf { it.amount })}"
+                    customActions =
+                        allGroups.flatten().map { (node, value) ->
+                            CustomAccessibilityAction(
+                                "Focus ${listOf("person","account","category")[node.stage]} ${node.name}, ${money(value)}"
+                            ) {
+                                onSelect(node)
+                                true
+                            }
+                        } +
+                            CustomAccessibilityAction("Clear focus or toggle total and AI paid") {
+                                onCenter()
+                                true
+                            }
+                }
                 .pointerInput(allGroups) {
                     detectTapGestures { p ->
                         val u = size.width / 390f
@@ -486,6 +517,8 @@ fun ReferenceWheel(
                 graph.paths.filter { it.nodes[0].name in state.agentNames() }.sumOf { it.amount }
             else graph.total
         val ai = graph.paths.filter { it.nodes[0].name in state.agentNames() }.sumOf { it.amount }
+        val centreInk = theme.inkAt(322f)
+        val centreSub = centreInk.copy(alpha = if (centreInk == Color.White) .72f else .66f)
         Column(
             Modifier.offset(135.dp, 146.dp).width(120.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -493,25 +526,32 @@ fun ReferenceWheel(
             Text(
                 if (showAi) "AI PAID" else "TOTAL",
                 fontFamily = mono,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
                 fontSize = 9.sp,
                 lineHeight = 12.sp,
-                color = theme.inkAt(310f).copy(.66f),
+                color = centreSub,
             )
+            Spacer(Modifier.height(if (showAi) 2.dp else 1.dp))
             Text(
                 compactMoney(display),
                 fontFamily = serif,
-                fontSize = if (compactMoney(display).length > 9) 24.sp else 30.sp,
-                lineHeight = 28.sp,
-                color = theme.inkAt(322f),
+                fontSize =
+                    if (compactMoney(display).length > 9) 24.sp else if (showAi) 28.sp else 30.sp,
+                lineHeight = if (showAi) 24.sp else 28.sp,
+                color = centreInk,
                 maxLines = 1,
             )
+            if (showAi) Spacer(Modifier.height(2.dp))
             Text(
-                if (showAi) "of ${compactMoney(graph.total)} total"
+                if (showAi)
+                    "${if(graph.total>0)(ai*100.0/graph.total).roundToInt()else 0}% of ${compactMoney(graph.total)}"
                 else "AI paid ${if(graph.total>0)(ai*100.0/graph.total).roundToInt()else 0}%",
+                modifier = if (showAi) Modifier else Modifier.offset(y = (-1).dp),
                 fontFamily = mono,
-                fontSize = 8.5.sp,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Medium,
+                fontSize = if (showAi) 4.5.sp else 8.5.sp,
                 lineHeight = 11.sp,
-                color = theme.inkAt(340f).copy(.66f),
+                color = centreSub,
             )
         }
     }
@@ -524,8 +564,12 @@ fun HomeSummary(
     selected: MoneyNode?,
     state: LedgerState,
     entries: List<Entry>,
+    onGallery: () -> Unit,
+    onImport: () -> Unit,
+    onReview: () -> Unit,
 ) {
     val theme = LocalAppTheme.current
+    val largeFont = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
     val warning = if (theme.blue) Color(0xFFE08AD8) else Color(0xFFFF735F)
     val caps =
         state.cards
@@ -561,37 +605,62 @@ fun HomeSummary(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Row(
-            Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                when (index) {
-                    0 -> selected?.name ?: "All categories"
-                    1 -> "Card limits"
-                    else -> "Budgets"
-                },
-                fontFamily = serif,
-                fontSize = 24.sp,
-                color = Color.White,
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-            )
-            Text(
-                when (index) {
-                    0 -> "THB ${compactMoney(graph.total)}"
-                    1 -> "$overCaps over cap"
-                    else -> "$overGoals over"
-                },
-                fontFamily = serif,
-                fontSize = 22.sp,
-                color =
-                    if (index == 0) theme.accent
-                    else if ((if (index == 1) overCaps else overGoals) > 0) warning
-                    else Color.White,
-                maxLines = 1,
-            )
+        val title =
+            when (index) {
+                0 -> selected?.name ?: "All categories"
+                1 -> "Card limits"
+                else -> "Budgets"
+            }
+        val total =
+            when (index) {
+                0 -> "THB ${compactMoney(graph.total)}"
+                1 -> "$overCaps over cap"
+                else -> "$overGoals over"
+            }
+        val totalColor =
+            if (index == 0) theme.accent
+            else if ((if (index == 1) overCaps else overGoals) > 0) warning else Color.White
+        if (largeFont) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    title,
+                    fontFamily = serif,
+                    fontSize = 24.sp,
+                    lineHeight = 28.sp,
+                    color = Color.White,
+                )
+                Text(
+                    total,
+                    fontFamily = serif,
+                    fontSize = 22.sp,
+                    lineHeight = 26.sp,
+                    color = totalColor,
+                )
+            }
+        } else {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    title,
+                    fontFamily = serif,
+                    fontSize = 24.sp,
+                    lineHeight = 28.sp,
+                    color = Color.White,
+                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                )
+                Text(
+                    total,
+                    fontFamily = serif,
+                    fontSize = 22.sp,
+                    lineHeight = 26.sp,
+                    color = totalColor,
+                    maxLines = 1,
+                )
+            }
         }
         Text(
             when (index) {
@@ -622,48 +691,93 @@ fun HomeSummary(
                 val grouped =
                     nodes.map { it to (values[it] ?: 0L) }.sortedByDescending { abs(it.second) }
                 val max = grouped.maxOfOrNull { abs(it.second) }?.coerceAtLeast(1) ?: 1
-                if (grouped.isEmpty())
+                if (grouped.isEmpty()) {
+                    val pending = state.entries.count { !it.confirmed }
                     Text(
-                        "No confirmed spending yet. Add a slip in Settings.",
+                        if (pending == 1) "1 slip is ready for review."
+                        else if (pending > 1) "$pending slips are ready for review."
+                        else "Choose your MAKE album to start tracking.",
                         fontFamily = sans,
                         fontSize = 13.sp,
                         color = Color.White.copy(.7f),
                     )
+                    Row {
+                        if (pending > 0) TextButton(onClick = onReview) { Text("Review slips") }
+                        else TextButton(onClick = onGallery) { Text("Allow Gallery") }
+                        TextButton(onClick = onImport) { Text("Choose a slip") }
+                    }
+                }
                 grouped.forEach { (node, value) -> ReferenceBar(node.name, value, max) }
             }
             1 ->
                 caps.forEach { (card, spent) ->
                     val over = card.monthlyCap > 0 && spent > card.monthlyCap
-                    Row(
-                        Modifier.fillMaxWidth().height(18.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            card.name,
-                            fontFamily = sans,
-                            fontSize = 13.sp,
-                            color = Color.White,
-                            modifier = Modifier.widthIn(min = 65.dp),
-                            maxLines = 1,
-                        )
-                        Text(
-                            "${compactMoney(spent)} / ${if(card.creditLimit>0)compactMoney(card.creditLimit)else "Not set"}",
-                            fontFamily = mono,
-                            fontSize = 10.5.sp,
-                            color = Color.White.copy(.55f),
-                            modifier = Modifier.weight(1f),
-                            maxLines = 1,
-                        )
-                        Text(
-                            if (over) "+${compactMoney(spent-card.monthlyCap)} over cap"
-                            else if (card.monthlyCap > 0)
-                                "${(spent*100.0/card.monthlyCap).roundToInt()}% of cap"
-                            else "No cap",
-                            fontFamily = mono,
-                            fontSize = 10.5.sp,
-                            color = if (over) warning else Color.White.copy(.65f),
-                            maxLines = 1,
-                        )
+                    val usage =
+                        "${compactMoney(spent)} / ${if(card.creditLimit>0)compactMoney(card.creditLimit)else "Not set"}"
+                    val status =
+                        if (over) "+${compactMoney(spent-card.monthlyCap)} over cap"
+                        else if (card.monthlyCap > 0)
+                            "${(spent*100.0/card.monthlyCap).roundToInt()}% of cap"
+                        else "No cap"
+                    if (largeFont) {
+                        Column(
+                            Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(3.dp),
+                        ) {
+                            Text(
+                                card.name,
+                                fontFamily = sans,
+                                fontSize = 13.sp,
+                                lineHeight = 16.sp,
+                                color = Color.White,
+                            )
+                            Text(
+                                usage,
+                                fontFamily = mono,
+                                fontSize = 10.5.sp,
+                                lineHeight = 13.sp,
+                                color = Color.White.copy(.55f),
+                            )
+                            Text(
+                                status,
+                                fontFamily = mono,
+                                fontSize = 10.5.sp,
+                                lineHeight = 13.sp,
+                                color = if (over) warning else Color.White.copy(.65f),
+                            )
+                        }
+                    } else {
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                card.name,
+                                fontFamily = sans,
+                                fontSize = 13.sp,
+                                lineHeight = 16.sp,
+                                color = Color.White,
+                                modifier = Modifier.widthIn(min = 65.dp),
+                                maxLines = 1,
+                            )
+                            Text(
+                                usage,
+                                fontFamily = mono,
+                                fontSize = 10.5.sp,
+                                lineHeight = 13.sp,
+                                color = Color.White.copy(.55f),
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                            )
+                            Text(
+                                status,
+                                fontFamily = mono,
+                                fontSize = 10.5.sp,
+                                lineHeight = 13.sp,
+                                color = if (over) warning else Color.White.copy(.65f),
+                                maxLines = 1,
+                            )
+                        }
                     }
                     CapProgress(
                         spent,
@@ -675,54 +789,107 @@ fun HomeSummary(
             else ->
                 goals.forEach { (name, spent, limit) ->
                     val over = limit > 0 && spent > limit
-                    Row(
-                        Modifier.fillMaxWidth().height(22.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            name,
-                            fontFamily = sans,
-                            fontSize = 12.sp,
-                            color = Color.White,
-                            modifier = Modifier.weight(1f),
-                            maxLines = 1,
-                        )
-                        Text(
-                            "${compactMoney(spent)} / ${if(limit>0)compactMoney(limit)else "Not set"}",
-                            fontFamily = mono,
-                            fontSize = 10.sp,
-                            color = Color.White.copy(.55f),
-                            modifier = Modifier.padding(end = 8.dp),
-                            maxLines = 1,
-                        )
-                        Box(
-                            Modifier.width(90.dp)
-                                .height(5.dp)
-                                .clip(CircleShape)
-                                .background(Color.White.copy(.18f))
+                    if (largeFont) {
+                        Column(
+                            Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
+                            Text(
+                                name,
+                                fontFamily = sans,
+                                fontSize = 12.sp,
+                                lineHeight = 15.sp,
+                                color = Color.White,
+                            )
+                            Text(
+                                "${compactMoney(spent)} / ${if(limit>0)compactMoney(limit)else "Not set"}",
+                                fontFamily = mono,
+                                fontSize = 10.sp,
+                                lineHeight = 13.sp,
+                                color = Color.White.copy(.55f),
+                            )
+                            Text(
+                                if (over) "+${compactMoney(spent-limit)}"
+                                else if (limit > 0) "${(spent*100.0/limit).roundToInt()}%" else "—",
+                                fontFamily = mono,
+                                fontSize = 10.sp,
+                                lineHeight = 13.sp,
+                                color = if (over) warning else Color.White,
+                            )
                             Box(
-                                Modifier.fillMaxHeight()
-                                    .fillMaxWidth(
-                                        if (limit > 0) (spent.toFloat() / limit).coerceIn(0f, 1f)
-                                        else 0f
-                                    )
-                                    .background(
-                                        if (over) warning else Color(0xFFBBBBBB),
-                                        CircleShape,
-                                    )
+                                Modifier.fillMaxWidth()
+                                    .height(5.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White.copy(.18f))
+                            ) {
+                                Box(
+                                    Modifier.fillMaxHeight()
+                                        .fillMaxWidth(
+                                            if (limit > 0)
+                                                (spent.toFloat() / limit).coerceIn(0f, 1f)
+                                            else 0f
+                                        )
+                                        .background(
+                                            if (over) warning else Color(0xFFBBBBBB),
+                                            CircleShape,
+                                        )
+                                )
+                            }
+                        }
+                    } else {
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 22.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                name,
+                                fontFamily = sans,
+                                fontSize = 12.sp,
+                                lineHeight = 15.sp,
+                                color = Color.White,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                            )
+                            Text(
+                                "${compactMoney(spent)} / ${if(limit>0)compactMoney(limit)else "Not set"}",
+                                fontFamily = mono,
+                                fontSize = 10.sp,
+                                lineHeight = 13.sp,
+                                color = Color.White.copy(.55f),
+                                modifier = Modifier.padding(end = 8.dp),
+                                maxLines = 1,
+                            )
+                            Box(
+                                Modifier.width(90.dp)
+                                    .height(5.dp)
+                                    .clip(CircleShape)
+                                    .background(Color.White.copy(.18f))
+                            ) {
+                                Box(
+                                    Modifier.fillMaxHeight()
+                                        .fillMaxWidth(
+                                            if (limit > 0)
+                                                (spent.toFloat() / limit).coerceIn(0f, 1f)
+                                            else 0f
+                                        )
+                                        .background(
+                                            if (over) warning else Color(0xFFBBBBBB),
+                                            CircleShape,
+                                        )
+                                )
+                            }
+                            Text(
+                                if (over) "+${compactMoney(spent-limit)}"
+                                else if (limit > 0) "${(spent*100.0/limit).roundToInt()}%" else "—",
+                                fontFamily = mono,
+                                fontSize = 10.sp,
+                                lineHeight = 13.sp,
+                                color = if (over) warning else Color.White,
+                                modifier = Modifier.width(44.dp),
+                                textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                                maxLines = 1,
                             )
                         }
-                        Text(
-                            if (over) "+${compactMoney(spent-limit)}"
-                            else if (limit > 0) "${(spent*100.0/limit).roundToInt()}%" else "—",
-                            fontFamily = mono,
-                            fontSize = 10.sp,
-                            color = if (over) warning else Color.White,
-                            modifier = Modifier.width(44.dp),
-                            textAlign = androidx.compose.ui.text.style.TextAlign.End,
-                            maxLines = 1,
-                        )
                     }
                 }
         }
@@ -785,37 +952,77 @@ fun ReferenceBar(label: String, value: Long, max: Long, onClick: (() -> Unit)? =
             tween(300, easing = ReferenceMotion.ease),
             label = "amountBar",
         )
-    Row(
-        Modifier.fillMaxWidth()
-            .height(21.dp)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            label,
-            fontFamily = sans,
-            fontSize = 13.sp,
-            color = Color.White,
-            modifier = Modifier.weight(1f),
-            maxLines = 1,
-        )
-        Box(
-            Modifier.width(90.dp).height(5.dp).clip(CircleShape).background(Color.White.copy(.18f))
+    if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f) {
+        Column(
+            Modifier.fillMaxWidth()
+                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
+            Text(
+                label,
+                fontFamily = sans,
+                fontSize = 13.sp,
+                lineHeight = 16.sp,
+                color = Color.White,
+            )
+            Text(
+                compactMoney(value),
+                fontFamily = mono,
+                fontSize = 12.sp,
+                lineHeight = 15.sp,
+                color = Color.White,
+            )
             Box(
-                Modifier.fillMaxHeight()
-                    .fillMaxWidth(progress)
-                    .background(LocalAppTheme.current.accent, CircleShape)
+                Modifier.fillMaxWidth()
+                    .height(5.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(.18f))
+            ) {
+                Box(
+                    Modifier.fillMaxHeight()
+                        .fillMaxWidth(progress)
+                        .background(LocalAppTheme.current.accent, CircleShape)
+                )
+            }
+        }
+    } else {
+        Row(
+            Modifier.fillMaxWidth()
+                .heightIn(min = 21.dp)
+                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                label,
+                fontFamily = sans,
+                fontSize = 13.sp,
+                lineHeight = 16.sp,
+                color = Color.White,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+            )
+            Box(
+                Modifier.width(90.dp)
+                    .height(5.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(.18f))
+            ) {
+                Box(
+                    Modifier.fillMaxHeight()
+                        .fillMaxWidth(progress)
+                        .background(LocalAppTheme.current.accent, CircleShape)
+                )
+            }
+            Text(
+                compactMoney(value),
+                fontFamily = mono,
+                fontSize = 12.sp,
+                lineHeight = 15.sp,
+                color = Color.White,
+                modifier = Modifier.widthIn(min = 48.dp).padding(start = 8.dp),
+                maxLines = 1,
             )
         }
-        Text(
-            compactMoney(value),
-            fontFamily = mono,
-            fontSize = 12.sp,
-            color = Color.White,
-            modifier = Modifier.widthIn(min = 48.dp).padding(start = 8.dp),
-            maxLines = 1,
-        )
     }
 }
 

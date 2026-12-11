@@ -128,7 +128,12 @@ fun FamilySlip(
                 when {
                     themeOpen -> themeOpen = false
                     ledgerOpen -> ledgerOpen = false
-                    else -> page = 0
+                    else -> {
+                        page = 0
+                        selected = null
+                        submitted = ""
+                        query = ""
+                    }
                 }
             }
             BoxWithConstraints(
@@ -183,6 +188,9 @@ fun FamilySlip(
                                                 theme.inkAt(85f),
                                             ) {
                                                 page = 4
+                                                selected = null
+                                                submitted = ""
+                                                query = ""
                                             }
                                             ReferenceCircle(
                                                 "bell",
@@ -207,7 +215,10 @@ fun FamilySlip(
                                                 state,
                                                 selected,
                                                 aiOnly,
-                                                { select(it) },
+                                                {
+                                                    select(it)
+                                                    scope.launch { pager.animateScrollToPage(0) }
+                                                },
                                                 {
                                                     if (selected != null) selected = null
                                                     else aiOnly = !aiOnly
@@ -231,6 +242,9 @@ fun FamilySlip(
                                                 selected,
                                                 state,
                                                 entries,
+                                                onGallery,
+                                                onImport,
+                                                { ledgerOpen = true },
                                             )
                                         }
                                     }
@@ -319,6 +333,9 @@ fun FamilySlip(
                                                 selected,
                                                 state,
                                                 entries,
+                                                onGallery,
+                                                onImport,
+                                                { ledgerOpen = true },
                                             )
                                         }
                                     }
@@ -411,6 +428,7 @@ fun FamilySlip(
                                                         page = i + 1
                                                         selected = null
                                                         submitted = ""
+                                                        query = ""
                                                     },
                                                 contentAlignment = Alignment.Center,
                                             ) {
@@ -739,6 +757,9 @@ fun FamilySlip(
                                     theme.inkAt(85f),
                                 ) {
                                     page = 4
+                                    selected = null
+                                    submitted = ""
+                                    query = ""
                                 }
                             }
                             Box(Modifier.offset(343.dp, 68.dp)) {
@@ -757,10 +778,11 @@ fun FamilySlip(
                                 page = it
                                 selected = null
                                 submitted = ""
+                                query = ""
                                 themeOpen = false
                             }
                         }
-                        if (busy || message.isNotBlank()) {
+                        if ((busy && !writing) || message.isNotBlank()) {
                             Surface(
                                 modifier =
                                     Modifier.align(Alignment.TopCenter)
@@ -771,7 +793,8 @@ fun FamilySlip(
                                 onClick = { model.message.value = "" },
                             ) {
                                 Text(
-                                    if (busy) "Reading slips on your phone…" else message,
+                                    if (busy && !writing) "Reading slips on your phone…"
+                                    else message,
                                     Modifier.padding(8.dp),
                                     fontFamily = sans,
                                     fontSize = 11.sp,

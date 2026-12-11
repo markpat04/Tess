@@ -888,7 +888,9 @@ fun ForceGraph(
             Modifier.align(Alignment.TopEnd).padding(10.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            GraphControl(if (spinning) "Spinning" else "Spin", spinning) { spinning = !spinning }
+            GraphControl(if (spinning) "Spinning" else "Spin", spinning, enabled = !reducedMotion) {
+                spinning = !spinning
+            }
             GraphControl("Reset", false) {
                 layout.reset()
                 resetGeneration++
@@ -937,7 +939,12 @@ fun ForceGraph(
 }
 
 @Composable
-private fun GraphControl(label: String, active: Boolean, action: () -> Unit) {
+private fun GraphControl(
+    label: String,
+    active: Boolean,
+    enabled: Boolean = true,
+    action: () -> Unit,
+) {
     val accent = LocalAppTheme.current.accent
     Box(
         Modifier.height(30.dp)
@@ -952,7 +959,10 @@ private fun GraphControl(label: String, active: Boolean, action: () -> Unit) {
                 else if (label == "Reset") Color.White.copy(alpha = .18f) else Color(0xFF333333),
                 RoundedCornerShape(15.dp),
             )
-            .clickable(onClick = action)
+            .clickable(enabled = enabled, onClick = action)
+            .semantics {
+                if (!enabled) stateDescription = "Rotation disabled by Android animation settings"
+            }
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {

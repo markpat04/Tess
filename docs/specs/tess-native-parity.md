@@ -45,6 +45,7 @@ Port the authoritative repo website's four screens and interaction states to nat
 - Translate reference CSS durations and cubic-bezier curves to centralized native motion specs. Disable autonomous rotation when lifecycle inactive or system animation scale is zero.
 - Home reference plus opens Settings; reference alerts open carousel alerts. Real OCR/review/backup tools are accessible from Settings and a clearly separate ledger sheet so reference controls keep their meanings.
 - Graph uses the reference camera/scatter/force and focus behavior while deriving nodes from real entries.
+- A source-styled empty summary offers Gallery/import or pending-slip review; the populated reference screen is unchanged. This fills the prototype's unspecified empty state so a new user can reach the actual core workflow.
 - All monetary aggregation uses integer satang and existing confirmation/refund/fee semantics.
 - TESS Blue Phoenix branding is confined to launcher/launch identity and project material to preserve reference layouts.
 - Retain pinned current working dependencies, verify offline model hashes, permissions, signing and 16KB native compatibility.

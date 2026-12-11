@@ -14,7 +14,8 @@ android {
         targetSdk = 37
         versionCode = 12
         versionName = "1.1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = if (providers.gradleProperty("tessMotionEvidence").orNull == "true")
+            "th.family.slipledger.MotionEvidenceInstrumentation" else "androidx.test.runner.AndroidJUnitRunner"
     }
     val signingPath = System.getenv("FAMILY_SLIP_SIGNING_FILE")
     if (signingPath != null) {

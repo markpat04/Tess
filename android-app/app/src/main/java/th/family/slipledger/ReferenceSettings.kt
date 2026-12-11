@@ -356,7 +356,7 @@ internal fun ReferenceCardFolder(
                     .semantics { contentDescription = "Add a card" },
                 contentAlignment = Alignment.Center,
             ) {
-                SettingsText("+", 24, ink)
+                ReferenceIcon("plus", ink, Modifier.size(24.dp))
             }
         }
     }
@@ -559,7 +559,11 @@ fun CardEditor(
                             .semantics { contentDescription = "Close" },
                         contentAlignment = Alignment.Center,
                     ) {
-                        SettingsText("×", 18)
+                        ReferenceIcon(
+                            "plus",
+                            settingsWhite,
+                            Modifier.size(14.dp).graphicsLayer { rotationZ = 45f },
+                        )
                     }
                 }
                 Box(
@@ -672,7 +676,8 @@ fun CardEditor(
                             val label = name.trim().ifBlank { "Card ••$last4" }
                             val cap = runCatching {
                                 BigDecimal(monthlyCap).movePointRight(2).longValueExact()
-                            }.getOrNull()
+                            }
+                                .getOrNull()
                             if (!last4.matches(Regex("[0-9]{4}")))
                                 error = "Enter the last 4 digits of the card."
                             else if (existing == null && label in state.accounts)

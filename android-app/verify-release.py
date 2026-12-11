@@ -23,6 +23,12 @@ with zipfile.ZipFile(apk) as archive:
     for name, expected in lock["files"].items():
         actual = hashlib.sha256(archive.read("assets/ocr/" + name)).hexdigest()
         assert actual == expected, f"OCR asset changed: {name}"
+    for name in names:
+        if name.endswith(".dex"):
+            dex = archive.read(name)
+            assert b"MotionEvidenceInstrumentation" not in dex, "Test recorder must never ship"
+            assert b"ReferenceFixtureKt" not in dex, "Synthetic fixture must never ship"
+            assert b"public-reference-" not in dex, "Demo ledger must never ship"
     font_entries = [name for name in names if name.lower().endswith((".ttf", ".otf", ".woff", ".woff2"))]
     expected_fonts = {hashlib.sha256((root / "app/src/main/res/font" / name).read_bytes()).hexdigest(): name for name in fonts}
     packaged_fonts = {hashlib.sha256(archive.read(name)).hexdigest() for name in font_entries}
@@ -55,6 +61,8 @@ assert "android.permission.MANAGE_EXTERNAL_STORAGE" not in permissions
 assert "android.permission.READ_MEDIA_IMAGES" in permissions
 manifest = run([build_tools / "aapt2.exe", "dump", "badging", apk])
 assert "application-debuggable" not in manifest
+assert "instrumentation:" not in manifest.lower()
+assert "application-label:'TESS'" in manifest
 assert "minSdkVersion:'31'" in manifest
 run([build_tools / "zipalign.exe", "-c", "-P", "16", "4", apk])
 report = {
