@@ -144,7 +144,11 @@ fun FamilySlip(
                             originalDensity.fontScale,
                         )
                 ) {
-                    Box(Modifier.size(390.dp, 844.dp).background(theme.brush).semantics { contentDescription = "TESS reference scene" }) {
+                    Box(
+                        Modifier.size(390.dp, 844.dp).background(theme.brush).semantics {
+                            contentDescription = "TESS reference scene"
+                        }
+                    ) {
                         when (page) {
                             0 -> {
                                 if (originalDensity.fontScale > 1.15f) {
@@ -184,6 +188,7 @@ fun FamilySlip(
                                                 "bell",
                                                 "View alerts",
                                                 theme.inkAt(85f),
+                                                badge = budgetAlerts(entries, state).isNotEmpty(),
                                             ) {
                                                 scope.launch { pager.animateScrollToPage(1) }
                                             }
@@ -226,7 +231,6 @@ fun FamilySlip(
                                                 selected,
                                                 state,
                                                 entries,
-                                                ::select,
                                             )
                                         }
                                     }
@@ -277,8 +281,7 @@ fun FamilySlip(
                                     }
                                     val paths =
                                         graph.paths.filter {
-                                            (selected == null || selected in it.nodes) &&
-                                                (!aiOnly || it.nodes[0].name in state.agentNames())
+                                            selected == null || selected in it.nodes
                                         }
                                     HorizontalPager(
                                         pager,
@@ -316,17 +319,16 @@ fun FamilySlip(
                                                 selected,
                                                 state,
                                                 entries,
-                                                {
-                                                    select(it)
-                                                    scope.launch { pager.animateScrollToPage(0) }
-                                                },
                                             )
                                         }
                                     }
                                     Row(
                                         Modifier.offset(y = 716.dp).fillMaxWidth(),
                                         horizontalArrangement =
-                                            Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                                            Arrangement.spacedBy(
+                                                6.dp,
+                                                Alignment.CenterHorizontally,
+                                            ),
                                     ) {
                                         repeat(3) { i ->
                                             val width by
@@ -740,7 +742,12 @@ fun FamilySlip(
                                 }
                             }
                             Box(Modifier.offset(343.dp, 68.dp)) {
-                                ReferenceCircle("bell", "View alerts", theme.inkAt(85f)) {
+                                ReferenceCircle(
+                                    "bell",
+                                    "View alerts",
+                                    theme.inkAt(85f),
+                                    badge = budgetAlerts(entries, state).isNotEmpty(),
+                                ) {
                                     scope.launch { pager.animateScrollToPage(1) }
                                 }
                             }
@@ -886,16 +893,16 @@ fun EntryList(entries: List<Entry>, onClick: (Entry) -> Unit) {
 fun budgetAlerts(entries: List<Entry>, state: LedgerState): List<String> = buildList {
     state.budgets.forEach { (category, limit) ->
         val spent = entries.filter { it.category == category }.sumOf(::expense)
-        if (limit > 0 && spent >= limit * .8) add("$category · ${money(spent)} / ${money(limit)}")
+        if (limit > 0 && spent > limit) add("$category · ${money(spent)} / ${money(limit)}")
     }
     state.cards.forEach { card ->
         val spent = entries.filter { it.account == card.name }.sumOf(::expense)
-        if (card.monthlyCap > 0 && spent >= card.monthlyCap * .8)
+        if (card.monthlyCap > 0 && spent > card.monthlyCap)
             add("${card.name} · ${money(spent)} / ${money(card.monthlyCap)}")
     }
     state.agents.forEach { agent ->
         val spent = entries.filter { it.owner == agent.name }.sumOf(::expense)
-        if (agent.monthlyLimit > 0 && spent >= agent.monthlyLimit * .8)
+        if (agent.monthlyLimit > 0 && spent > agent.monthlyLimit)
             add("${agent.name} · ${money(spent)} / ${money(agent.monthlyLimit)}")
     }
 }

@@ -158,7 +158,13 @@ fun ReferenceIcon(name: String, color: Color, modifier: Modifier = Modifier.size
 }
 
 @Composable
-fun ReferenceCircle(name: String, description: String, ink: Color, onClick: () -> Unit) {
+fun ReferenceCircle(
+    name: String,
+    description: String,
+    ink: Color,
+    badge: Boolean = false,
+    onClick: () -> Unit,
+) {
     Box(
         Modifier.size(34.dp)
             .clip(CircleShape)
@@ -176,6 +182,14 @@ fun ReferenceCircle(name: String, description: String, ink: Color, onClick: () -
         contentAlignment = Alignment.Center,
     ) {
         ReferenceIcon(name, ink, Modifier.size(16.dp))
+        if (badge)
+            Box(
+                Modifier.align(Alignment.TopEnd)
+                    .offset((-5).dp, 6.dp)
+                    .size(7.dp)
+                    .background(Color(0xFFFF735F), CircleShape)
+                    .border(1.2.dp, Color(0xFFEBEBEB), CircleShape)
+            )
     }
 }
 
@@ -258,14 +272,20 @@ fun ReferenceWheel(
         }
     val related =
         graph.paths.filter { selected == null || selected in it.nodes }.flatMap { it.nodes }.toSet()
-    val visuals = allGroups.map { items ->
+    val visuals = allGroups.mapIndexed { ring, items ->
         items.associate { (node, _) ->
             val active =
                 selected == node ||
                     (selected == null && node.stage == 0 && node.name in state.agentNames())
             val color by
                 animateColorAsState(
-                    if (active) theme.accent else Color(0xFFCACACA),
+                    if (active) theme.accent
+                    else
+                        when (ring) {
+                            0 -> Color(0x238F8F8F)
+                            1 -> Color(0x81EEEEEE)
+                            else -> Color(0x64B4B4B4)
+                        },
                     tween(280, easing = ReferenceMotion.ease),
                     label = "stateColor",
                 )
@@ -283,7 +303,7 @@ fun ReferenceWheel(
     LaunchedEffect(pulse) {
         if (pulse != null) {
             pulseProgress.snapTo(0f)
-            pulseProgress.animateTo(1f, tween(500, easing = LinearOutSlowInEasing))
+            pulseProgress.animateTo(1f, tween(500, easing = CubicBezierEasing(0f, 0f, .58f, 1f)))
             pulse = null
         }
     }
@@ -341,12 +361,11 @@ fun ReferenceWheel(
             allGroups.forEachIndexed { ring, items ->
                 val r = radii[ring] * scale
                 val w = widths[ring] * scale
-                drawCircle(Color.Black.copy(.14f), r, c + Offset(0f, 6 * scale), style = Stroke(w))
                 drawCircle(
-                    Brush.linearGradient(listOf(Color(0xFFC4C4C4), Color(0xFF959595))),
-                    r,
-                    c,
-                    style = Stroke(w),
+                    Color.Black.copy(.10f),
+                    r + w / 2 + scale,
+                    c + Offset(0f, 3 * scale),
+                    style = Stroke(2 * scale),
                 )
                 val total = items.sumOf { abs(it.second) }.coerceAtLeast(1)
                 var angle = -147.6f
@@ -358,7 +377,7 @@ fun ReferenceWheel(
                     val color = visuals[ring].getValue(node).first
                     val alpha = visuals[ring].getValue(node).second
                     drawArc(
-                        color.copy(alpha = alpha),
+                        color.copy(alpha = color.alpha * alpha),
                         angle + (if (ring == 0) 0f else .5f),
                         (sweep - (if (ring == 0) 0f else 1f)).coerceAtLeast(0f),
                         false,
@@ -505,14 +524,39 @@ fun HomeSummary(
     selected: MoneyNode?,
     state: LedgerState,
     entries: List<Entry>,
-    onSelect: (MoneyNode) -> Unit,
 ) {
     val theme = LocalAppTheme.current
+    val warning = if (theme.blue) Color(0xFFE08AD8) else Color(0xFFFF735F)
+    val caps =
+        state.cards
+            .map { card -> card to entries.filter { it.account == card.name }.sumOf(::expense) }
+            .sortedByDescending { (card, spent) ->
+                if (card.monthlyCap > 0) spent.toDouble() / card.monthlyCap else -1.0
+            }
+    val goals =
+        categories
+            .map { cat ->
+                Triple(
+                    cat,
+                    entries.filter { it.category == cat }.sumOf(::expense),
+                    state.budgets[cat] ?: 0L,
+                )
+            }
+            .sortedByDescending { (_, spent, limit) ->
+                if (limit > 0) spent.toDouble() / limit else -1.0
+            }
+    val overCaps = caps.count { (c, v) -> c.monthlyCap > 0 && v > c.monthlyCap }
+    val overGoals = goals.count { (_, v, l) -> l > 0 && v > l }
     Column(
         Modifier.fillMaxSize()
             .clip(RoundedCornerShape(20.dp))
-            .background(Brush.verticalGradient(listOf(Color(0xFF2E2E2E), Color(0xFF242424))))
-            .border(.7.dp, theme.accent.copy(.18f), RoundedCornerShape(20.dp))
+            .background(
+                Brush.verticalGradient(
+                    if (index == 0) listOf(Color(0xFF2E2E2E), Color(0xFF242424))
+                    else listOf(Color(0xFF171717), Color(0xFF111111))
+                )
+            )
+            .border(.7.dp, Color(0xFF352A58), RoundedCornerShape(20.dp))
             .padding(16.dp, 12.dp)
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -525,8 +569,8 @@ fun HomeSummary(
             Text(
                 when (index) {
                     0 -> selected?.name ?: "All categories"
-                    1 -> "Alerts & limits"
-                    else -> "Category goals"
+                    1 -> "Card limits"
+                    else -> "Budgets"
                 },
                 fontFamily = serif,
                 fontSize = 24.sp,
@@ -535,11 +579,17 @@ fun HomeSummary(
                 maxLines = 1,
             )
             Text(
-                if (index == 0) "THB ${compactMoney(graph.total)}"
-                else if (index == 1) "${budgetAlerts(entries,state).size} alerts" else "Monthly",
+                when (index) {
+                    0 -> "THB ${compactMoney(graph.total)}"
+                    1 -> "$overCaps over cap"
+                    else -> "$overGoals over"
+                },
                 fontFamily = serif,
                 fontSize = 22.sp,
-                color = theme.accent,
+                color =
+                    if (index == 0) theme.accent
+                    else if ((if (index == 1) overCaps else overGoals) > 0) warning
+                    else Color.White,
                 maxLines = 1,
             )
         }
@@ -548,9 +598,10 @@ fun HomeSummary(
                 0 ->
                     if (selected == null)
                         "Tap a slice for who paid · tap the inner ring for a payer"
-                    else "Who paid · tap a row to explore"
-                1 -> "Your cards and categories, close to or over their limits"
-                else -> "Your spending compared with the goals you set"
+                    else if (selected.stage == 0) "By category · where ${selected.name} spent"
+                    else "Who paid · spending breakdown"
+                1 -> "Bar = bank credit limit · tick = your monthly cap"
+                else -> "Your monthly goal for each category"
             },
             fontFamily = sans,
             fontSize = 12.sp,
@@ -559,19 +610,17 @@ fun HomeSummary(
         )
         when (index) {
             0 -> {
-                val stage =
-                    when (selected?.stage) {
-                        0 -> 2
-                        1 -> 0
-                        2 -> 0
-                        3 -> 0
-                        else -> 2
-                    }
-                val grouped =
+                val stage = if (selected?.stage == 0) 2 else if (selected == null) 2 else 0
+                val values =
                     graph.paths
                         .groupBy { it.nodes[stage] }
-                        .map { (n, p) -> n to p.sumOf { it.amount } }
-                        .sortedByDescending { abs(it.second) }
+                        .mapValues { (_, paths) -> paths.sumOf { it.amount } }
+                val nodes =
+                    if (graph.paths.isEmpty()) emptyList()
+                    else if (stage == 2) categories.map { MoneyNode(2, it) }
+                    else (state.allOwners().map { MoneyNode(0, it) } + values.keys).distinct()
+                val grouped =
+                    nodes.map { it to (values[it] ?: 0L) }.sortedByDescending { abs(it.second) }
                 val max = grouped.maxOfOrNull { abs(it.second) }?.coerceAtLeast(1) ?: 1
                 if (grouped.isEmpty())
                     Text(
@@ -580,35 +629,156 @@ fun HomeSummary(
                         fontSize = 13.sp,
                         color = Color.White.copy(.7f),
                     )
-                grouped.forEach { (node, value) ->
-                    ReferenceBar(node.name, value, max) { onSelect(node) }
-                }
+                grouped.forEach { (node, value) -> ReferenceBar(node.name, value, max) }
             }
-            1 -> {
-                val alerts = budgetAlerts(entries, state)
-                if (alerts.isEmpty())
-                    Text(
-                        "You're within your limits.",
-                        fontFamily = sans,
-                        fontSize = 13.sp,
-                        color = Color.White,
+            1 ->
+                caps.forEach { (card, spent) ->
+                    val over = card.monthlyCap > 0 && spent > card.monthlyCap
+                    Row(
+                        Modifier.fillMaxWidth().height(18.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            card.name,
+                            fontFamily = sans,
+                            fontSize = 13.sp,
+                            color = Color.White,
+                            modifier = Modifier.widthIn(min = 65.dp),
+                            maxLines = 1,
+                        )
+                        Text(
+                            "${compactMoney(spent)} / ${if(card.creditLimit>0)compactMoney(card.creditLimit)else "Not set"}",
+                            fontFamily = mono,
+                            fontSize = 10.5.sp,
+                            color = Color.White.copy(.55f),
+                            modifier = Modifier.weight(1f),
+                            maxLines = 1,
+                        )
+                        Text(
+                            if (over) "+${compactMoney(spent-card.monthlyCap)} over cap"
+                            else if (card.monthlyCap > 0)
+                                "${(spent*100.0/card.monthlyCap).roundToInt()}% of cap"
+                            else "No cap",
+                            fontFamily = mono,
+                            fontSize = 10.5.sp,
+                            color = if (over) warning else Color.White.copy(.65f),
+                            maxLines = 1,
+                        )
+                    }
+                    CapProgress(
+                        spent,
+                        card.creditLimit,
+                        card.monthlyCap,
+                        if (over) warning else Color(0xFFBBBBBB),
                     )
-                alerts.forEach {
-                    Text(it, fontFamily = sans, fontSize = 12.sp, color = theme.accent)
                 }
-            }
             else ->
-                categories.forEach { cat ->
-                    val value = entries.filter { it.category == cat }.sumOf(::expense)
-                    val limit = state.budgets[cat] ?: 0L
-                    ReferenceBar(cat, value, limit.coerceAtLeast(1)) { onSelect(MoneyNode(2, cat)) }
+                goals.forEach { (name, spent, limit) ->
+                    val over = limit > 0 && spent > limit
+                    Row(
+                        Modifier.fillMaxWidth().height(22.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            name,
+                            fontFamily = sans,
+                            fontSize = 12.sp,
+                            color = Color.White,
+                            modifier = Modifier.weight(1f),
+                            maxLines = 1,
+                        )
+                        Text(
+                            "${compactMoney(spent)} / ${if(limit>0)compactMoney(limit)else "Not set"}",
+                            fontFamily = mono,
+                            fontSize = 10.sp,
+                            color = Color.White.copy(.55f),
+                            modifier = Modifier.padding(end = 8.dp),
+                            maxLines = 1,
+                        )
+                        Box(
+                            Modifier.width(90.dp)
+                                .height(5.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(.18f))
+                        ) {
+                            Box(
+                                Modifier.fillMaxHeight()
+                                    .fillMaxWidth(
+                                        if (limit > 0) (spent.toFloat() / limit).coerceIn(0f, 1f)
+                                        else 0f
+                                    )
+                                    .background(
+                                        if (over) warning else Color(0xFFBBBBBB),
+                                        CircleShape,
+                                    )
+                            )
+                        }
+                        Text(
+                            if (over) "+${compactMoney(spent-limit)}"
+                            else if (limit > 0) "${(spent*100.0/limit).roundToInt()}%" else "—",
+                            fontFamily = mono,
+                            fontSize = 10.sp,
+                            color = if (over) warning else Color.White,
+                            modifier = Modifier.width(44.dp),
+                            textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                            maxLines = 1,
+                        )
+                    }
                 }
         }
     }
 }
 
 @Composable
-fun ReferenceBar(label: String, value: Long, max: Long, onClick: () -> Unit) {
+private fun CapProgress(spent: Long, credit: Long, cap: Long, color: Color) {
+    val fraction by
+        animateFloatAsState(
+            if (credit > 0) (spent.toFloat() / credit).coerceIn(0f, 1f) else 0f,
+            tween(300, easing = ReferenceMotion.ease),
+            label = "creditProgress",
+        )
+    Canvas(Modifier.fillMaxWidth().height(11.dp)) {
+        val h = 4.dp.toPx()
+        val y = (size.height - h) / 2
+        drawRoundRect(
+            Color.White.copy(.18f),
+            Offset(0f, y),
+            androidx.compose.ui.geometry.Size(size.width, h),
+            androidx.compose.ui.geometry.CornerRadius(h / 2),
+        )
+        if (fraction > 0)
+            drawRoundRect(
+                Color(0xFFBBBBBB),
+                Offset(0f, y),
+                androidx.compose.ui.geometry.Size(size.width * fraction, h),
+                androidx.compose.ui.geometry.CornerRadius(h / 2),
+            )
+        if (credit > 0 && cap > 0 && spent > cap) {
+            val x = (cap.toFloat() / credit).coerceIn(0f, 1f) * size.width
+            val end = fraction * size.width
+            if (end > x)
+                drawRoundRect(
+                    color,
+                    Offset(x, y),
+                    androidx.compose.ui.geometry.Size(end - x, h),
+                    androidx.compose.ui.geometry.CornerRadius(h / 2),
+                )
+        }
+        if (credit > 0 && cap > 0) {
+            val x = (cap.toFloat() / credit).coerceIn(0f, 1f) * size.width
+            drawLine(
+                Color.White,
+                Offset(x, 0f),
+                Offset(x, size.height),
+                1.5.dp.toPx(),
+                StrokeCap.Round,
+            )
+        }
+    }
+}
+
+@Composable
+fun ReferenceBar(label: String, value: Long, max: Long, onClick: (() -> Unit)? = null) {
     val progress by
         animateFloatAsState(
             (abs(value).toFloat() / max.coerceAtLeast(1)).coerceIn(0f, 1f),
@@ -616,7 +786,9 @@ fun ReferenceBar(label: String, value: Long, max: Long, onClick: () -> Unit) {
             label = "amountBar",
         )
     Row(
-        Modifier.fillMaxWidth().height(21.dp).clickable(onClick = onClick),
+        Modifier.fillMaxWidth()
+            .height(21.dp)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

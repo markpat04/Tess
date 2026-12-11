@@ -634,7 +634,7 @@ fun SettingsScreen(
                 model.update(
                     onSuccess = {
                         addingCard = false
-                        toast = "Card ••${card.last4} added"
+                        toast = "Card ••${card.last4} ${if(cardEditor==null)"added"else "updated"}"
                     }
                 ) { s ->
                     val agents =
