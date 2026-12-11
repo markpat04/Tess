@@ -1,0 +1,24 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD033": false,
+    "MD041": false,
+    "MD060": false
+  },
+  "globs": [
+    "README.md",
+    "README.th.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "PRIVACY.md",
+    "SUPPORT.md",
+    "GOVERNANCE.md",
+    "ROADMAP.md",
+    "CHANGELOG.md",
+    "docs/*.md",
+    "docs/media/README.md",
+    ".github/PULL_REQUEST_TEMPLATE.md"
+  ]
+}

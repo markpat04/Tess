@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas / ถามคำถาม
+    url: https://github.com/markpat04/Tess/discussions
+    about: Ask for help or discuss a proposal in English or Thai.
+  - name: Report a security vulnerability privately
+    url: https://github.com/markpat04/Tess/security/advisories/new
+    about: Keep security reports and private data out of public issues.

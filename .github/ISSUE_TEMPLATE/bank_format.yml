@@ -1,0 +1,38 @@
+name: Bank-slip format support
+description: Propose a format or describe an OCR layout problem without uploading a real slip.
+title: "[Format]: "
+labels: [bank-format, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not upload real slips, even with only the name hidden. QR codes, references, and account endings can identify a transfer.
+        Describe the layout or use a fully synthetic image with a nonfunctional QR. Support requires reproducible fixtures and license review.
+  - type: input
+    id: format
+    attributes:
+      label: Bank, app, and layout version
+      placeholder: MAKE by KBank, app version if known, transfer or receipt layout
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Fields and layout
+      description: Describe labels, language, date format, and amount placement using made-up values.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected extraction and actual result
+      description: Include TESS version and phone or emulator details when reporting an existing parser problem.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This report contains no real slip, working transfer QR, personal account data, or transaction reference.
+          required: true
