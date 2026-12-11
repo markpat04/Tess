@@ -2,6 +2,12 @@
 
 Offline Android expense tracker built with Kotlin and Jetpack Compose for personal and family use on Samsung Galaxy S22.
 
+## Install candidate
+
+[Download the signed S22 APK](https://github.com/markpat04/Tess/releases/download/v1.1.0-rc.1/TESS-1.1.0-S22.apk) · [Release notes](https://github.com/markpat04/Tess/releases/tag/v1.1.0-rc.1) · [PR and verification evidence](https://github.com/markpat04/Tess/pull/6)
+
+Version 1.1.0 bundles the CPU OCR model and works without an OCR server. Twenty local emulator tests passed, and the signed x86 release was exercised from gallery permission through real-slip OCR, confirmation, live Home/Flow/Graph totals and cold restart. Physical S22 behavior and exact browser/native visual parity remain unverified; this is an installation candidate.
+
 ## Project layout
 
 - [android-app](android-app/README.md): current native Android app, bundled OpenThai 2.0 OCR weights, original fonts, build scripts and tests.

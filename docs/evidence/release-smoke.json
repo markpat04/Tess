@@ -1,0 +1,13 @@
+{
+  "device": "Android 15 x86_64 emulator, not physical S22",
+  "build": "signed release 1.1.0 (12)",
+  "gallery_permission_granted": true,
+  "selected_album_scan": true,
+  "private_make_ocr_amount_satang": 100000,
+  "manual_review_confirmed": true,
+  "home_total_after_cold_restart_satang": 100000,
+  "private_details_published": false,
+  "flow_real_total_satang": 100000,
+  "graph_real_total_satang": 100000,
+  "application_source_commit": "a0d18ea"
+}

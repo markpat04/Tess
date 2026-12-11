@@ -1,0 +1,26 @@
+{
+  "apk": "TESS-1.1.0-S22.apk",
+  "sha256": "bf57c59913e57fecc579f6862440a7fd023ced48de81c2fae3c67a2139f0503a",
+  "size_bytes": 75928738,
+  "ocr_commit": "0fca92b87621f063f22c8de4d91460fb79f0e207",
+  "font_files": [
+    "bitcount_single.ttf",
+    "blinker_semibold.ttf",
+    "instrument_serif.ttf",
+    "plex_mono.ttf",
+    "plex_mono_regular.ttf",
+    "plex_sans_medium.ttf",
+    "plex_sans_regular.ttf"
+  ],
+  "native_alignment": {
+    "lib/arm64-v8a/libandroidx.graphics.path.so": 16384,
+    "lib/arm64-v8a/libc++_shared.so": 16384,
+    "lib/arm64-v8a/libonnxruntime.so": 16384,
+    "lib/arm64-v8a/libonnxruntime4j_jni.so": 16384,
+    "lib/arm64-v8a/libopencv_java4.so": 16384
+  },
+  "signature": "Signer #1 certificate DN: CN=Family Slip Local Release\nSigner #1 certificate SHA-256 digest: f42e5f0238722182326cf1276462b03efb61163f7eb6b9c46d31699e49d8bf7e\nSigner #1 certificate SHA-1 digest: 34facd7ae0d7e2ce4a47f5d808bb5732cb8df202\nSigner #1 certificate MD5 digest: 6fb4e6bc58aaa378ff1a3bf29f25a8d4\n",
+  "permissions": "package: th.family.slipledger\nuses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='32'\nuses-permission: name='android.permission.READ_MEDIA_IMAGES'\nuses-permission: name='android.permission.READ_MEDIA_VISUAL_USER_SELECTED'\nuses-permission: name='android.permission.WAKE_LOCK'\nuses-permission: name='android.permission.ACCESS_NETWORK_STATE'\nuses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'\nuses-permission: name='android.permission.FOREGROUND_SERVICE'\npermission: th.family.slipledger.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION\nuses-permission: name='th.family.slipledger.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'\n",
+  "debuggable": false,
+  "application_source_commit": "a0d18ea"
+}

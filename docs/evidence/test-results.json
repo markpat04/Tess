@@ -1,0 +1,14 @@
+[
+  {
+    "suite": {
+      "tests": "20",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.000",
+      "timestamp": "2026-12-11T13:20:01",
+      "hostname": "localhost"
+    },
+    "cases": []
+  }
+]

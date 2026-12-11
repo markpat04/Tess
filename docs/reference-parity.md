@@ -68,3 +68,13 @@ This checklist defines acceptance work, not a completion claim. Record evidence 
 The existing project pins AGP9.4.0/Gradle9.6.0/JDK17 and SDK37.1 with Build Tools36.0.0. The compatibility table confirms the Gradle, JDK and Build Tools requirements: [Android AGP9.4 release notes](https://developer.android.com/build/releases/agp-9-4-0-release-notes). CI installs the configured SDK rather than relying on runner defaults. The workflow uses the official [setup-android](https://github.com/android-actions/setup-android) and [emulator runner](https://github.com/ReactiveCircus/android-emulator-runner) inputs, pinned to resolved commits.
 
 CI compiles public tests and requires executed XML results after instrumentation. The owner's private real-slip test is intentionally skipped on a fresh clone. CI does not sign production releases, provide physical Samsung validation or certify Play Store readiness.
+
+## Evidence status
+
+The [evidence index](evidence/README.md) links actual website captures, native screenshots, a real-clock emulator interaction video, increased-font captures and sanitized test results. The website capture set covers four screens in four themes plus five interaction states. A SHA-256 reference snapshot continues to distinguish the supplied website from its Kotlin reconstruction.
+
+The standard AndroidJUnitRunner suite has20 cases: all20 can execute locally with the two private-fixture cases available; a public clone executes18 and skips those two. The opt-in motion harness is selected only with `-PtessMotionEvidence=true` and does not replace ordinary JUnit coverage. Consult the actual report for each run rather than treating this inventory as its result.
+
+The checklist above remains intentionally unchecked until each exact requirement has been compared and accepted. Existing screenshots demonstrate native rendering and working exercised controls. They do not establish identical pixels, timing, all source interactions or measured smoothness. Full-frame diagnostics must retain live-date, graph-camera and rendering differences, as described in the [comparison method](evidence/comparison-method.md).
+
+Physical Galaxy S22 release validation, daily-use Samsung background behavior and exact visual/motion acceptance remain pending. Release APK/AAB publication and Play Store acceptance are separate from emulator evidence. A release-candidate name is not proof that its assets have been published.
