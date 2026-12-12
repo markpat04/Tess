@@ -54,7 +54,9 @@ class MotionTest {
             }
         }
         compose.mainClock.advanceTimeBy(2000)
-        value = 2
+        compose.runOnUiThread { value = 2 }
+        androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+        compose.mainClock.advanceTimeByFrame()
         compose.mainClock.advanceTimeBy(40)
         val mid = compose.onRoot().captureToImage()
         compose.mainClock.advanceTimeBy(2000)
@@ -104,7 +106,8 @@ class MotionTest {
         }
         compose.mainClock.advanceTimeBy(100)
         val idle = compose.onRoot().captureToImage()
-        active = true
+        compose.runOnUiThread { active = true }
+        androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
         compose.mainClock.advanceTimeBy(300)
         assertTrue(idle.same(compose.onRoot().captureToImage()))
     }
