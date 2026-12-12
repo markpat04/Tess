@@ -1,5 +1,6 @@
 package th.family.slipledger
 
+import th.family.slipledger.core.ocr.OcrLine
 import java.math.BigDecimal
 import java.time.LocalDate
 

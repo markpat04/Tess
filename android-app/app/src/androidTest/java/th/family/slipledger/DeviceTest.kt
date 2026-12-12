@@ -9,6 +9,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
+import th.family.slipledger.core.ocr.OcrLine
+import th.family.slipledger.core.ocr.OpenThaiOcr
 
 @RunWith(AndroidJUnit4::class)
 class DeviceTest {

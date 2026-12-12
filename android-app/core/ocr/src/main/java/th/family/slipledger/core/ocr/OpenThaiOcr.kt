@@ -1,4 +1,4 @@
-package th.family.slipledger
+package th.family.slipledger.core.ocr
 
 import ai.onnxruntime.*
 import android.content.Context
@@ -10,13 +10,18 @@ import org.opencv.android.Utils
 import org.opencv.core.*
 import org.opencv.imgproc.Imgproc
 
-class OpenThaiOcr(context: Context) : AutoCloseable {
+/**
+ * The ONNX/OpenCV engine. Not thread-safe: production code reaches it only through
+ * [OnnxSlipReader], which confines it to one thread.
+ */
+class OpenThaiOcr(context: Context, xnnpack: Boolean = false) : AutoCloseable {
     private val env = OrtEnvironment.getEnvironment()
     private val options =
         OrtSession.SessionOptions().apply {
             setIntraOpNumThreads(2)
             setInterOpNumThreads(1)
             addConfigEntry("session.intra_op.allow_spinning", "0")
+            if (xnnpack) addXnnpack(mapOf("intra_op_num_threads" to "2"))
         }
     private val detector =
         env.createSession(context.assets.open("ocr/det.onnx").use { it.readBytes() }, options)

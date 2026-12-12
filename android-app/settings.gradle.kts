@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "TESS"
 include(":app", ":core:model", ":core:domain")
+include(":core:ocr")

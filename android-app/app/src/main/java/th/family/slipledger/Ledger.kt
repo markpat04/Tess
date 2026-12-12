@@ -24,6 +24,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import th.family.slipledger.core.ocr.OnnxSlipReader
+import th.family.slipledger.core.ocr.SlipReader
 
 /** Persistence seam for [LedgerModel]; production uses [EncryptedLedger]. */
 interface LedgerStore {
@@ -125,17 +127,24 @@ class EncryptedLedger(context: Context) : LedgerStore {
 }
 
 class SlipApp : Application() {
-    val repository by lazy { LedgerModel(this) }
+    val slipReader: SlipReader by lazy { OnnxSlipReader(this) }
+    val repository by lazy { LedgerModel(this, EncryptedLedger(this), slipReader) }
 
     override fun onCreate() {
         super.onCreate()
         GalleryAccess.schedule(this)
     }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= TRIM_MEMORY_BACKGROUND) slipReader.release()
+    }
 }
 
 class LedgerModel(
     private val app: Application,
-    private val storage: LedgerStore = EncryptedLedger(app),
+    private val storage: LedgerStore,
+    private val reader: SlipReader,
 ) {
     private val scope =
         kotlinx.coroutines.CoroutineScope(
@@ -143,7 +152,6 @@ class LedgerModel(
         )
     private val mutex = kotlinx.coroutines.sync.Mutex()
     private val importMutex = kotlinx.coroutines.sync.Mutex()
-    private var ocrEngine: OpenThaiOcr? = null
     private var galleryJob: kotlinx.coroutines.Job? = null
     private val initialized = kotlinx.coroutines.CompletableDeferred<Unit>()
 
@@ -341,8 +349,7 @@ class LedgerModel(
                     )
                 }
             try {
-                val engine = ocrEngine ?: OpenThaiOcr(app).also { ocrEngine = it }
-                MakeParser.parse(engine.read(bitmap), digest)
+                MakeParser.parse(reader.read(bitmap), digest)
                     .also { entry -> if (entry.supportedSlip) storage.saveEvidence(digest, bytes) }
                     .let { entry -> entry.copy(evidence = if (entry.supportedSlip) digest else "") }
             } finally {
@@ -493,10 +500,6 @@ class LedgerModel(
             if (e is kotlinx.coroutines.CancellationException) throw e
             message.value = "Cannot read the album. Check Gallery access or reconnect the album."
         } finally {
-            withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
-                ocrEngine?.close()
-                ocrEngine = null
-            }
             importing.value = false
             importMutex.unlock()
         }
