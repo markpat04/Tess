@@ -36,6 +36,7 @@ android {
         }
     }
     buildFeatures { compose = true }
+    lint { error += "TessNoLogging" }
     splits {
         abi {
             isEnable = true
@@ -65,6 +66,7 @@ android {
 }
 
 dependencies {
+    lintChecks(project(":lint-rules"))
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)
     implementation(libs.compose.material3)

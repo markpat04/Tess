@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.StrongBoxUnavailableException
 import android.security.keystore.KeyProperties
 import android.util.AtomicFile
 import java.io.File
@@ -47,20 +48,29 @@ class EncryptedLedger(context: Context) : LedgerStore {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         key =
             (ks.getKey("ledger-v1", null) as? SecretKey)
-                ?: KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-                    .apply {
-                        init(
-                            KeyGenParameterSpec.Builder(
-                                    "ledger-v1",
-                                    KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
-                                )
-                                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                                .build()
-                        )
+                ?: runCatching { generateKey(strongBox = true) }
+                    .recoverCatching { e ->
+                        if (e is StrongBoxUnavailableException) generateKey(strongBox = false) else throw e
                     }
-                    .generateKey()
+                    .getOrThrow()
     }
+
+    /** Prefers a StrongBox-backed key; falls back to the TEE when the device has none. */
+    private fun generateKey(strongBox: Boolean): SecretKey =
+        KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+            .apply {
+                init(
+                    KeyGenParameterSpec.Builder(
+                            "ledger-v1",
+                            KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
+                        )
+                        .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                        .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                        .setIsStrongBoxBacked(strongBox)
+                        .build()
+                )
+            }
+            .generateKey()
 
     override fun saveEvidence(digest: String, bytes: ByteArray) {
         require(digest.matches(Regex("[a-f0-9]{64}")))
