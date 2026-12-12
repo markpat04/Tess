@@ -1,1 +1,2 @@
 *.png binary
+android-app/core/ocr/src/main/assets/ocr/** -text
