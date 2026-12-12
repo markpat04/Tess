@@ -158,8 +158,10 @@ fun ReferenceCircle(
     badge: Boolean = false,
     onClick: () -> Unit,
 ) {
+    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Box(
-        Modifier.size(34.dp)
+        Modifier.pressMotion(press)
+            .size(34.dp)
             .clip(CircleShape)
             .background(
                 Brush.verticalGradient(
@@ -170,7 +172,7 @@ fun ReferenceCircle(
                 )
             )
             .border(1.dp, Color.White.copy(if (ink == Color.White) .32f else .75f), CircleShape)
-            .clickable(onClick = onClick)
+            .clickable(interactionSource = press, indication = LocalIndication.current, onClick = onClick)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
@@ -305,6 +307,7 @@ fun ReferenceWheel(
             node to (color to alpha)
         }
     }
+    val haptics = rememberMotionHaptics()
     var pulse by remember { mutableStateOf<Offset?>(null) }
     val pulseProgress = remember { Animatable(1f) }
     LaunchedEffect(pulse) {
@@ -361,6 +364,7 @@ fun ReferenceWheel(
                                 for ((node, amount) in items) {
                                     end += abs(amount).toFloat() / total * 360
                                     if (a <= end) {
+                                        haptics.tick()
                                         onSelect(node)
                                         break
                                     }
@@ -527,6 +531,7 @@ fun ReferenceWheel(
             Spacer(Modifier.height(if (showAi) 2.dp else 1.dp))
             Text(
                 compactMoney(display),
+                modifier = Modifier.amountHighlight(display, centreInk).rollingValue(display),
                 fontFamily = serif,
                 fontSize =
                     if (compactMoney(display).length > 9) 24.sp else if (showAi) 28.sp else 30.sp,

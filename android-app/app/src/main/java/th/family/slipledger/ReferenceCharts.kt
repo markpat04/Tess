@@ -305,6 +305,7 @@ fun FlowChart(graph: MoneyGraph, selected: MoneyNode?, onSelect: (MoneyNode) -> 
             .clip(RoundedCornerShape(26.dp))
             .background(Color.Black)
             .border(1.dp, Color.White.copy(alpha = .08f), RoundedCornerShape(26.dp))
+            .pathReveal()
             .semantics {
                 contentDescription =
                     "Spending flow: people, cards, categories and shops. Total ${money(graph.total)}"
