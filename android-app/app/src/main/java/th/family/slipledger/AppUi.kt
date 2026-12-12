@@ -92,6 +92,17 @@ fun FamilySlip(
     val busy by model.busy.collectAsStateWithLifecycle()
     val writing by model.isSaving.collectAsStateWithLifecycle()
     val message by model.message.collectAsStateWithLifecycle()
+    val haptics = rememberMotionHaptics()
+    var wasWriting by remember { mutableStateOf(false) }
+    LaunchedEffect(writing) {
+        if (wasWriting && !writing) {
+            val failed = model.message.value.let {
+                it.startsWith("Could not") || it.startsWith("Agent rule") || it.startsWith("Unable")
+            }
+            if (failed) haptics.error() else haptics.saved()
+        }
+        wasWriting = writing
+    }
     var page by rememberSaveable { mutableStateOf(0) }
     var month by rememberSaveable { mutableStateOf(YearMonth.now(AppClock.clock).toString()) }
     var editing by remember { mutableStateOf<Entry?>(null) }
@@ -788,10 +799,14 @@ fun FamilySlip(
                                 modifier =
                                     Modifier.align(Alignment.TopCenter)
                                         .padding(top = 6.dp)
-                                        .widthIn(max = 358.dp),
+                                        .widthIn(max = 358.dp)
+                                        .scanShimmer(busy && !writing, 12.dp),
                                 shape = RoundedCornerShape(12.dp),
                                 color = Color(0xEE222222),
-                                onClick = { model.message.value = "" },
+                                onClick = {
+                                    if (model.canUndo) model.undoDelete()
+                                    else model.message.value = ""
+                                },
                             ) {
                                 Text(
                                     if (busy && !writing) "Reading slips on your phone…"

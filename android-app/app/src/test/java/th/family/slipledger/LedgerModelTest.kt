@@ -28,8 +28,12 @@ class LedgerModelTest {
         model.awaitReady()
         assertEquals(21, model.state.value.entries.size)
 
-        model.update { it.copy(theme = 8) }
-        ShadowLooper.idleMainLooper()
+        val saving = model.update { it.copy(theme = 8) }
+        val deadline = System.currentTimeMillis() + 10_000
+        while (!saving.isCompleted && System.currentTimeMillis() < deadline) {
+            Thread.sleep(5)
+            ShadowLooper.idleMainLooper()
+        }
 
         assertEquals(8, model.state.value.theme)
         assertEquals(8, store.stored.theme)
