@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      record:
+        description: Record Roborazzi goldens and upload them as an artifact
+        type: boolean
+        default: false
 
 permissions:
   contents: read
