@@ -15,3 +15,11 @@
 **Agent**: A local spending-analysis and bookkeeping rule identity. It cannot authorize payments.
 
 **Reference**: The user-owned website in android-app/repo defining visual states and interactions.
+
+**Satang**: Integer minor unit (1/100 THB). All stored and computed amounts are Long satang; formatting happens only at the UI edge.
+
+**transRef**: The bank transaction reference read from a slip (text or mini-QR). Used for de-duplication, never as proof of payment.
+
+**SlipReader**: The OCR seam. Turns a slip bitmap into text lines; the ONNX engine is one implementation.
+
+**Visual invariant**: Refactors must render pixel-identical frames; only transitions between states may gain motion.
