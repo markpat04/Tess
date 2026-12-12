@@ -1,7 +1,7 @@
 # Third-party notices
 
 - The owner-provided HTML prototype and its original design belong to the project owner.
-- OpenThai 2.0 OCR Text is developed by iApp Technology. Its detector and recognizer include PaddlePaddle work under Apache-2.0. The pinned model NOTICE, license and checksums are bundled in `app/src/main/assets/ocr/`. The publisher reference implementation is retained under the same upstream terms.
+- OpenThai 2.0 OCR Text is developed by iApp Technology. Its detector and recognizer include PaddlePaddle work under Apache-2.0. The pinned model NOTICE, license and checksums are bundled in `core/ocr/src/main/assets/ocr/`. The publisher reference implementation is retained under the same upstream terms.
 - ONNX Runtime is from Microsoft and contributors under the MIT license. [Upstream license](https://github.com/microsoft/onnxruntime/blob/v1.23.2/LICENSE)
 - OpenCV is under Apache-2.0. [Upstream license](https://github.com/opencv/opencv/blob/4.12.0/LICENSE)
 - AndroidX Compose, Activity, Lifecycle and WorkManager are from the Android Open Source Project under Apache-2.0. [AndroidX source](https://cs.android.com/androidx/platform/frameworks/support)
