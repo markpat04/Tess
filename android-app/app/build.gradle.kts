@@ -85,8 +85,7 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.work.runtime.ktx)
     implementation(libs.exifinterface)
-    implementation(libs.onnxruntime.android)
-    implementation(libs.opencv)
+    implementation(project(":core:ocr"))
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
@@ -107,26 +106,6 @@ dependencies {
 
 roborazzi {
     outputDir.set(file("src/test/screenshots"))
-}
-
-val verifyOcr =
-    tasks.register("verifyOcr") {
-        doLast {
-            val lock =
-                groovy.json.JsonSlurper().parse(rootProject.file("model-lock.json")) as Map<*, *>
-            (lock["files"] as Map<*, *>).forEach { (name, expected) ->
-                val bytes = file("src/main/assets/ocr/$name").readBytes()
-                val actual =
-                    MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") {
-                        "%02x".format(it)
-                    }
-                check(actual == expected) { "OCR asset checksum mismatch: $name" }
-            }
-        }
-    }
-
-tasks.named("preBuild") {
-    dependsOn(verifyOcr)
 }
 
 val verifyFonts = tasks.register("verifyFonts") {
