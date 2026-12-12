@@ -9,3 +9,7 @@
 **/.kotlin/
 **/__pycache__/
 
+
+# Reproducible evidence staging; publish only curated captures.
+/output/
+/docs/evidence/native/

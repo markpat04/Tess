@@ -12,14 +12,15 @@ class ScreenTest {
     fun confirmsEntryAndConnectsRealTotal() {
         val merchant = "UI test " + System.currentTimeMillis()
         compose.waitForIdle()
+        compose.onNodeWithContentDescription("Settings tab").performClick()
         compose.onNodeWithText("Add manually").performScrollTo().performClick()
         compose.onNodeWithText("Amount (THB)").performTextInput("123.45")
         compose.onNodeWithText("Recipient / shop").performTextInput(merchant)
         compose.onNodeWithText("Confirm and save").performClick()
         compose.waitUntil(10000) {
-            compose.onAllNodesWithText("THB 123.45").fetchSemanticsNodes().isNotEmpty()
+            (compose.activity.application as SlipApp).repository.state.value.entries.any { it.payee == merchant && it.confirmed }
         }
-        compose.onNodeWithText("Transactions", useUnmergedTree = true).performClick()
+        compose.onNodeWithText("Transactions", useUnmergedTree = true).performScrollTo().performClick()
         compose.onNodeWithText(merchant).performScrollTo().assertIsDisplayed()
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()

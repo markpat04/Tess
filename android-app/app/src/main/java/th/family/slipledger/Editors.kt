@@ -157,19 +157,18 @@ fun EntryEditor(
             Button(
                 enabled = !busy,
                 onClick = {
-                    val values =
-                        runCatching {
-                                require(amount.matches(Regex("[0-9]+(\\.[0-9]{1,2})?")))
-                                val n = BigDecimal(amount).movePointRight(2).longValueExact()
-                                require(n in 1..999999999999L)
-                                val f = BigDecimal(fee).movePointRight(2).longValueExact()
-                                require(f in 0..999999999999L)
-                                LocalDate.parse(day)
-                                if (time.isNotBlank()) LocalTime.parse(time)
-                                require(payee.isNotBlank())
-                                n to f
-                            }
-                            .getOrNull()
+                    val values = runCatching {
+                        require(amount.matches(Regex("[0-9]+(\\.[0-9]{1,2})?")))
+                        val n = BigDecimal(amount).movePointRight(2).longValueExact()
+                        require(n in 1..999999999999L)
+                        val f = BigDecimal(fee).movePointRight(2).longValueExact()
+                        require(f in 0..999999999999L)
+                        LocalDate.parse(day)
+                        if (time.isNotBlank()) LocalTime.parse(time)
+                        require(payee.isNotBlank())
+                        n to f
+                    }
+                        .getOrNull()
                     if (values == null) error = "Check the amount, recipient, date, time and fee."
                     else {
                         val changed =
@@ -206,8 +205,14 @@ fun EntryEditor(
                 Text(
                     if (
                         proposalAgent != null &&
-                            state.agents.firstOrNull { it.name == proposalAgent }?.askBeforeSave ==
-                                true
+                            state.agents
+                                .firstOrNull { it.name == proposalAgent }
+                                ?.let {
+                                    it.requiresApproval(
+                                        amount.toBigDecimalOrNull()?.movePointRight(2)?.toLong()
+                                            ?: 0L
+                                    )
+                                } == true
                     )
                         "Send for approval"
                     else "Confirm and save"

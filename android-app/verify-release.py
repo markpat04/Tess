@@ -8,13 +8,13 @@ import subprocess
 import zipfile
 
 root = Path(__file__).resolve().parent
-apk = root / "dist/Family-Slip-1.0.0-S22.apk"
+apk = root / "dist/TESS-1.1.0-S22.apk"
 tools = Path(os.environ["LOCALAPPDATA"]) / "MeowJotPrototypeTools"
 sdk = Path(os.environ.get("ANDROID_HOME", str(tools / "sdk")))
 build_tools = sdk / "build-tools/36.0.0"
 java = Path(os.environ.get("JAVA_HOME", str(tools / "jdk-17.0.21.1+2"))) / "bin/java.exe"
 lock = json.loads((root / "model-lock.json").read_text(encoding="utf-8"))
-fonts = {"bitcount_single.ttf", "instrument_serif.ttf", "blinker_semibold.ttf", "plex_mono.ttf"}
+fonts = {"bitcount_single.ttf", "instrument_serif.ttf", "blinker_semibold.ttf", "plex_mono.ttf", "plex_sans_regular.ttf", "plex_sans_medium.ttf", "plex_mono_regular.ttf"}
 alignment = {}
 with zipfile.ZipFile(apk) as archive:
     names = archive.namelist()
@@ -23,11 +23,17 @@ with zipfile.ZipFile(apk) as archive:
     for name, expected in lock["files"].items():
         actual = hashlib.sha256(archive.read("assets/ocr/" + name)).hexdigest()
         assert actual == expected, f"OCR asset changed: {name}"
+    for name in names:
+        if name.endswith(".dex"):
+            dex = archive.read(name)
+            assert b"MotionEvidenceInstrumentation" not in dex, "Test recorder must never ship"
+            assert b"ReferenceFixtureKt" not in dex, "Synthetic fixture must never ship"
+            assert b"public-reference-" not in dex, "Demo ledger must never ship"
     font_entries = [name for name in names if name.lower().endswith((".ttf", ".otf", ".woff", ".woff2"))]
     expected_fonts = {hashlib.sha256((root / "app/src/main/res/font" / name).read_bytes()).hexdigest(): name for name in fonts}
     packaged_fonts = {hashlib.sha256(archive.read(name)).hexdigest() for name in font_entries}
     assert packaged_fonts == set(expected_fonts), font_entries
-    assert len(font_entries) == 4, font_entries
+    assert len(font_entries) == 7, font_entries
     for name in names:
         if not name.endswith(".so"):
             continue
@@ -55,6 +61,8 @@ assert "android.permission.MANAGE_EXTERNAL_STORAGE" not in permissions
 assert "android.permission.READ_MEDIA_IMAGES" in permissions
 manifest = run([build_tools / "aapt2.exe", "dump", "badging", apk])
 assert "application-debuggable" not in manifest
+assert "instrumentation:" not in manifest.lower()
+assert "application-label:'TESS'" in manifest
 assert "minSdkVersion:'31'" in manifest
 run([build_tools / "zipalign.exe", "-c", "-P", "16", "4", apk])
 report = {
@@ -69,4 +77,4 @@ report = {
     "debuggable": False,
 }
 (root / "dist/verification.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-print("Verified signed release APK, pinned OCR, four original fonts, restricted permissions and 16 KB native compatibility.")
+print("Verified signed release APK, pinned OCR, original reference fonts, restricted permissions and 16 KB native compatibility.")

@@ -155,7 +155,7 @@ class AgentTest {
                 repo.update { LedgerState() }.join()
                 val proposal =
                     Entry(
-                        amount = 12000,
+                        amount = 120000,
                         payee = "Test shop",
                         day = "2026-12-10",
                         category = "Food",
@@ -165,7 +165,7 @@ class AgentTest {
                 assertEquals("Muse", pending.owner)
                 assertFalse(pending.confirmed)
                 repo.save(pending.copy(confirmed = true)).join()
-                assertEquals(12000L, MoneyGraph.from(repo.state.value.entries).total)
+                assertEquals(120000L, MoneyGraph.from(repo.state.value.entries).total)
                 repo
                     .update {
                         it.copy(

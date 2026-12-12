@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TESS diagnostic reference comparison</title>
+<style>
+body{font:16px/1.5 system-ui;background:#14171c;color:#eee;margin:24px}
+h1{font-size:28px}a{color:#aeb9ff}main{display:flex;gap:28px;flex-wrap:wrap}
+section{--split:50%;width:390px;max-width:100%}.compare{position:relative;width:100%;aspect-ratio:390/844;overflow:hidden}
+.compare img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.reference{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.line{position:absolute;top:0;bottom:0;left:var(--split);width:1px;background:#ffdd61}
+input{width:100%}p{max-width:900px}
+</style><h1>TESS diagnostic reference comparison</h1>
+<p>These are actual unmodified website and Android captures, displayed at the same dimensions.
+This viewer and the accompanying numeric metrics are diagnostic evidence, not a parity pass,
+certification or proof of identical behavior. See <a href="../comparison-method.md">comparison method</a>
+and <a href="metrics.json">metrics.json</a>.</p><main><section><h2>home-mist</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/home-mist.png" alt="Actual native home-mist">
+<div class="reference"><img src="../reference/home-mist.png" alt="Actual website reference home-mist"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for home-mist" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/home-mist.png">Original reference</a> · <a href="../screens/home-mist.png">Original native</a> ·
+<a href="home-mist-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>home-peri</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/home-peri.png" alt="Actual native home-peri">
+<div class="reference"><img src="../reference/home-peri.png" alt="Actual website reference home-peri"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for home-peri" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/home-peri.png">Original reference</a> · <a href="../screens/home-peri.png">Original native</a> ·
+<a href="home-peri-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>home-graphite</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/home-graphite.png" alt="Actual native home-graphite">
+<div class="reference"><img src="../reference/home-graphite.png" alt="Actual website reference home-graphite"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for home-graphite" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/home-graphite.png">Original reference</a> · <a href="../screens/home-graphite.png">Original native</a> ·
+<a href="home-graphite-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>home-midnight</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/home-midnight.png" alt="Actual native home-midnight">
+<div class="reference"><img src="../reference/home-midnight.png" alt="Actual website reference home-midnight"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for home-midnight" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/home-midnight.png">Original reference</a> · <a href="../screens/home-midnight.png">Original native</a> ·
+<a href="home-midnight-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>flow-mist</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/flow-mist.png" alt="Actual native flow-mist">
+<div class="reference"><img src="../reference/flow-mist.png" alt="Actual website reference flow-mist"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for flow-mist" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/flow-mist.png">Original reference</a> · <a href="../screens/flow-mist.png">Original native</a> ·
+<a href="flow-mist-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>flow-peri</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/flow-peri.png" alt="Actual native flow-peri">
+<div class="reference"><img src="../reference/flow-peri.png" alt="Actual website reference flow-peri"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for flow-peri" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/flow-peri.png">Original reference</a> · <a href="../screens/flow-peri.png">Original native</a> ·
+<a href="flow-peri-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>flow-graphite</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/flow-graphite.png" alt="Actual native flow-graphite">
+<div class="reference"><img src="../reference/flow-graphite.png" alt="Actual website reference flow-graphite"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for flow-graphite" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/flow-graphite.png">Original reference</a> · <a href="../screens/flow-graphite.png">Original native</a> ·
+<a href="flow-graphite-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>flow-midnight</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/flow-midnight.png" alt="Actual native flow-midnight">
+<div class="reference"><img src="../reference/flow-midnight.png" alt="Actual website reference flow-midnight"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for flow-midnight" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/flow-midnight.png">Original reference</a> · <a href="../screens/flow-midnight.png">Original native</a> ·
+<a href="flow-midnight-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>graph-mist</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/graph-mist.png" alt="Actual native graph-mist">
+<div class="reference"><img src="../reference/graph-mist.png" alt="Actual website reference graph-mist"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for graph-mist" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/graph-mist.png">Original reference</a> · <a href="../screens/graph-mist.png">Original native</a> ·
+<a href="graph-mist-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>graph-peri</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/graph-peri.png" alt="Actual native graph-peri">
+<div class="reference"><img src="../reference/graph-peri.png" alt="Actual website reference graph-peri"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for graph-peri" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/graph-peri.png">Original reference</a> · <a href="../screens/graph-peri.png">Original native</a> ·
+<a href="graph-peri-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>graph-graphite</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/graph-graphite.png" alt="Actual native graph-graphite">
+<div class="reference"><img src="../reference/graph-graphite.png" alt="Actual website reference graph-graphite"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for graph-graphite" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/graph-graphite.png">Original reference</a> · <a href="../screens/graph-graphite.png">Original native</a> ·
+<a href="graph-graphite-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>graph-midnight</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/graph-midnight.png" alt="Actual native graph-midnight">
+<div class="reference"><img src="../reference/graph-midnight.png" alt="Actual website reference graph-midnight"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for graph-midnight" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/graph-midnight.png">Original reference</a> · <a href="../screens/graph-midnight.png">Original native</a> ·
+<a href="graph-midnight-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>settings-mist</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/settings-mist.png" alt="Actual native settings-mist">
+<div class="reference"><img src="../reference/settings-mist.png" alt="Actual website reference settings-mist"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for settings-mist" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/settings-mist.png">Original reference</a> · <a href="../screens/settings-mist.png">Original native</a> ·
+<a href="settings-mist-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>settings-peri</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/settings-peri.png" alt="Actual native settings-peri">
+<div class="reference"><img src="../reference/settings-peri.png" alt="Actual website reference settings-peri"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for settings-peri" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/settings-peri.png">Original reference</a> · <a href="../screens/settings-peri.png">Original native</a> ·
+<a href="settings-peri-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>settings-graphite</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/settings-graphite.png" alt="Actual native settings-graphite">
+<div class="reference"><img src="../reference/settings-graphite.png" alt="Actual website reference settings-graphite"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for settings-graphite" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/settings-graphite.png">Original reference</a> · <a href="../screens/settings-graphite.png">Original native</a> ·
+<a href="settings-graphite-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section>
+<section><h2>settings-midnight</h2>
+<p>Reference left of the slider; native right. Display frame 390 × 844. Original images linked below.</p>
+<div class="compare"><img class="native" src="../screens/settings-midnight.png" alt="Actual native settings-midnight">
+<div class="reference"><img src="../reference/settings-midnight.png" alt="Actual website reference settings-midnight"></div>
+<span class="line"></span></div>
+<label>Reference coverage <input type="range" min="0" max="100" value="50"
+aria-label="Reference coverage for settings-midnight" oninput="this.closest('section').style.setProperty('--split',this.value+'%')"></label>
+<p><a href="../reference/settings-midnight.png">Original reference</a> · <a href="../screens/settings-midnight.png">Original native</a> ·
+<a href="settings-midnight-diagnostic-error.png">Diagnostic error heatmap</a></p>
+</section></main></html>

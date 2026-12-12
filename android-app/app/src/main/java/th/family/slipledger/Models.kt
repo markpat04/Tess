@@ -131,7 +131,10 @@ data class AgentPolicy(
     val accounts: Set<String> = setOf("MAKE"),
     val categories: Set<String> = th.family.slipledger.categories.toSet(),
     val askBeforeSave: Boolean = true,
+    val approvalThreshold: Long = 100000,
 ) {
+    fun requiresApproval(amount: Long) = askBeforeSave && amount > approvalThreshold
+
     fun json() =
         JSONObject()
             .put("name", name)
@@ -140,6 +143,7 @@ data class AgentPolicy(
             .put("accounts", JSONArray(accounts.toList()))
             .put("categories", JSONArray(categories.toList()))
             .put("askBeforeSave", askBeforeSave)
+            .put("approvalThreshold", approvalThreshold)
 
     companion object {
         fun from(j: JSONObject) =
@@ -150,6 +154,7 @@ data class AgentPolicy(
                 j.strings("accounts").toSet(),
                 j.strings("categories").map(::categoryName).toSet(),
                 j.getBoolean("askBeforeSave"),
+                j.optLong("approvalThreshold", 0L).coerceAtLeast(0L),
             )
     }
 }

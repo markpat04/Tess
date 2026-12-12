@@ -1,0 +1,86 @@
+{
+  "source": "Final local default instrumentation, Android 15 emulator",
+  "captures": [
+    {
+      "capture": "add-card (5).png",
+      "published": "add-card.png"
+    },
+    {
+      "capture": "budgets (2).png",
+      "published": "budgets.png"
+    },
+    {
+      "capture": "card-limits (2).png",
+      "published": "card-limits.png"
+    },
+    {
+      "capture": "flow-graphite (5).png",
+      "published": "flow-graphite.png"
+    },
+    {
+      "capture": "flow-midnight (5).png",
+      "published": "flow-midnight.png"
+    },
+    {
+      "capture": "flow-mist (5).png",
+      "published": "flow-mist.png"
+    },
+    {
+      "capture": "flow-peri (5).png",
+      "published": "flow-peri.png"
+    },
+    {
+      "capture": "graph-graphite (5).png",
+      "published": "graph-graphite.png"
+    },
+    {
+      "capture": "graph-midnight (5).png",
+      "published": "graph-midnight.png"
+    },
+    {
+      "capture": "graph-mist (5).png",
+      "published": "graph-mist.png"
+    },
+    {
+      "capture": "graph-peri (5).png",
+      "published": "graph-peri.png"
+    },
+    {
+      "capture": "home-graphite (5).png",
+      "published": "home-graphite.png"
+    },
+    {
+      "capture": "home-midnight (5).png",
+      "published": "home-midnight.png"
+    },
+    {
+      "capture": "home-mist (5).png",
+      "published": "home-mist.png"
+    },
+    {
+      "capture": "home-peri (5).png",
+      "published": "home-peri.png"
+    },
+    {
+      "capture": "settings-graphite (5).png",
+      "published": "settings-graphite.png"
+    },
+    {
+      "capture": "settings-midnight (5).png",
+      "published": "settings-midnight.png"
+    },
+    {
+      "capture": "settings-mist (5).png",
+      "published": "settings-mist.png"
+    },
+    {
+      "capture": "settings-open (5).png",
+      "published": "settings-open.png"
+    },
+    {
+      "capture": "settings-peri (5).png",
+      "published": "settings-peri.png"
+    }
+  ],
+  "application_source_commit": "a0d18ea"
+}

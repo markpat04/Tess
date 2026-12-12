@@ -12,9 +12,10 @@ android {
         applicationId = "th.family.slipledger"
         minSdk = 31
         targetSdk = 37
-        versionCode = 11
-        versionName = "1.0.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = 12
+        versionName = "1.1.0"
+        testInstrumentationRunner = if (providers.gradleProperty("tessMotionEvidence").orNull == "true")
+            "th.family.slipledger.MotionEvidenceInstrumentation" else "androidx.test.runner.AndroidJUnitRunner"
     }
     val signingPath = System.getenv("FAMILY_SLIP_SIGNING_FILE")
     if (signingPath != null) {
@@ -88,3 +89,16 @@ val verifyOcr =
 tasks.named("preBuild") {
     dependsOn(verifyOcr)
 }
+
+val verifyFonts = tasks.register("verifyFonts") {
+    doLast {
+        val lock = groovy.json.JsonSlurper().parse(rootProject.file("font-lock.json")) as Map<*, *>
+        (lock["files"] as Map<*, *>).forEach { (name, expected) ->
+            val actual = MessageDigest.getInstance("SHA-256")
+                .digest(file("src/main/res/font/$name").readBytes())
+                .joinToString("") { "%02x".format(it) }
+            check(actual == expected) { "Reference font checksum mismatch: $name" }
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(verifyFonts) }

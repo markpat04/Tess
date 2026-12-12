@@ -1,0 +1,98 @@
+{
+  "captured_utc": "2026-12-11T12:24:33.460878+00:00",
+  "repository_commit": "b4d95dcf554676efaa7fde45a4a332e6c72eab6a",
+  "source_tree": "ef90d3abc33eeb515b8738d876203f94e9d9c932",
+  "viewport_css_pixels": {
+    "width": 390,
+    "height": 844
+  },
+  "capture": "Unmodified website via isolated Chromium Playwright CLI, screenshot scale css",
+  "source_data": "Original fixed synthetic demonstration data, not private financial records",
+  "graph_note": "Spin paused through its source UI, then five seconds settling. Camera stops at elapsed wall time, so graph coordinates are not a deterministic native parity baseline.",
+  "captures": [
+    {
+      "file": "docs/evidence/reference/home-mist.png",
+      "sha256": "8c9414338238b72a2733671a25a1dc7fc26e1ebe90e1134016465a93c9523314"
+    },
+    {
+      "file": "docs/evidence/reference/flow-mist.png",
+      "sha256": "24bfc9baabb9b41e0433e99a01c0499a4bf5d49483a32ead762168dd93a571d1"
+    },
+    {
+      "file": "docs/evidence/reference/graph-mist.png",
+      "sha256": "74ac5b336b948d6e018d548cd0e535b0e91f86e94e000fca1d34d16cef0717bf"
+    },
+    {
+      "file": "docs/evidence/reference/settings-mist.png",
+      "sha256": "f1906dd363b68b66f9ff9604dd92a02d3349d8f3c223bcc5d44a5832dedfa5f4"
+    },
+    {
+      "file": "docs/evidence/reference/home-peri.png",
+      "sha256": "0bd32d5e4ac6a80bd13f452d53d9c940083029cec29d31fe0063bbfdd80de9a7"
+    },
+    {
+      "file": "docs/evidence/reference/flow-peri.png",
+      "sha256": "5de54815037f0449ca21e304399ec345194a8edbbddf4241cb31658f4d1208f6"
+    },
+    {
+      "file": "docs/evidence/reference/graph-peri.png",
+      "sha256": "84ca296f40ad16b54cc7de34e6ebb97b801be1fb80ed5e37d21f503878c4aad5"
+    },
+    {
+      "file": "docs/evidence/reference/settings-peri.png",
+      "sha256": "c5e0461383d946a3011899ba8d2e275c817b502a6fa299c17e440dd3840ace67"
+    },
+    {
+      "file": "docs/evidence/reference/home-graphite.png",
+      "sha256": "9c06797aca8a9fa651bdec6ef9d18521579f934cfdb1e3a31c1cc94142d9d237"
+    },
+    {
+      "file": "docs/evidence/reference/flow-graphite.png",
+      "sha256": "77fb23ae7d5e3afd4f3f615a5db261185ae8fd91b5d6228054568578b91e11be"
+    },
+    {
+      "file": "docs/evidence/reference/graph-graphite.png",
+      "sha256": "2ef410441f8db4a4fe1b66cb7bbdb0662d951e79a2e77bda83e63fe64acccbd5"
+    },
+    {
+      "file": "docs/evidence/reference/settings-graphite.png",
+      "sha256": "38234289df19c7158353813e7edebd789cc22947554122e138fdca4fc11329f5"
+    },
+    {
+      "file": "docs/evidence/reference/home-midnight.png",
+      "sha256": "f6cbe47dae2ede4e06c0d8f62958864d034910b4193d5c74861b4be59ed5a4a8"
+    },
+    {
+      "file": "docs/evidence/reference/flow-midnight.png",
+      "sha256": "868494844348280a4d438699fe21054fee68dbe883aeea1b275b457dc34e1d8c"
+    },
+    {
+      "file": "docs/evidence/reference/graph-midnight.png",
+      "sha256": "a5b8e66c76a08a2518d01a92058b9b6e3dbaeb85d800e653f2a7c20ad4afc7a9"
+    },
+    {
+      "file": "docs/evidence/reference/settings-midnight.png",
+      "sha256": "ad31ca8ce6072f7ce9828996948ea6724cf880b743abae0d1f7606a9f3dc196d"
+    },
+    {
+      "file": "docs/evidence/reference/home-fashion-mist.png",
+      "sha256": "7ec77cdb0d818df2daa50a7a805bdbbad535634c1cfa389c3f645c0feff18163"
+    },
+    {
+      "file": "docs/evidence/reference/home-card-limits-mist.png",
+      "sha256": "26404124757aed3e65345bb5948070f7276d806534920c9fd4735f50f465f095"
+    },
+    {
+      "file": "docs/evidence/reference/home-budgets-mist.png",
+      "sha256": "091f1ac16d972440aad0b60902127ca777030a2820a2d713e24761176330f809"
+    },
+    {
+      "file": "docs/evidence/reference/settings-open-mist.png",
+      "sha256": "c913acf7250bfb3a02e0f6267e941daf1953272f01770e2dca9f71090e81c8fc"
+    },
+    {
+      "file": "docs/evidence/reference/settings-add-card-mist.png",
+      "sha256": "1a5133e347eac9455ef87288734342967028ffb68e3a9f2818bbec649f91b160"
+    }
+  ]
+}

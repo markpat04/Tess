@@ -1,11 +1,21 @@
 param(
     [string]$Serial,
-    [string]$Adb = "$env:LOCALAPPDATA/MeowJotPrototypeTools/sdk/platform-tools/adb.exe"
+    [string]$Adb
 )
 $ErrorActionPreference = 'Stop'
-$apk = Join-Path $PSScriptRoot 'dist/Family-Slip-1.0.0-S22.apk'
+if (!$Adb) {
+    $candidates = @(
+        $(if ($env:ANDROID_HOME) { Join-Path $env:ANDROID_HOME 'platform-tools/adb.exe' }),
+        $(if ($env:ANDROID_SDK_ROOT) { Join-Path $env:ANDROID_SDK_ROOT 'platform-tools/adb.exe' }),
+        "$env:LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe",
+        "$env:LOCALAPPDATA/MeowJotPrototypeTools/sdk/platform-tools/adb.exe"
+    ) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
+    $Adb = $candidates | Select-Object -First 1
+    if (!$Adb) { $Adb = (Get-Command adb -ErrorAction SilentlyContinue).Source }
+}
+$apk = Join-Path $PSScriptRoot 'dist/TESS-1.1.0-S22.apk'
 if (!(Test-Path -LiteralPath $apk)) { throw 'Build the Android APK before installing.' }
-if (!(Test-Path -LiteralPath $Adb)) { throw 'Pass -Adb with the path to Android SDK platform-tools/adb.exe.' }
+if (!$Adb -or !(Test-Path -LiteralPath $Adb)) { throw 'Pass -Adb with the path to Android SDK platform-tools/adb.exe.' }
 $devices = @(& $Adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '^\S+\s+device\s*$' -and $_ -notmatch '^emulator-' } | ForEach-Object { ($_ -split '\s+')[0] })
 if (!$Serial) {
     if ($devices.Count -ne 1) { throw 'Connect and authorize one Samsung S22 with USB debugging, or pass -Serial.' }

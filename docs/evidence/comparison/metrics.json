@@ -1,0 +1,383 @@
+{
+  "purpose": "Diagnostic full-frame differences; no pass/fail or certification",
+  "analysis_frame": [
+    390,
+    844
+  ],
+  "normalization": "RGB; entire frame resized with Pillow LANCZOS only if dimensions differ; no crop, alignment, masks or excluded pixels",
+  "pillow_version": "12.2.0",
+  "pixel_threshold": {
+    "operator": ">",
+    "max_absolute_rgb_channel_difference": 10
+  },
+  "pairs": [
+    {
+      "name": "home-mist",
+      "reference": {
+        "viewer_url": "../reference/home-mist.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "8c9414338238b72a2733671a25a1dc7fc26e1ebe90e1134016465a93c9523314"
+      },
+      "native": {
+        "viewer_url": "../screens/home-mist.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "a0105eff14e7f9ecdd25fb025868584791fbebd9f717465790aa99be5860a397"
+      },
+      "rgb_mae_0_255": 15.522624,
+      "rgb_rmse_0_255": 30.767515,
+      "pixels_max_channel_difference_gt_10_percent": 25.358184,
+      "heatmap": "home-mist-diagnostic-error.png"
+    },
+    {
+      "name": "home-peri",
+      "reference": {
+        "viewer_url": "../reference/home-peri.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "0bd32d5e4ac6a80bd13f452d53d9c940083029cec29d31fe0063bbfdd80de9a7"
+      },
+      "native": {
+        "viewer_url": "../screens/home-peri.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "f06e2c09a34e09957053c6c04b7466cef3b346db32609948c01669492912492a"
+      },
+      "rgb_mae_0_255": 23.699198,
+      "rgb_rmse_0_255": 40.831617,
+      "pixels_max_channel_difference_gt_10_percent": 84.663386,
+      "heatmap": "home-peri-diagnostic-error.png"
+    },
+    {
+      "name": "home-graphite",
+      "reference": {
+        "viewer_url": "../reference/home-graphite.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "9c06797aca8a9fa651bdec6ef9d18521579f934cfdb1e3a31c1cc94142d9d237"
+      },
+      "native": {
+        "viewer_url": "../screens/home-graphite.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "c9e116c0fa098e73c7feb05f2cbb2763a001390f0c2ca8cdc6c687846b5771ad"
+      },
+      "rgb_mae_0_255": 16.428949,
+      "rgb_rmse_0_255": 37.112239,
+      "pixels_max_channel_difference_gt_10_percent": 32.218982,
+      "heatmap": "home-graphite-diagnostic-error.png"
+    },
+    {
+      "name": "home-midnight",
+      "reference": {
+        "viewer_url": "../reference/home-midnight.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "f6cbe47dae2ede4e06c0d8f62958864d034910b4193d5c74861b4be59ed5a4a8"
+      },
+      "native": {
+        "viewer_url": "../screens/home-midnight.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "47bc171715cde8a70d13872fa3270f438f85b0d0cf1055fa34a6d047a464edf9"
+      },
+      "rgb_mae_0_255": 17.500372,
+      "rgb_rmse_0_255": 37.883516,
+      "pixels_max_channel_difference_gt_10_percent": 45.762243,
+      "heatmap": "home-midnight-diagnostic-error.png"
+    },
+    {
+      "name": "flow-mist",
+      "reference": {
+        "viewer_url": "../reference/flow-mist.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "24bfc9baabb9b41e0433e99a01c0499a4bf5d49483a32ead762168dd93a571d1"
+      },
+      "native": {
+        "viewer_url": "../screens/flow-mist.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "a0e6bc921e7912b723a61c9d87614491aab10324d14ed892bd01ce3c5bc34fe3"
+      },
+      "rgb_mae_0_255": 20.651999,
+      "rgb_rmse_0_255": 50.120448,
+      "pixels_max_channel_difference_gt_10_percent": 28.541743,
+      "heatmap": "flow-mist-diagnostic-error.png"
+    },
+    {
+      "name": "flow-peri",
+      "reference": {
+        "viewer_url": "../reference/flow-peri.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "5de54815037f0449ca21e304399ec345194a8edbbddf4241cb31658f4d1208f6"
+      },
+      "native": {
+        "viewer_url": "../screens/flow-peri.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "2b572274df55fef2a8a63337a0377a3ad2303a9114d4606605936a45a241cf99"
+      },
+      "rgb_mae_0_255": 25.170661,
+      "rgb_rmse_0_255": 55.326714,
+      "pixels_max_channel_difference_gt_10_percent": 43.979524,
+      "heatmap": "flow-peri-diagnostic-error.png"
+    },
+    {
+      "name": "flow-graphite",
+      "reference": {
+        "viewer_url": "../reference/flow-graphite.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "77fb23ae7d5e3afd4f3f615a5db261185ae8fd91b5d6228054568578b91e11be"
+      },
+      "native": {
+        "viewer_url": "../screens/flow-graphite.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "5df566f9ced1e856389fa58b4c5c9ea001e7bb735c621e4f759a8719e8400375"
+      },
+      "rgb_mae_0_255": 19.089798,
+      "rgb_rmse_0_255": 48.654893,
+      "pixels_max_channel_difference_gt_10_percent": 26.635679,
+      "heatmap": "flow-graphite-diagnostic-error.png"
+    },
+    {
+      "name": "flow-midnight",
+      "reference": {
+        "viewer_url": "../reference/flow-midnight.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "868494844348280a4d438699fe21054fee68dbe883aeea1b275b457dc34e1d8c"
+      },
+      "native": {
+        "viewer_url": "../screens/flow-midnight.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "858a78cf8bce3add337402ac65b513fcb21cd19d165a96d1da01d96b2dadf108"
+      },
+      "rgb_mae_0_255": 19.5014,
+      "rgb_rmse_0_255": 48.696358,
+      "pixels_max_channel_difference_gt_10_percent": 37.405213,
+      "heatmap": "flow-midnight-diagnostic-error.png"
+    },
+    {
+      "name": "graph-mist",
+      "reference": {
+        "viewer_url": "../reference/graph-mist.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "74ac5b336b948d6e018d548cd0e535b0e91f86e94e000fca1d34d16cef0717bf"
+      },
+      "native": {
+        "viewer_url": "../screens/graph-mist.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "7c70111bbcc23ab6f939ca5a2238884e6aa35261dda1cdc2164d3ebdecf981e8"
+      },
+      "rgb_mae_0_255": 16.611279,
+      "rgb_rmse_0_255": 42.383633,
+      "pixels_max_channel_difference_gt_10_percent": 25.569632,
+      "heatmap": "graph-mist-diagnostic-error.png"
+    },
+    {
+      "name": "graph-peri",
+      "reference": {
+        "viewer_url": "../reference/graph-peri.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "84ca296f40ad16b54cc7de34e6ebb97b801be1fb80ed5e37d21f503878c4aad5"
+      },
+      "native": {
+        "viewer_url": "../screens/graph-peri.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "070ca8057c4c998efb95f2708d7fe5669152273124172e6e4fcaceffb4fa1bb7"
+      },
+      "rgb_mae_0_255": 21.340111,
+      "rgb_rmse_0_255": 48.737211,
+      "pixels_max_channel_difference_gt_10_percent": 41.124681,
+      "heatmap": "graph-peri-diagnostic-error.png"
+    },
+    {
+      "name": "graph-graphite",
+      "reference": {
+        "viewer_url": "../reference/graph-graphite.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "2ef410441f8db4a4fe1b66cb7bbdb0662d951e79a2e77bda83e63fe64acccbd5"
+      },
+      "native": {
+        "viewer_url": "../screens/graph-graphite.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "f7015fede8ec434105ccf6e729f11269482508f23c67b36e4e864872d7892726"
+      },
+      "rgb_mae_0_255": 14.744099,
+      "rgb_rmse_0_255": 40.236683,
+      "pixels_max_channel_difference_gt_10_percent": 23.468526,
+      "heatmap": "graph-graphite-diagnostic-error.png"
+    },
+    {
+      "name": "graph-midnight",
+      "reference": {
+        "viewer_url": "../reference/graph-midnight.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "a5b8e66c76a08a2518d01a92058b9b6e3dbaeb85d800e653f2a7c20ad4afc7a9"
+      },
+      "native": {
+        "viewer_url": "../screens/graph-midnight.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "723f3b62eec18322c7fad87c21152ae6cfc756da04354e833ebf9b62169286da"
+      },
+      "rgb_mae_0_255": 15.20974,
+      "rgb_rmse_0_255": 40.2368,
+      "pixels_max_channel_difference_gt_10_percent": 33.935776,
+      "heatmap": "graph-midnight-diagnostic-error.png"
+    },
+    {
+      "name": "settings-mist",
+      "reference": {
+        "viewer_url": "../reference/settings-mist.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "f1906dd363b68b66f9ff9604dd92a02d3349d8f3c223bcc5d44a5832dedfa5f4"
+      },
+      "native": {
+        "viewer_url": "../screens/settings-mist.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "7d38a975992973c771c318a87d3041968c46eb309e5f2dd7169355a517039745"
+      },
+      "rgb_mae_0_255": 13.614895,
+      "rgb_rmse_0_255": 36.325135,
+      "pixels_max_channel_difference_gt_10_percent": 23.59582,
+      "heatmap": "settings-mist-diagnostic-error.png"
+    },
+    {
+      "name": "settings-peri",
+      "reference": {
+        "viewer_url": "../reference/settings-peri.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "c5e0461383d946a3011899ba8d2e275c817b502a6fa299c17e440dd3840ace67"
+      },
+      "native": {
+        "viewer_url": "../screens/settings-peri.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "74b6e6b806c296a413614804b9da27289a0c9a8a3d5b80abb7fef9964c63da4b"
+      },
+      "rgb_mae_0_255": 14.842616,
+      "rgb_rmse_0_255": 40.191142,
+      "pixels_max_channel_difference_gt_10_percent": 26.088225,
+      "heatmap": "settings-peri-diagnostic-error.png"
+    },
+    {
+      "name": "settings-graphite",
+      "reference": {
+        "viewer_url": "../reference/settings-graphite.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "38234289df19c7158353813e7edebd789cc22947554122e138fdca4fc11329f5"
+      },
+      "native": {
+        "viewer_url": "../screens/settings-graphite.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "6e92221291f5dd2d0fc1f37ecfd9beb9dfc68ca9369f168c59838d5c327663f0"
+      },
+      "rgb_mae_0_255": 14.98816,
+      "rgb_rmse_0_255": 41.736594,
+      "pixels_max_channel_difference_gt_10_percent": 24.487179,
+      "heatmap": "settings-graphite-diagnostic-error.png"
+    },
+    {
+      "name": "settings-midnight",
+      "reference": {
+        "viewer_url": "../reference/settings-midnight.png",
+        "original_size": [
+          390,
+          844
+        ],
+        "sha256": "ad31ca8ce6072f7ce9828996948ea6724cf880b743abae0d1f7606a9f3dc196d"
+      },
+      "native": {
+        "viewer_url": "../screens/settings-midnight.png",
+        "original_size": [
+          829,
+          1794
+        ],
+        "sha256": "bc547f2bc6524edac1f657cf09a03319654909af353d46a032294756a6a0a7f3"
+      },
+      "rgb_mae_0_255": 15.334994,
+      "rgb_rmse_0_255": 42.775435,
+      "pixels_max_channel_difference_gt_10_percent": 25.78594,
+      "heatmap": "settings-midnight-diagnostic-error.png"
+    }
+  ]
+}

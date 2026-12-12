@@ -11,10 +11,20 @@ import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+val sans =
+    FontFamily(
+        Font(R.font.plex_sans_regular, FontWeight.Normal),
+        Font(R.font.plex_sans_medium, FontWeight.Medium),
+    )
+
 val blinker = FontFamily(Font(R.font.blinker_semibold, FontWeight.SemiBold))
 val bitcount = FontFamily(Font(R.font.bitcount_single, FontWeight.SemiBold))
 val serif = FontFamily(Font(R.font.instrument_serif))
-val mono = FontFamily(Font(R.font.plex_mono))
+val mono =
+    FontFamily(
+        Font(R.font.plex_mono_regular, FontWeight.Normal),
+        Font(R.font.plex_mono, FontWeight.Medium),
+    )
 val accent = Color(0xFFD4F55B)
 val graphColors = listOf(Color(0xFFD4F55B), Color(0xFFAEB9FF), Color(0xFFFFDD61), Color(0xFFFF8A65))
 
@@ -35,22 +45,38 @@ val appThemes =
         AppTheme(
             "Graphite",
             false,
-            listOf(0.21f to Color(0xFF080808), 0.8f to Color(0xFF545454), 1.0f to Color(0xFFABABAB)),
+            listOf(
+                0.21f to Color(0xFF080808),
+                0.8f to Color(0xFF545454),
+                1.0f to Color(0xFFABABAB),
+            ),
         ),
         AppTheme(
             "Dusk",
             false,
-            listOf(0.15f to Color(0xFF120E24), 0.6f to Color(0xFF3D3470), 1.0f to Color(0xFFA79FD6)),
+            listOf(
+                0.15f to Color(0xFF120E24),
+                0.6f to Color(0xFF3D3470),
+                1.0f to Color(0xFFA79FD6),
+            ),
         ),
         AppTheme(
             "Deep sea",
             false,
-            listOf(0.12f to Color(0xFF04161D), 0.6f to Color(0xFF1E4B57), 1.0f to Color(0xFF86B6C0)),
+            listOf(
+                0.12f to Color(0xFF04161D),
+                0.6f to Color(0xFF1E4B57),
+                1.0f to Color(0xFF86B6C0),
+            ),
         ),
         AppTheme(
             "Blue grey",
             false,
-            listOf(0.14f to Color(0xFF27313D), 0.6f to Color(0xFF56677C), 1.0f to Color(0xFFB3C0CF)),
+            listOf(
+                0.14f to Color(0xFF27313D),
+                0.6f to Color(0xFF56677C),
+                1.0f to Color(0xFFB3C0CF),
+            ),
         ),
         AppTheme(
             "Lime haze",
@@ -80,22 +106,38 @@ val appThemes =
         AppTheme(
             "Indigo",
             true,
-            listOf(0.14f to Color(0xFF0C1030), 0.6f to Color(0xFF283A9C), 1.0f to Color(0xFF9AA8EE)),
+            listOf(
+                0.14f to Color(0xFF0C1030),
+                0.6f to Color(0xFF283A9C),
+                1.0f to Color(0xFF9AA8EE),
+            ),
         ),
         AppTheme(
             "Violet",
             true,
-            listOf(0.14f to Color(0xFF160C38), 0.6f to Color(0xFF4B34B8), 1.0f to Color(0xFFD7B6F0)),
+            listOf(
+                0.14f to Color(0xFF160C38),
+                0.6f to Color(0xFF4B34B8),
+                1.0f to Color(0xFFD7B6F0),
+            ),
         ),
         AppTheme(
             "Ocean",
             true,
-            listOf(0.12f to Color(0xFF06173A), 0.6f to Color(0xFF1E4FB8), 1.0f to Color(0xFFA9C7F5)),
+            listOf(
+                0.12f to Color(0xFF06173A),
+                0.6f to Color(0xFF1E4FB8),
+                1.0f to Color(0xFFA9C7F5),
+            ),
         ),
         AppTheme(
             "Midnight",
             true,
-            listOf(0.2f to Color(0xFF05060F), 0.75f to Color(0xFF1A1F4D), 1.0f to Color(0xFF6A76C9)),
+            listOf(
+                0.2f to Color(0xFF05060F),
+                0.75f to Color(0xFF1A1F4D),
+                1.0f to Color(0xFF6A76C9),
+            ),
         ),
     )
 val LocalAppTheme = staticCompositionLocalOf { appThemes.first() }
@@ -134,43 +176,43 @@ val prototypeTypography =
         titleMedium =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Medium,
                 fontSize = 16.sp,
             ),
         titleSmall =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
             ),
         bodyLarge =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
                 fontSize = 16.sp,
             ),
         bodyMedium =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
             ),
         bodySmall =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,
             ),
         labelLarge =
             TextStyle(
                 fontSynthesis = FontSynthesis.None,
-                fontFamily = blinker,
-                fontWeight = FontWeight.SemiBold,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
                 fontSize = 14.sp,
             ),
         labelMedium =
@@ -178,3 +220,20 @@ val prototypeTypography =
         labelSmall =
             TextStyle(fontSynthesis = FontSynthesis.None, fontFamily = mono, fontSize = 10.sp),
     )
+
+/** Reference ink is sampled at each element's vertical position, not only at the top. */
+fun AppTheme.inkAt(y: Float): Color {
+    val point = (y / 844f).coerceIn(0f, 1f)
+    val right = stops.indexOfFirst { it.first >= point }
+    val color =
+        when {
+            right == 0 -> stops.first().second
+            right < 0 -> stops.last().second
+            else -> {
+                val a = stops[right - 1]
+                val b = stops[right]
+                lerp(a.second, b.second, (point - a.first) / (b.first - a.first))
+            }
+        }
+    return if (color.luminance() < .18f) Color.White else Color(0xFF1C1C1C)
+}
