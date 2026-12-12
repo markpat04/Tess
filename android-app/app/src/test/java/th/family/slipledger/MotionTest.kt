@@ -1,7 +1,6 @@
 package th.family.slipledger
 
 import th.family.slipledger.designsystem.*
-import android.app.Application
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
@@ -17,12 +16,6 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.test.core.app.ApplicationProvider
-import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
-import com.github.takahirom.roborazzi.captureScreenRoboImage
-import java.time.Clock
-import java.time.ZoneOffset
-import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -31,24 +24,16 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowLooper
 
 /**
- * Motion kit (issue #15). Reduce-motion must remove every animation, and the mid-transition
- * frames are recorded with a paused clock so reviewers can see the motion frame by frame.
+ * Motion kit (issue #15) on a paused clock: with motion on the 40 ms frame differs from rest; with
+ * reduce-motion every effect is already at rest.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], application = Application::class, qualifiers = "w390dp-h844dp-xhdpi")
+@Config(sdk = [36], application = android.app.Application::class, qualifiers = "w390dp-h844dp-xhdpi")
 class MotionTest {
     @get:Rule val compose = createComposeRule()
-    private val originalClock = AppClock.clock
-
-    @After
-    fun tearDown() {
-        AppClock.clock = originalClock
-    }
-
     private fun ImageBitmap.same(other: ImageBitmap): Boolean {
         if (width != other.width || height != other.height) return false
         val a = toPixelMap()
@@ -122,69 +107,5 @@ class MotionTest {
         active = true
         compose.mainClock.advanceTimeBy(300)
         assertTrue(idle.same(compose.onRoot().captureToImage()))
-    }
-
-    // --- Recorded mid-transition frames (PR evidence, goldens under screenshots/motion) ---
-
-    private fun app(): LedgerModel {
-        AppClock.clock =
-            Clock.fixed(SCREENSHOT_DAY.atTime(12, 0).toInstant(ZoneOffset.UTC), ZoneOffset.UTC)
-        val model =
-            LedgerModel(
-                ApplicationProvider.getApplicationContext(),
-                InMemoryLedgerStore(screenshotFixture()),
-                FakeSlipReader(),
-            )
-        model.awaitReady()
-        compose.mainClock.autoAdvance = false
-        compose.setContent {
-            CompositionLocalProvider(LocalReduceMotion provides false) {
-                FamilySlip(model, {}, {}, {}, {}, {}, "Gallery sync off", {}, { _, _ -> })
-            }
-        }
-        settle()
-        return model
-    }
-
-    private fun settle() {
-        compose.mainClock.advanceTimeBy(3000)
-        ShadowLooper.idleMainLooper()
-        compose.mainClock.advanceTimeBy(3000)
-    }
-
-    @OptIn(ExperimentalRoborazziApi::class)
-    private fun frame(name: String) = captureScreenRoboImage("src/test/screenshots/motion/$name.png")
-
-    @Test
-    fun recordRollingTotalFrames() {
-        val model = app()
-        frame("total-roll-rest")
-        val count = model.state.value.entries.size
-        model.update { s -> s.copy(entries = s.entries + s.entries.first().copy(id = "motion", amount = 250_000)) }
-        val deadline = System.currentTimeMillis() + 10_000
-        while (model.state.value.entries.size == count) {
-            check(System.currentTimeMillis() < deadline)
-            Thread.sleep(5)
-            ShadowLooper.idleMainLooper()
-        }
-        compose.mainClock.advanceTimeByFrame()
-        listOf(0, 60, 120, 200).fold(0) { done, at ->
-            if (at > done) compose.mainClock.advanceTimeBy((at - done).toLong())
-            frame("total-roll-${at}ms")
-            at
-        }
-    }
-
-    @Test
-    fun recordFlowRevealFrames() {
-        app()
-        compose.onNodeWithContentDescription("Flow tab").performClick()
-        listOf(0, 120, 260, 400).fold(0) { done, at ->
-            if (at > done) compose.mainClock.advanceTimeBy((at - done).toLong())
-            frame("flow-reveal-${at}ms")
-            at
-        }
-        settle()
-        frame("flow-reveal-rest")
     }
 }

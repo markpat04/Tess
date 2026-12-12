@@ -462,8 +462,28 @@ class LedgerModel(
             s.copy(entries = s.entries + candidate)
         }
 
-    fun delete(id: String, onSuccess: () -> Unit = {}) =
-        update(onSuccess) { it.copy(entries = it.entries.filterNot { e -> e.id == id }) }
+    private var lastDeleted: Entry? = null
+
+    /** Deletes an entry and offers a one-tap undo through the message pill. */
+    fun delete(id: String, onSuccess: () -> Unit = {}): kotlinx.coroutines.Job {
+        val removed = mutable.value.entries.firstOrNull { it.id == id }
+        return update({
+            onSuccess()
+            if (removed != null) {
+                lastDeleted = removed
+                message.value = "Deleted ${removed.payee}. Tap to undo."
+            }
+        }) { it.copy(entries = it.entries.filterNot { e -> e.id == id }) }
+    }
+
+    val canUndo: Boolean
+        get() = lastDeleted != null && message.value.startsWith("Deleted ")
+
+    fun undoDelete(): kotlinx.coroutines.Job? {
+        val entry = lastDeleted ?: return null
+        lastDeleted = null
+        return update { s -> if (s.entries.any { it.id == entry.id }) s else s.copy(entries = s.entries + entry) }
+    }
 
     fun backup(uri: Uri, password: String, restore: Boolean) {
         scope.launch {

@@ -58,7 +58,8 @@ val LocalReduceMotion = staticCompositionLocalOf<Boolean?> { null }
 fun reduceMotion(): Boolean {
     val override = LocalReduceMotion.current
     val context = LocalContext.current
-    return override ?: remember(context) { Motion.reduced(context) }
+    // Read on every composition so a change of the system setting applies without a restart.
+    return override ?: Motion.reduced(context)
 }
 
 /** Haptics for the kit. Uses View feedback so it follows the system haptic setting. */

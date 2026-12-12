@@ -803,7 +803,10 @@ fun FamilySlip(
                                         .scanShimmer(busy && !writing, 12.dp),
                                 shape = RoundedCornerShape(12.dp),
                                 color = Color(0xEE222222),
-                                onClick = { model.message.value = "" },
+                                onClick = {
+                                    if (model.canUndo) model.undoDelete()
+                                    else model.message.value = ""
+                                },
                             ) {
                                 Text(
                                     if (busy && !writing) "Reading slips on your phone…"
