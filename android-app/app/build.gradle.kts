@@ -29,10 +29,22 @@ android {
     buildTypes {
         getByName("release") {
             signingConfig = signingConfigs.findByName("localRelease")
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             isDebuggable = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        // Same R8 full-mode shrinking as release, debug-signed so CI can run the
+        // instrumentation suite against the minified app (-PtessTestMinified=true).
+        create("minified") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            proguardFiles("proguard-test-keep.pro")
+            testProguardFiles("proguard-androidtest.pro")
         }
     }
+    if (providers.gradleProperty("tessTestMinified").orNull == "true") testBuildType = "minified"
     buildFeatures { compose = true }
     lint { error += "TessNoLogging" }
     splits {
@@ -85,6 +97,8 @@ dependencies {
     testImplementation(libs.androidx.test.ext.junit)
     debugImplementation(platform(libs.compose.bom))
     debugImplementation(libs.compose.ui.test.manifest)
+    "minifiedImplementation"(platform(libs.compose.bom))
+    "minifiedImplementation"(libs.compose.ui.test.manifest)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(platform(libs.compose.bom))
