@@ -92,7 +92,7 @@ fun FamilySlip(
     val writing by model.isSaving.collectAsStateWithLifecycle()
     val message by model.message.collectAsStateWithLifecycle()
     var page by rememberSaveable { mutableStateOf(0) }
-    var month by rememberSaveable { mutableStateOf(YearMonth.now().toString()) }
+    var month by rememberSaveable { mutableStateOf(YearMonth.now(AppClock.clock).toString()) }
     var editing by remember { mutableStateOf<Entry?>(null) }
     var creatingAgent by remember { mutableStateOf<String?>(null) }
     var themeOpen by remember { mutableStateOf(false) }
@@ -165,7 +165,7 @@ fun FamilySlip(
                                         verticalArrangement = Arrangement.spacedBy(12.dp),
                                     ) {
                                         Text(
-                                            "Day ${LocalDate.now().dayOfMonth}",
+                                            "Day ${LocalDate.now(AppClock.clock).dayOfMonth}",
                                             Modifier.padding(horizontal = 24.dp),
                                             fontFamily = serif,
                                             fontSize = 36.sp,
@@ -250,7 +250,7 @@ fun FamilySlip(
                                     }
                                 } else {
                                     Text(
-                                        "Day ${LocalDate.now().dayOfMonth}",
+                                        "Day ${LocalDate.now(AppClock.clock).dayOfMonth}",
                                         Modifier.offset(24.dp, 65.dp),
                                         fontFamily = serif,
                                         fontSize = 36.sp,
@@ -676,7 +676,7 @@ fun FamilySlip(
                                             creatingAgent = name
                                             editing =
                                                 Entry(
-                                                    day = LocalDate.now().toString(),
+                                                    day = LocalDate.now(AppClock.clock).toString(),
                                                     owner = name,
                                                     account =
                                                         state.agents
@@ -704,7 +704,7 @@ fun FamilySlip(
                                         TextButton(
                                             onClick = {
                                                 creatingAgent = null
-                                                editing = Entry(day = LocalDate.now().toString())
+                                                editing = Entry(day = LocalDate.now(AppClock.clock).toString())
                                             }
                                         ) {
                                             Text("Add manually")
