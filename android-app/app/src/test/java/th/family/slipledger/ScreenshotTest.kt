@@ -1,5 +1,6 @@
 package th.family.slipledger
 
+import th.family.slipledger.designsystem.*
 import android.app.Application
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule

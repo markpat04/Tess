@@ -1,4 +1,4 @@
-package th.family.slipledger
+package th.family.slipledger.designsystem
 
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.*
@@ -25,18 +25,22 @@ val mono =
         Font(R.font.plex_mono_regular, FontWeight.Normal),
         Font(R.font.plex_mono, FontWeight.Medium),
     )
+/** Default lime accent. */
 val accent = Color(0xFFD4F55B)
-val graphColors = listOf(Color(0xFFD4F55B), Color(0xFFAEB9FF), Color(0xFFFFDD61), Color(0xFFFF8A65))
+
+/** Dark ink used on light backgrounds. */
+val darkInk = Color(0xFF1C1C1C)
+val graphColors = listOf(accent, Color(0xFFAEB9FF), Color(0xFFFFDD61), Color(0xFFFF8A65))
 
 data class AppTheme(val name: String, val blue: Boolean, val stops: List<Pair<Float, Color>>) {
     val accent: Color
-        get() = if (blue) Color(0xFF8FA4FF) else Color(0xFFD4F55B)
+        get() = if (blue) Color(0xFF8FA4FF) else th.family.slipledger.designsystem.accent
 
     val brush: Brush
         get() = Brush.verticalGradient(*stops.toTypedArray())
 
     val ink: Color
-        get() = if (stops.first().second.luminance() < .18f) Color.White else Color(0xFF1C1C1C)
+        get() = if (stops.first().second.luminance() < .18f) Color.White else darkInk
 }
 
 val appThemes =
@@ -235,5 +239,5 @@ fun AppTheme.inkAt(y: Float): Color {
                 lerp(a.second, b.second, (point - a.first) / (b.first - a.first))
             }
         }
-    return if (color.luminance() < .18f) Color.White else Color(0xFF1C1C1C)
+    return if (color.luminance() < .18f) Color.White else darkInk
 }

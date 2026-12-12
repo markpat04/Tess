@@ -1,5 +1,6 @@
 package th.family.slipledger
 
+import th.family.slipledger.designsystem.*
 import android.app.Activity
 import android.content.Context
 import android.content.pm.ApplicationInfo
