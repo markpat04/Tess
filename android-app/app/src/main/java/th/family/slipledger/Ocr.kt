@@ -10,8 +10,6 @@ import org.opencv.android.Utils
 import org.opencv.core.*
 import org.opencv.imgproc.Imgproc
 
-data class OcrLine(val text: String, val confidence: Float, val x: Float, val y: Float)
-
 class OpenThaiOcr(context: Context) : AutoCloseable {
     private val env = OrtEnvironment.getEnvironment()
     private val options =
