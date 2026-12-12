@@ -66,6 +66,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:model"))
+    implementation(project(":core:domain"))
     lintChecks(project(":lint-rules"))
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)

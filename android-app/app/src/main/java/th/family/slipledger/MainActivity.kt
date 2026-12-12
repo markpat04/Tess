@@ -12,21 +12,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.lifecycle.lifecycleScope
-import java.math.BigDecimal
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-fun money(value: Long) = "THB " + "%,.2f".format(java.util.Locale.US, BigDecimal.valueOf(value, 2))
-
-fun expense(entry: Entry) =
-    when (entry.kind) {
-        "Expense" -> entry.amount + entry.fee
-        "Refund" -> -entry.amount
-        "Transfer" -> entry.fee
-        else -> 0
-    }
 
 class MainActivity : ComponentActivity() {
     private val model by lazy { (application as SlipApp).repository }

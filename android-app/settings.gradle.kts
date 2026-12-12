@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "TESS"
-include(":app", ":lint-rules")
+include(":app", ":core:model", ":core:domain", ":lint-rules")
 include(":core:ocr")

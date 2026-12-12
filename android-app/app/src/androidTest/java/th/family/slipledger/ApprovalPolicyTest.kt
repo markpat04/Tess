@@ -13,30 +13,6 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ApprovalPolicyTest {
     @Test
-    fun freshPolicyAsksOnlyAboveOneThousandBaht() {
-        val policy = AgentPolicy("Muse")
-        assertEquals(100000L, policy.approvalThreshold)
-        assertFalse(policy.requiresApproval(99999L))
-        assertFalse(policy.requiresApproval(100000L))
-        assertTrue(policy.requiresApproval(100001L))
-        assertFalse(policy.copy(askBeforeSave = false).requiresApproval(100001L))
-    }
-
-    @Test
-    fun legacyPolicyRetainsApprovalForEveryPositiveAmount() {
-        val legacyJson = AgentPolicy("Muse").json().apply { remove("approvalThreshold") }
-        val migrated = AgentPolicy.from(legacyJson)
-        assertEquals(0L, migrated.approvalThreshold)
-        assertTrue(migrated.requiresApproval(1L))
-        assertTrue(migrated.requiresApproval(100000L))
-        assertFalse(migrated.copy(askBeforeSave = false).requiresApproval(1L))
-        val stateJson = LedgerCodec.encode(LedgerState()).apply {
-            getJSONArray("agents").getJSONObject(0).remove("approvalThreshold")
-        }
-        assertTrue(LedgerCodec.decode(stateJson).agents.first().requiresApproval(1L))
-    }
-
-    @Test
     fun codecAndEncryptedBackupPreserveFreshAndLegacyThresholds() {
         val state = LedgerState(
             agents = listOf(

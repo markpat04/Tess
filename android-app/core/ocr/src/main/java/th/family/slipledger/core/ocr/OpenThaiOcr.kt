@@ -10,8 +10,6 @@ import org.opencv.android.Utils
 import org.opencv.core.*
 import org.opencv.imgproc.Imgproc
 
-data class OcrLine(val text: String, val confidence: Float, val x: Float, val y: Float)
-
 /**
  * The ONNX/OpenCV engine. Not thread-safe: production code reaches it only through
  * [OnnxSlipReader], which confines it to one thread.
