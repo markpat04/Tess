@@ -101,6 +101,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SecureWindow.apply(this)
+        // Warm the OCR models off the main thread once the first frame is drawn.
+        window.decorView.post {
+            android.view.Choreographer.getInstance().postFrameCallback {
+                (application as SlipApp).slipReader.preload()
+            }
+        }
         setContent {
             FamilySlip(
                 model,

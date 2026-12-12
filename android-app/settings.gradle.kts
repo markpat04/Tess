@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "TESS"
 include(":app", ":lint-rules")
+include(":core:ocr")

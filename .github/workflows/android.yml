@@ -40,7 +40,7 @@ jobs:
       - name: Verify immutable website reference
         run: python3 ../tools/reference_provenance.py
       - name: Compile app and tests, run lint and JVM tests
-        run: bash ./gradlew --no-daemon --stacktrace :app:verifyOcr :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug :app:testDebugUnitTest :lint-rules:test
+        run: bash ./gradlew --no-daemon --stacktrace :core:ocr:verifyOcr :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug :app:testDebugUnitTest :lint-rules:test
       - name: Upload debug APKs and reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
