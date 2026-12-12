@@ -530,6 +530,18 @@ fun SettingsScreen(
             Text("Background battery settings")
         }
 
+        var appLock by remember { mutableStateOf(AppLock.enabled(context)) }
+
+        TextButton(
+            enabled = appLock || AppLock.available(context),
+            onClick = {
+                appLock = !appLock
+                AppLock.setEnabled(context, appLock)
+            },
+        ) {
+            Text(if (appLock) "App lock on · tap to turn off" else "Lock app with fingerprint or face")
+        }
+
         Text("My accounts · identify incoming and outgoing transfers", fontSize = 13.sp)
 
         Text(

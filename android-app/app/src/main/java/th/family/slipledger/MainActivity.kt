@@ -35,6 +35,7 @@ class MainActivity : ComponentActivity() {
     private var albums by mutableStateOf<List<GalleryAlbum>?>(null)
     private var accessStatus by mutableStateOf("")
     private var backupPassword = ""
+    private val lockGate = AppLockGate(enabled = { AppLock.enabled(this) })
     private val scanChanged = Runnable { if (GalleryAccess.enabled(this)) model.scanGallery() }
     private val observer =
         object : ContentObserver(handler) {
@@ -99,6 +100,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SecureWindow.apply(this)
         setContent {
             FamilySlip(
                 model,
@@ -134,12 +136,23 @@ class MainActivity : ComponentActivity() {
                     },
                 )
             }
+            if (lockGate.locked) {
+                val theme = appThemes[model.state.collectAsState().value.theme.coerceIn(appThemes.indices)]
+                AppLockOverlay(theme) { unlock() }
+            }
         }
         accept(intent)
     }
 
+    private fun unlock() {
+        if (AppLock.available(this)) AppLock.prompt(this) { lockGate.unlocked() }
+        else lockGate.unlocked()
+    }
+
     override fun onStart() {
         super.onStart()
+        lockGate.onStart()
+        if (lockGate.locked) unlock()
         contentResolver.registerContentObserver(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
             true,
@@ -155,6 +168,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        lockGate.onStop()
         handler.removeCallbacks(scanChanged)
         contentResolver.unregisterContentObserver(observer)
         super.onStop()
