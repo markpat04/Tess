@@ -49,6 +49,7 @@ class ScreenshotTest(private val themeIndex: Int, private val themeName: String)
             LedgerModel(
                 ApplicationProvider.getApplicationContext(),
                 InMemoryLedgerStore(screenshotFixture().copy(theme = themeIndex)),
+                FakeSlipReader(),
             )
         model.awaitReady()
         compose.mainClock.autoAdvance = false

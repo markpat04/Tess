@@ -44,7 +44,7 @@ The app UI is English. All original reference fonts are bundled locally: **Bitco
 - The application declares no INTERNET or all-files permission. Models and fonts work from the first launch in airplane mode.
 - Earlier saved Thai category/type/owner labels migrate to English while original financial values and bank text are preserved.
 
-The Android OCR adapter targets upright digital slips. Its rectangular box expansion differs from the publisher's full desktop document pipeline. Reference code and upstream notices are in `reference/` and `app/src/main/assets/ocr/`.
+The Android OCR adapter targets upright digital slips. Its rectangular box expansion differs from the publisher's full desktop document pipeline. Reference code and upstream notices are in `reference/` and `core/ocr/src/main/assets/ocr/`.
 
 ## Build and verify
 
