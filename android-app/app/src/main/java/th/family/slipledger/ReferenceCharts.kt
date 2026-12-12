@@ -1,5 +1,6 @@
 package th.family.slipledger
 
+import th.family.slipledger.designsystem.*
 import android.graphics.Paint
 import android.provider.Settings
 import androidx.compose.animation.core.CubicBezierEasing
@@ -197,8 +198,8 @@ private fun referenceNodeOrder(graph: MoneyGraph): List<MoneyNode> {
 @Composable
 fun FlowChart(graph: MoneyGraph, selected: MoneyNode?, onSelect: (MoneyNode) -> Unit) {
     val context = LocalContext.current
-    val monoFace = remember { ResourcesCompat.getFont(context, R.font.plex_mono) }
-    val sansFace = remember { ResourcesCompat.getFont(context, R.font.plex_sans_regular) }
+    val monoFace = remember { ResourcesCompat.getFont(context, th.family.slipledger.designsystem.R.font.plex_mono) }
+    val sansFace = remember { ResourcesCompat.getFont(context, th.family.slipledger.designsystem.R.font.plex_sans_regular) }
     val theme = LocalAppTheme.current
     val focus by
         animateFloatAsState(
@@ -622,9 +623,9 @@ fun ForceGraph(
     agentNames: Set<String> = setOf("Muse", "AI Agent"),
 ) {
     val context = LocalContext.current
-    val monoFace = remember { ResourcesCompat.getFont(context, R.font.plex_mono) }
-    val sansFace = remember { ResourcesCompat.getFont(context, R.font.plex_sans_regular) }
-    val sansMediumFace = remember { ResourcesCompat.getFont(context, R.font.plex_sans_medium) }
+    val monoFace = remember { ResourcesCompat.getFont(context, th.family.slipledger.designsystem.R.font.plex_mono) }
+    val sansFace = remember { ResourcesCompat.getFont(context, th.family.slipledger.designsystem.R.font.plex_sans_regular) }
+    val sansMediumFace = remember { ResourcesCompat.getFont(context, th.family.slipledger.designsystem.R.font.plex_sans_medium) }
     val accent = LocalAppTheme.current.accent
     val renderGraph =
         remember(graph) {

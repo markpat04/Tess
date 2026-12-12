@@ -1,5 +1,6 @@
 package th.family.slipledger
 
+import th.family.slipledger.designsystem.*
 import android.graphics.Paint
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
@@ -21,14 +22,6 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.*
 import androidx.core.content.res.ResourcesCompat
 import kotlin.math.*
-
-object ReferenceMotion {
-    val ease = CubicBezierEasing(.25f, .1f, .25f, 1f)
-    val card = CubicBezierEasing(.34f, 1.7f, .5f, 1f)
-    val panel = CubicBezierEasing(.34f, 1.5f, .5f, 1f)
-    val fan = CubicBezierEasing(.2f, .9f, .25f, 1.15f)
-    val sheet = CubicBezierEasing(.2f, .9f, .25f, 1.1f)
-}
 
 fun compactMoney(value: Long): String =
     java.text
@@ -269,8 +262,8 @@ fun ReferenceWheel(
 ) {
     val theme = LocalAppTheme.current
     val context = LocalContext.current
-    val face = remember { ResourcesCompat.getFont(context, R.font.blinker_semibold) }
-    val digit = remember { ResourcesCompat.getFont(context, R.font.bitcount_single) }
+    val face = remember { ResourcesCompat.getFont(context, th.family.slipledger.designsystem.R.font.blinker_semibold) }
+    val digit = remember { ResourcesCompat.getFont(context, th.family.slipledger.designsystem.R.font.bitcount_single) }
     val allGroups =
         listOf(2, 1, 0).map { stage ->
             graph.paths
@@ -1030,7 +1023,7 @@ fun ReferenceBar(label: String, value: Long, max: Long, onClick: (() -> Unit)? =
 fun BoxScope.ReferenceThemePanel(current: Int, onDismiss: () -> Unit, onSelect: (Int) -> Unit) {
     val theme = LocalAppTheme.current
     val dark = theme.inkAt(180f) == Color.White
-    val panelInk = if (dark) Color.White else Color(0xFF1C1C1C)
+    val panelInk = if (dark) Color.White else darkInk
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) { progress.animateTo(1f, tween(320, easing = ReferenceMotion.panel)) }
     Box(

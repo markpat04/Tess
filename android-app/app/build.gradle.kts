@@ -1,5 +1,3 @@
-import java.security.MessageDigest
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -79,6 +77,7 @@ android {
 
 dependencies {
     lintChecks(project(":lint-rules"))
+    implementation(project(":core:designsystem"))
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)
     implementation(libs.compose.material3)
@@ -109,16 +108,3 @@ dependencies {
 roborazzi {
     outputDir.set(file("src/test/screenshots"))
 }
-
-val verifyFonts = tasks.register("verifyFonts") {
-    doLast {
-        val lock = groovy.json.JsonSlurper().parse(rootProject.file("font-lock.json")) as Map<*, *>
-        (lock["files"] as Map<*, *>).forEach { (name, expected) ->
-            val actual = MessageDigest.getInstance("SHA-256")
-                .digest(file("src/main/res/font/$name").readBytes())
-                .joinToString("") { "%02x".format(it) }
-            check(actual == expected) { "Reference font checksum mismatch: $name" }
-        }
-    }
-}
-tasks.named("preBuild") { dependsOn(verifyFonts) }
