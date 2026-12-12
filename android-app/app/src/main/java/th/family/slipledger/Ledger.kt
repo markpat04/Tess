@@ -26,7 +26,16 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-class EncryptedLedger(context: Context) {
+/** Persistence seam for [LedgerModel]; production uses [EncryptedLedger]. */
+interface LedgerStore {
+    fun load(): LedgerState
+    fun save(state: LedgerState)
+    fun saveEvidence(digest: String, bytes: ByteArray)
+    fun readEvidence(digest: String): ByteArray?
+    fun pruneEvidence(entries: List<Entry>)
+}
+
+class EncryptedLedger(context: Context) : LedgerStore {
     private val file = AtomicFile(File(context.filesDir, "ledger-v1.enc"))
     private val evidenceDirectory = File(context.filesDir, "evidence")
     private val key: SecretKey
@@ -50,7 +59,7 @@ class EncryptedLedger(context: Context) {
                     .generateKey()
     }
 
-    fun saveEvidence(digest: String, bytes: ByteArray) {
+    override fun saveEvidence(digest: String, bytes: ByteArray) {
         require(digest.matches(Regex("[a-f0-9]{64}")))
         check(evidenceDirectory.exists() || evidenceDirectory.mkdirs())
         val file = AtomicFile(File(evidenceDirectory, "$digest.enc"))
@@ -70,7 +79,7 @@ class EncryptedLedger(context: Context) {
         }
     }
 
-    fun readEvidence(digest: String): ByteArray? {
+    override fun readEvidence(digest: String): ByteArray? {
         if (!digest.matches(Regex("[a-f0-9]{64}"))) return null
         val file = AtomicFile(File(evidenceDirectory, "$digest.enc"))
         if (!file.baseFile.exists()) return null
@@ -83,12 +92,12 @@ class EncryptedLedger(context: Context) {
         return cipher.doFinal(bytes.copyOfRange(12, bytes.size))
     }
 
-    fun pruneEvidence(entries: List<Entry>) {
+    override fun pruneEvidence(entries: List<Entry>) {
         val keep = entries.map { it.evidence + ".enc" }.toSet()
         evidenceDirectory.listFiles()?.filter { it.name !in keep }?.forEach { it.delete() }
     }
 
-    fun load(): LedgerState {
+    override fun load(): LedgerState {
         if (!file.baseFile.exists() && !File(file.baseFile.path + ".bak").exists())
             return LedgerState()
         val bytes = file.readFully()
@@ -100,7 +109,7 @@ class EncryptedLedger(context: Context) {
         return LedgerCodec.decode(j)
     }
 
-    fun save(state: LedgerState) {
+    override fun save(state: LedgerState) {
         val j = LedgerCodec.encode(state)
         val cipher =
             Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key) }
@@ -320,7 +329,10 @@ class SlipApp : Application() {
     }
 }
 
-class LedgerModel(private val app: Application) {
+class LedgerModel(
+    private val app: Application,
+    private val storage: LedgerStore = EncryptedLedger(app),
+) {
     private val scope =
         kotlinx.coroutines.CoroutineScope(
             kotlinx.coroutines.SupervisorJob() + Dispatchers.Main.immediate
@@ -330,7 +342,6 @@ class LedgerModel(private val app: Application) {
     private var ocrEngine: OpenThaiOcr? = null
     private var galleryJob: kotlinx.coroutines.Job? = null
     private val initialized = kotlinx.coroutines.CompletableDeferred<Unit>()
-    private val storage = EncryptedLedger(app)
 
     private val mutable = MutableStateFlow(LedgerState())
     val state = mutable.asStateFlow()
