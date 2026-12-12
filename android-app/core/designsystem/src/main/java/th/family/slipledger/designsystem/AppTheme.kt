@@ -34,7 +34,7 @@ val graphColors = listOf(accent, Color(0xFFAEB9FF), Color(0xFFFFDD61), Color(0xF
 
 data class AppTheme(val name: String, val blue: Boolean, val stops: List<Pair<Float, Color>>) {
     val accent: Color
-        get() = if (blue) Color(0xFF8FA4FF) else accent
+        get() = if (blue) Color(0xFF8FA4FF) else th.family.slipledger.designsystem.accent
 
     val brush: Brush
         get() = Brush.verticalGradient(*stops.toTypedArray())
