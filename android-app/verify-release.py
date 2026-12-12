@@ -30,7 +30,7 @@ with zipfile.ZipFile(apk) as archive:
             assert b"ReferenceFixtureKt" not in dex, "Synthetic fixture must never ship"
             assert b"public-reference-" not in dex, "Demo ledger must never ship"
     font_entries = [name for name in names if name.lower().endswith((".ttf", ".otf", ".woff", ".woff2"))]
-    expected_fonts = {hashlib.sha256((root / "app/src/main/res/font" / name).read_bytes()).hexdigest(): name for name in fonts}
+    expected_fonts = {hashlib.sha256((root / "core/designsystem/src/main/res/font" / name).read_bytes()).hexdigest(): name for name in fonts}
     packaged_fonts = {hashlib.sha256(archive.read(name)).hexdigest() for name in font_entries}
     assert packaged_fonts == set(expected_fonts), font_entries
     assert len(font_entries) == 7, font_entries

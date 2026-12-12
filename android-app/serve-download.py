@@ -23,7 +23,7 @@ digest = sha256(apk.read_bytes()).hexdigest()
 expires = datetime.now(timezone.utc) + timedelta(hours=2)
 info = {"url": url, "expires_utc": expires.isoformat(), "sha256": digest}
 (directory / "download-info.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
-font_directory = Path(__file__).resolve().parent / "app/src/main/res/font"
+font_directory = Path(__file__).resolve().parent / "core/designsystem/src/main/res/font"
 page = f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Install TESS</title>

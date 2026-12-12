@@ -1,5 +1,6 @@
 package th.family.slipledger
 
+import th.family.slipledger.designsystem.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager

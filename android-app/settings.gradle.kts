@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "TESS"
 include(":app")
+include(":core:designsystem")

@@ -1,5 +1,6 @@
 package th.family.slipledger
 
+import th.family.slipledger.designsystem.*
 import android.view.WindowManager
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -373,7 +374,7 @@ private fun ReferenceCardFace(card: CardProfile, index: Int = 0, preview: Boolea
             virtual -> listOf(theme.accent, settingsAccent2(theme.blue))
             light -> listOf(Color(0xFFEFEFEC), Color(0xFFBDBDB8))
             preview -> listOf(Color(0xFF2A2A2A), Color(0xFF050505))
-            else -> listOf(Color(0xFF1C1C1C), Color.Black)
+            else -> listOf(darkInk, Color.Black)
         }
     Box(
         Modifier.fillMaxSize()

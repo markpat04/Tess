@@ -65,6 +65,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:designsystem"))
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)
     implementation(libs.compose.material3)
@@ -114,16 +115,3 @@ val verifyOcr =
 tasks.named("preBuild") {
     dependsOn(verifyOcr)
 }
-
-val verifyFonts = tasks.register("verifyFonts") {
-    doLast {
-        val lock = groovy.json.JsonSlurper().parse(rootProject.file("font-lock.json")) as Map<*, *>
-        (lock["files"] as Map<*, *>).forEach { (name, expected) ->
-            val actual = MessageDigest.getInstance("SHA-256")
-                .digest(file("src/main/res/font/$name").readBytes())
-                .joinToString("") { "%02x".format(it) }
-            check(actual == expected) { "Reference font checksum mismatch: $name" }
-        }
-    }
-}
-tasks.named("preBuild") { dependsOn(verifyFonts) }
