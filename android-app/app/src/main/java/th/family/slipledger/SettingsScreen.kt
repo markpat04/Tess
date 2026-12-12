@@ -531,9 +531,10 @@ fun SettingsScreen(
         }
 
         var appLock by remember { mutableStateOf(AppLock.enabled(context)) }
+        val lockAvailable = remember { AppLock.available(context) }
 
         TextButton(
-            enabled = appLock || AppLock.available(context),
+            enabled = appLock || lockAvailable,
             onClick = {
                 appLock = !appLock
                 AppLock.setEnabled(context, appLock)
